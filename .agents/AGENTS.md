@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · QA Cypress Portfolio (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-10 · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-14 · **Template ACF:** v2.2.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -24,6 +24,7 @@ Este documento rege o comportamento de qualquer agente de IA que edite, depure o
 | §7 `[R-README]` | padrão do README público: título, badges, ordem das seções, autor, licença | antes de editar o `README.md`; mudou contagem, versão de ferramenta ou CI |
 | `PROJECT_CONTEXT.md` §6+ | contratos da API, performance, inventário por cenário | ver o Mapa daquele arquivo |
 | `ROADMAP.md` §5 | corpo integral de cada item do backlog | ao pegar um item da tabela §2 (`Grep "#### <ID>"`) |
+| §6.2–§6.3 `[R-SKILL]` | particularidades de `atualiza-context` e `pre-commit` | quando a skill roda (ela abre a própria subseção com `Grep '^### 6.2'` / `'^### 6.3'`) |
 | `LOGS.md` (Grep por issue/PR/arquivo/data) | o que já foi validado, como, e o que foi removido de propósito | (1) operador cita issue/PR → conferir antes de agir; (2) `[F-CRIAR]` passo 1; (3) item "validado" quebrando → quando/como foi validado; (4) pergunta sobre o que foi feito; (5) `atualiza-context` antes de escrever |
 
 ---
@@ -37,7 +38,6 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Início de resposta sobre uma issue/tarefa | `[R-ISSUE]`: declarar o identificador dito pelo operador no chat; sem identificador → perguntar antes de agir |
 | Antes de codificar | `[R-EVID]`: evidência primeiro (log, erro, código real), nunca chute; `[R-CRIT]`: avaliar a sugestão do operador antes de implementar |
 | Antes de mudar arquitetura | `[R-PLANO]`: plano aprovado pelo operador antes de implementar |
-| Criar/alterar cenário ou `it()` | `[R-ONLY]` (§1.3): escopar com `.only`/`@focus` e rodar só o alvo; `[R-POM]`/`[R-NOME]` (§3.1) na escrita |
 | Corrigir uma falha | `[R-DIAG]`: 2 tentativas na mesma causa ou 3 fixes no mesmo alvo → parar e perguntar; `[R-CAUSA]`: bug real × erro de teste/ambiente |
 | Fechar o turno | `[R-SYNC]`: docs sincronizados no mesmo turno; resumo com o que foi tocado (`[R-QUEMEU]`) |
 | Escrever comentário, commit ou doc | `[R-COMENT]`: docs de `.agents/` e commits em português do Brasil; comentários de código em inglês (padrão do repositório) |
@@ -49,6 +49,20 @@ Checklist de disciplina operacional, válido para **todo** turno.
 - Lição nova = 1 linha na seção dona (sintoma → causa → regra), com data `AAAA-MM-DD` e issue/PR. Regra superada é reescrita no lugar; nunca empilhar "Atualização (data)".
 - **Linhas curtas:** a leitura do agente é por linha. `npm run docs:lint` (`scripts/lint-agents.js`, chamado pela skill `pre-commit`) falha com linha acima do teto, quente acima do teto por arquivo ou marcador ausente.
 - Nomes de ferramenta genéricos (Grep, Read, Bash, `node`), nunca os de uma IDE específica.
+- **Perfis (ACF 2.2.0):** o §0 vale para todo turno; os blocos `<!-- QA -->` (§0.2, §3.3–§3.6) são de suíte de testes, os `<!-- DEV -->` (§0.3, §3.7) de código que vai para produção. Este projeto é QA.
+- **`LOGS.md`:** §1 = uma linha datada por evento (validação, homologação, pedido fechado, correção ou regra fora do backlog); §2 = só itens do backlog entregues, ≤ 3 linhas cada; §3 = histórico sem data ou anterior ao ACF. Mais recente primeiro; o lint confere datas, ordem, tamanho e se o item entregue saiu da tabela do backlog.
+
+<!-- QA -->
+### 0.2 Perfil QA — verificar sempre `[R-CHECK-QA]`
+| Quando | Verificar |
+|---|---|
+| Criar/alterar cenário ou `it()` | `[R-ONLY]` (§1.3): escopar com `.only`/`@focus` e rodar só o alvo; `[R-POM]`/`[R-NOME]` (§3.1) na escrita |
+| Antes de escrever ou mockar um teste | `[R-REAL]`: medir o sistema real (UI, API, dados) primeiro; contrato "sugerido" é medido antes de ser afirmado |
+| Escolher um seletor | `[R-SEL]` (§3.5): seguir a hierarquia de seletores de lá; nunca espera estática |
+| Escrever uma asserção | `[R-AFP]` (§3.6): ela tem de poder falhar; nenhuma asserção principal só dentro de um `if` |
+| Rodar testes | `[R-SCOPE]`: só o que a tarefa toca (cenário/spec isolado); regressão completa só a pedido expresso do operador |
+| Um teste acha defeito do produto | `[R-CAUSA]`: reportar com evidência; nunca dobrar o teste ao bug nem pular para ficar verde |
+<!-- /QA -->
 
 ---
 
@@ -138,23 +152,24 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 1. Sessão única: sem registro de rótulo, sem locks.
 2. Além do quente dos 3 arquivos, ler `PROJECT_CONTEXT.md` §10.0 (índice, marcado `[QUENTE]`).
 3. No relatório: estado medido (`git status --short`; `grep -rnE "\.(only|skip)\(|@focus" cypress/e2e cypress/support`), P0/P1 só pelos títulos da tabela `ROADMAP.md` §2.
-
-### 6.2 `atualiza-context`
-- Contagens só em `PROJECT_CONTEXT.md` §1 e `ROADMAP.md` §1; inventário em §10.x (`L:` por Grep de `Scenario`/`it(`); README `## 🧪 Test Distribution` e linha de resumo quando a cobertura mudar (`[R-README]`).
-- Homologação/validação → `LOGS.md` §1 (1 linha). Entrega → `LOGS.md` §2 (≤ 3 linhas).
-- Antes de encerrar: Grep de `.only`/`@focus` nos arquivos da sessão; linha em `ROADMAP.md` §4 se não houver commit; `npm run docs:lint`.
-
-### 6.3 `pre-commit`
-- Flags de ambiente obrigatórias no commit: nenhuma (o repositório não tem flags de mock); conferir que `.env` não entra no commit.
-- Política de branch/PR: branch nova por PR (`<tipo>/<nome-curto>`) a partir de `main`, `git push -u`, `gh pr create --base main`; merge manual do operador.
-- Mensagem: Conventional Commits, português do Brasil, sem atribuição ao agente; aspas simples dentro da mensagem.
-- Checagens bloqueantes: `npm run docs:lint` verde; nenhum `.only`/`@focus` nas specs; `cypress/e2e/v1_legacy/` não incluído no run padrão (`excludeSpecPattern`).
+- §6.2 e §6.3 ficam na parte fria: só a skill dona lê.
 
 ---
 
 <!-- fim-quente -->
 
 # Seções sob demanda (frio) — abrir pelo Mapa; numeração original preservada
+
+### 6.2 `atualiza-context` (frio: lido pela própria skill)
+- Contagens só em `PROJECT_CONTEXT.md` §1 e `ROADMAP.md` §1; inventário em §10.x (`L:` por Grep de `Scenario`/`it(`); README `## 🧪 Test Distribution` e linha de resumo quando a cobertura mudar (`[R-README]`).
+- Homologação/validação → `LOGS.md` §1 (1 linha). Entrega → `LOGS.md` §2 (≤ 3 linhas).
+- Antes de encerrar: Grep de `.only`/`@focus` nos arquivos da sessão; linha em `ROADMAP.md` §4 se não houver commit; `npm run docs:lint`.
+
+### 6.3 `pre-commit` (frio: lido pela própria skill)
+- Flags de ambiente obrigatórias no commit: nenhuma (o repositório não tem flags de mock); conferir que `.env` não entra no commit.
+- Política de branch/PR: branch nova por PR (`<tipo>/<nome-curto>`) a partir de `main`, `git push -u`, `gh pr create --base main`; merge manual do operador.
+- Mensagem: Conventional Commits, português do Brasil, sem atribuição ao agente; aspas simples dentro da mensagem.
+- Checagens bloqueantes: `npm run docs:lint` verde; nenhum `.only`/`@focus` nas specs; `cypress/e2e/v1_legacy/` não incluído no run padrão (`excludeSpecPattern`).
 
 ### 1.2.1 Técnicas de medição e diagnóstico `[R-DIAG]` (frio)
 - **Prioridade para diagnósticos locais:** ao investigar uma falha, esgote primeiro as fontes locais — código do Page Object, step definition, screenshot de evidência (`cypress/screenshots/`), relatório Mochawesome/JUnit (`cypress/reports/`) — antes de recorrer a buscas externas ou a reexecuções completas da suíte.
