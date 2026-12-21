@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT.md — Contexto Mestre de Arquitetura e Domínio · QA Cypress Portfolio
 
-> **Atualizado:** 2026-12-10 (última varredura factual do inventário: 2026-12-11, `L:` conferido por Grep) · Versão do projeto: `v4.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
+> **Atualizado:** 2026-12-21 (última varredura factual do inventário: 2026-12-21, `L:` conferido por Grep) · Versão do projeto: `v4.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (§1–§5) mais o §10.0 `[QUENTE]`; o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração preservada.
 
 ## Mapa de leitura sob demanda
@@ -87,7 +87,10 @@ cypress/
         ├── 2.cart.steps.js
         ├── 3.checkout.steps.js
         ├── 4.user_api.steps.js
-        └── 5.inventory.steps.js
+        ├── 5.inventory.steps.js
+        ├── 6.storage.steps.js … 8.network.steps.js
+        ├── 9.responsive.steps.js
+        └── 10.interactions.steps.js
 
 performance/
 └── user_api_load.js              # Script k6 — load test do endpoint /users
