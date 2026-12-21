@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-21 · `ROADMAP.md`, PR #11 · sub-tarefas P2-08.01–07 saíram da tabela; nota de progresso do P2-08 atualizada; 0 `.only`/`.skip`/`@focus` (Grep); commit do ACF 2.3.0 reescrito em pt-BR.
 - 2026-12-11 · P2-12 · prefs de cache: 3→1 falha; `image.cache.size=0` travou o Firefox (descartado); medição de tempos mostrou `cy.visit` preso ao `load` até as imagens atrasadas (5,6 s); após navegação pela SPA, `8.network` 7/7 em Firefox e Chrome.
 - 2026-12-11 · P2-09 · reproduzido com qualquer par de specs e num projeto mínimo sem plugin (Chrome e Edge 158); some com Cypress 15.21.2 no mesmo projeto mínimo; suíte 49/49 em Chrome, Electron e Edge.
 - 2026-12-11 · Task 7 · RED 7/7 por steps indefinidos; flaky de cache achado (`No request ever occurred`) e resolvido via CDP; `res.body =` ignorado (4 variantes) → `res.send`; feature 2× 7/7; `npm test` 49/49.
@@ -25,6 +26,7 @@
 - 2026-12-11 · **P2-08.05/06 (v5 F2, Tasks 5–6)** · `6.storage.feature` (4) e `7.node_files.feature` (3, task `readCatalogFromDisk`); `countFiles` do plano não criada (nenhum cenário a usaria). 42 cenários BDD.
 - 2026-12-11 · **P2-08.04 (v5 F2, Task 4)** · `cy.loginBySession` (`cy.session` + `validate` do cookie `session-username`) no Background das features 2/3/5; `1.login` sem cache. Fecha P2-01.
 - 2026-12-11 · **P2-08.03 (v5 F1, Task 3)** · evidência em falha (screenshot nativo + `.txt` de diagnóstico), `PASS-*` só UI/headless e à prova de hang (`cy.once('fail')`), vídeo por flag, eventos Node com `cypress-on-fix`. Fecha P2-02, P2-06, P2-07 e P2-10.
+- 2026-12-11 · **P2-08.01/02 (v5 F1, Tasks 1–2, PR #6)** · comandos customizados (`getByTestId`, `texts`, `login`, overwrite do `type` com `sensitive`); tags `@smoke`/`@regression`/`@api` com `filterSpecs` + `omitFiltered` (config renomeada para `.cypress-cucumber-preprocessorrc.json`), `retries` 2/0.
 - 2026-12-10 · **v4.0.0** · paridade funcional com `playwright-e2e-portfolio`: 21 → 35 cenários BDD (+2 login, +5 `5.inventory`, +1 cart, +3 checkout, +3 API), oráculo `fixtures/products.json`, `5.InventoryPage.js`. Entregues P0-01 (checkout multi-item), P1-01 (campos obrigatórios parciais), P2-05 (`example.json` removido); P1-03 parcial (`locked_out_user`).
 
 ## 3. Notas históricas
