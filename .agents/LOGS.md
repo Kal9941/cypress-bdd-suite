@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-21 · `AGENTS.md` §0 `[R-COMMITOK]` e §6.3, skill `pre-commit` · regra nova (operador): o agente faz o merge da PR com CI verde e sem review pendente.
 - 2026-12-21 · `ROADMAP.md`, PR #11 · sub-tarefas P2-08.01–07 saíram da tabela; nota de progresso do P2-08 atualizada; 0 `.only`/`.skip`/`@focus` (Grep); commit do ACF 2.3.0 reescrito em pt-BR.
 - 2026-12-11 · P2-12 · prefs de cache: 3→1 falha; `image.cache.size=0` travou o Firefox (descartado); medição de tempos mostrou `cy.visit` preso ao `load` até as imagens atrasadas (5,6 s); após navegação pela SPA, `8.network` 7/7 em Firefox e Chrome.
 - 2026-12-11 · P2-09 · reproduzido com qualquer par de specs e num projeto mínimo sem plugin (Chrome e Edge 158); some com Cypress 15.21.2 no mesmo projeto mínimo; suíte 49/49 em Chrome, Electron e Edge.

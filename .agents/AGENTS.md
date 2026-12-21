@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · QA Cypress Portfolio (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-14 · **Template ACF:** v2.3.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-21 · **Template ACF:** v2.3.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -48,7 +48,7 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Ler uma issue ou PR | `[R-READ]`: o corpo **e todos os comentários**, mais os PRs ligados; decisões costumam estar nos comentários |
 | Turno que toca um item do `ROADMAP.md` | `[R-BACKLOG]`: mantê-lo fiel no mesmo turno: item entregue sai da tabela para o `LOGS.md` §2, item obsoleto é removido com o motivo |
 | Operador pede status ou checklist | `[R-CHECKLIST]`: reler o `ROADMAP.md` no disco, nunca responder de memória da conversa |
-| Qualquer `git commit` ou push | `[R-COMMITOK]`: só com aprovação expressa do operador para aquele commit; branch + PR conforme §6.3, merge manual |
+| Qualquer `git commit` ou push | `[R-COMMITOK]`: só com aprovação expressa do operador para aquele commit; branch + PR conforme §6.3; merge pelo agente com CI verde (§6.3) |
 | Antes de todo commit | `[R-PRIVATE]`: nenhum `.env`, credencial, token ou dado pessoal rastreado ou em stage (`git status` + `.gitignore`) |
 
 ### 0.1 Manutenção desta base `[R-DOC]`
@@ -182,7 +182,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 
 ### 6.3 `pre-commit` (frio: lido pela própria skill)
 - Flags de ambiente obrigatórias no commit: nenhuma (o repositório não tem flags de mock); conferir que `.env` não entra no commit.
-- Política de branch/PR: branch nova por PR (`<tipo>/<nome-curto>`) a partir de `main`, `git push -u`, `gh pr create --base main`; merge manual do operador.
+- Política de branch/PR: branch nova por PR (`<tipo>/<nome-curto>`) a partir de `main`, `git push -u`, `gh pr create --base main`; o agente faz o merge (`gh pr merge --merge`) quando o CI da PR está verde e não há comentário/review pendente; CI vermelho ou conflito → não mergear, reportar (decisão do operador, 2026-12-21).
 - Mensagem: Conventional Commits, português do Brasil, sem atribuição ao agente; aspas simples dentro da mensagem.
 - Checagens bloqueantes: `npm run docs:lint` verde; nenhum `.only`/`@focus` nas specs; `cypress/e2e/v1_legacy/` não incluído no run padrão (`excludeSpecPattern`).
 

@@ -51,7 +51,7 @@ Esta skill é genérica. O que é específico do projeto — flags de `env`, pol
   git push -u origin <tipo>/<nome-curto>
   gh pr create --base <principal> --head <tipo>/<nome-curto> --title "<título do commit>"
   ```
-  Corpo do PR = mesmo detalhamento da mensagem de commit. O merge é manual, do operador.
+  Corpo do PR = mesmo detalhamento da mensagem de commit. O merge segue a Particularidade; sem regra lá, é manual, do operador.
 - Reportar número e URL do PR.
 
 ## Saída
