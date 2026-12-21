@@ -196,6 +196,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 | `npx cypress run --spec "<arquivo>"` | execução headless de um alvo único |
 | `npm run test:performance` | k6 contra `GET /users` do JSONPlaceholder (`performance/user_api_load.js`) |
 | `npm run docs:lint` | lint quente/frio de `.agents/` (`scripts/lint-agents.js`) |
+| script Python em arquivo + `python -X utf8` | edição em lote de `.agents/`/README; heredoc do Git Bash para o Python do Windows corrompe os acentos e o `assert` não acha o texto (2026-12-21) |
 
 ### 2.3 Assinaturas de falha (Grep no log/erro)
 | Sintoma | Causa provável |
@@ -229,6 +230,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 - **Reutilização implícita de steps entre arquivos:** `3.checkout.steps.js` depende de steps definidos em `2.cart.steps.js` (login, adicionar ao carrinho) via registro global do Cucumber — não há import direto. Ao editar step definitions, buscar por duplicação de texto de step em todos os arquivos de `cypress/support/step_definitions/` antes de criar um novo, pois o Cucumber falha silenciosamente/ambiguamente em caso de steps duplicados com wording diferente mas semântica igual.
 - **Comandos customizados (`cypress/support/commands.js`, 2026-12-11, P2-08.01):** `cy.getByTestId` (query via `addQuery`, com retry), `.texts()` (child, `innerText` trimado), `cy.login` (parent, delega ao `LoginPage`), overwrite do `type` com `{ sensitive: true }` (mascara no log). Comando novo só entra se um Page Object/step usar; seletor continua no Page Object (`[R-POM]`).
 - **Config do preprocessor (2026-12-11, P2-08.02):** sintoma: `filterSpecs`/`omitFiltered` sem efeito (filtrados viram pending) → causa: o cosmiconfig do `@badeball` procura `.cypress-cucumber-preprocessorrc.json` (ou chave no `package.json`), nunca `.cucumberrc.json` → regra: config do preprocessor só nesse arquivo; filtrar por tag com `--env tags="<expr>"`. Detalhe: `PROJECT_CONTEXT.md` §4.
+- **Alias com "focus" no nome (2026-12-21, P2-08.09):** `cy.get('@focusPath')` casou com o Grep de `@focus` do `pre-commit` (falso positivo bloqueante) → nunca usar `focus` em nome de alias (hoje `@tabOrder`).
 
 ## 4. Heurísticas do sistema `[R-UI]`
 ### 4.1 SauceDemo (UI)
