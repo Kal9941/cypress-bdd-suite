@@ -25,6 +25,47 @@ class InventoryPage {
     this.elements.sortSelect().select(optionLabel);
   }
 
+  // Sets the <select> value directly and fires the change event the app listens to
+  sortByTriggeredChange(optionValue) {
+    this.elements.sortSelect().invoke('val', optionValue).trigger('change');
+  }
+
+  // The product card whose name contains the given text
+  card(productName) {
+    return cy.contains('[data-test="inventory-item"]', productName);
+  }
+
+  // Clicks the card's own button: a generic `button` selector is only unambiguous inside `.within`
+  addToCartWithinCard(productName) {
+    this.card(productName).within(() => {
+      cy.get('button').click();
+    });
+  }
+
+  getCardButtonText(productName) {
+    return this.card(productName).find('button').invoke('text');
+  }
+
+  // Resolves to the button label of every card, in screen order
+  getAllCardButtonTexts() {
+    return this.elements.items().find('button').texts();
+  }
+
+  // Resolves to `{ name, price }` read card by card with `.each`
+  getCardNamesAndPrices() {
+    const cards = [];
+    return this.elements
+      .items()
+      .should('have.length.greaterThan', 0)
+      .each(($card) => {
+        cards.push({
+          name: $card.find('[data-test="inventory-item-name"]').text().trim(),
+          price: Number($card.find('[data-test="inventory-item-price"]').text().replace('$', ''))
+        });
+      })
+      .then(() => cards);
+  }
+
   // Resolves to the list of displayed product names, in screen order
   getItemNames() {
     return this.elements.itemNames().texts();

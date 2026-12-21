@@ -33,6 +33,18 @@ class LoginPage {
     cy.clearCookie(SESSION_COOKIE);
   }
 
+  // Real keyboard Tab (cy.press), then yields the data-test of the element that got the focus
+  pressTabAndGetFocusedTestId() {
+    cy.press('Tab');
+    return cy.focused().invoke('attr', 'data-test');
+  }
+
+  // Fills both fields and stops before submitting
+  fillCredentials(username, password) {
+    this.elements.usernameInput().clear().type(username);
+    this.elements.passwordInput().clear().type(password, { sensitive: true });
+  }
+
   login(username, password) {
     this.elements.usernameInput().clear().type(username);
     // `sensitive` is handled by the overwritten `type` command: masks the password in the log

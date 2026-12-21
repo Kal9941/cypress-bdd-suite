@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **73 tests** (52 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-portfolio](https://github.com/Kal9941/playwright-e2e-portfolio) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
+> **78 tests** (57 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-portfolio](https://github.com/Kal9941/playwright-e2e-portfolio) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
 
 ---
 
@@ -15,7 +15,7 @@
 
 | Capability | Implementation | Result |
 | :--- | :--- | :--- |
-| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 7 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 | **52 scenarios** in the default run |
+| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 7 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 | **57 scenarios** in the default run |
 | **Security & negative paths** | SQL injection, XSS and oversized inputs, protected-page guard, logout that proves the session is gone | 12 login scenarios, 5 of them security payloads |
 | **Independent oracles** | Expected prices, 8% tax and totals computed from a catalog fixture, compared in cents | Checkout math is verified, not copied from the screen |
 | **Performance SLA** | k6 load stages on `GET /users` | The run fails when p95 goes above 500 ms or the error rate above 1% |
@@ -57,6 +57,7 @@ Page Object Model + Cucumber: Gherkin features describe behavior, thin step defi
 │   │   ├── 7.node_files.feature         # Node task, file I/O & shell
 │   │   ├── 8.network.feature            # cy.intercept: spy, stub, delay (@mocked)
 │   │   ├── 9.responsive.feature         # cy.viewport per device preset
+│   │   ├── 10.interactions.feature      # cy.press, within, each, invoke/its, trigger
 │   │   └── v1_legacy/                   # Original v1.0 .cy.js specs (excluded from default run)
 │   ├── pages/                           # Page Object Model
 │   ├── fixtures/products.json           # Catalog oracle
@@ -104,8 +105,9 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 | [`7.node_files.feature`](cypress/e2e/7.node_files.feature) | 3 | Cart summary written and read back (`cy.writeFile` / `cy.readFile`), catalog loaded by a Node task (`cy.task`), shell command output (`cy.exec`) |
 | [`8.network.feature`](cypress/e2e/8.network.feature) | 7 | `cy.intercept` in the only mocked feature: image spying, 404 and stub images, delayed responses, error report to a stubbed tracker, stubbed 500 and a modified real API response |
 | [`9.responsive.feature`](cypress/e2e/9.responsive.feature) | 3 | `cy.viewport` on iphone-x, ipad-2 and macbook-15: window width, products per row (1 / 1 / 2), side menu open and close, add to cart |
+| [`10.interactions.feature`](cypress/e2e/10.interactions.feature) | 5 | Keyboard focus order (`cy.press`), a click scoped to one card (`.within`), every card price checked against the catalog (`.each`), field values (`.invoke` / `.its`), sorting through a triggered `change` event |
 | [`performance/user_api_load.js`](performance/user_api_load.js) | k6 | Load stages on `GET /users` with SLA thresholds (p95 < 500 ms, errors < 1%) |
-| **Total** | **52** | BDD scenarios in the default run; with the 21 legacy specs below, 73 tests in the repository |
+| **Total** | **57** | BDD scenarios in the default run; with the 21 legacy specs below, 78 tests in the repository |
 
 The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs in [`cypress/e2e/v1_legacy/`](cypress/e2e/v1_legacy/)) to show how the architecture evolved. It is excluded from the default run.
 

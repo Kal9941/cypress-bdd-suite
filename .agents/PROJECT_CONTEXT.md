@@ -37,9 +37,10 @@ Contagem estrita de blocos `Scenario` (BDD) e `it()` (legado):
 | `7.node_files.feature` | 3 | `cy.writeFile`/`readFile`, `cy.task`, `cy.exec` (v5) | BDD ativo |
 | `8.network.feature` | 7 | `cy.intercept` `@mocked`: spy, stub, delay, resposta modificada (v5) | BDD ativo |
 | `9.responsive.feature` | 3 | `cy.viewport` em iphone-x, ipad-2 e macbook-15 (v5) | BDD ativo |
-| **Subtotal BDD (executado por `npm test`)** | **52** | | 35 de paridade com `playwright-e2e-portfolio` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 17 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3) |
+| `10.interactions.feature` | 5 | `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger` (v5) | BDD ativo |
+| **Subtotal BDD (executado por `npm test`)** | **57** | | 35 de paridade com `playwright-e2e-portfolio` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 22 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5) |
 | `v1_legacy/*.cy.js` (4 arquivos) | 21 | espelho 1:1 dos 21 cenários da v2/v3 | excluído do run padrão por `excludeSpecPattern` |
-| **Total no repositório** | **73** | | |
+| **Total no repositório** | **78** | | |
 
 Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1. Histórico: `LOGS.md` §1.
 
@@ -66,6 +67,7 @@ cypress/
 │   ├── 7.node_files.feature     # BDD — cy.task, arquivos e cy.exec (3 cenários)
 │   ├── 8.network.feature        # BDD @mocked — cy.intercept (7 cenários)
 │   ├── 9.responsive.feature     # BDD — cy.viewport por dispositivo (3 cenários)
+│   ├── 10.interactions.feature  # BDD — press, within, each, invoke/its, trigger (5 cenários)
 │   └── v1_legacy/                # Specs .cy.js tradicionais — EXCLUÍDAS do run padrão
 ├── pages/                        # Page Object Model — locators + ações de UI
 │   ├── 1.LoginPage.js
@@ -180,6 +182,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | `7.node_files.feature` | §10.8 | 3 | Node task, arquivos, shell | disco local (`cypress/reports/`) |
 | `8.network.feature` | §10.9 | 7 | Rede `@mocked` | imagens `/assets/*-1200x1500-*.jpg`, `submit.backtrace.io`, `GET /users` |
 | `9.responsive.feature` | §10.10 | 3 | Layout por viewport | SauceDemo inventário |
+| `10.interactions.feature` | §10.11 | 5 | Comandos de interação | SauceDemo login e inventário |
 | `v1_legacy/*.cy.js` | §10.5 | 21 | espelho legado (fora do `npm test`) | idem |
 
 ### 10.1 `1.login.feature` — Authentication & Security Tests
@@ -304,3 +307,14 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | 1 | L:11 | Should keep the purchase flow usable on iphone-x | Ativo |
 | 2 | L:11 | Should keep the purchase flow usable on ipad-2 | Ativo |
 | 3 | L:11 | Should keep the purchase flow usable on macbook-15 | Ativo |
+
+### 10.11 `10.interactions.feature` — Advanced Interaction Commands
+> Medido em 2026-12-21: Tab a partir do `body` → username → password → login-button; `invoke('val','hilo')` + `trigger('change')` ordena de fato. `cy.clock`/`cy.tick` omitidos: o `hidden` do menu é aplicado mesmo com o relógio congelado (sem timer no app); `mouseover` não muda estilo.
+
+| # | Local | Nome | Status |
+|---|---|---|---|
+| 1 | L:7 | Should move focus through the login form with the keyboard | Ativo |
+| 2 | L:13 | Should add a product scoped within its card | Ativo |
+| 3 | L:19 | Should match every listed price with the catalog | Ativo |
+| 4 | L:23 | Should read form values through invoke and its | Ativo |
+| 5 | L:28 | Should sort products through a triggered change event | Ativo |
