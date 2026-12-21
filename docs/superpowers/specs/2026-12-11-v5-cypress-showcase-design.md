@@ -84,4 +84,4 @@
 - Nomes exatos das features novas, dos comandos e das tags secundárias.
 - Quais assets interceptar e como provar o efeito na tela (ex.: imagem quebrada visível).
 - Quais navegadores ficam obrigatórios no CI se algum se mostrar instável contra o SauceDemo.
-- Onde `cy.clock` tem uso legítimo (se não houver, documentar e omitir em vez de forçar).
+- Onde `cy.clock` tem uso legítimo (se não houver, documentar e omitir em vez de forçar). **Decidido (2026-12-21, Task 9):** omitido — o SauceDemo não tem timer observável; o `hidden` do menu lateral é aplicado mesmo com o relógio congelado.
