@@ -216,7 +216,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 
 ### 3.5 Seletores e sincronização `[R-SEL]`
 - **Prioridade de seletores:** uso obrigatório de `[data-test="..."]` (padrão da aplicação-alvo SauceDemo) ou `[data-cy]`. Proibido o uso de seletores acoplados a classes CSS, hierarquia de DOM (`div > span:nth-child(2)`) ou texto visível instável.
-- **Exceção documentada (v4.0):** o menu lateral (react-burger-menu) não tem `data-test` → `#react-burger-menu-btn` e `.bm-menu-wrap`, só dentro de `5.InventoryPage.js`.
+- **Exceção documentada (v4.0):** o menu lateral (react-burger-menu) não tem `data-test` → `#react-burger-menu-btn`, `#react-burger-cross-btn` e `.bm-menu-wrap`, só dentro de `5.InventoryPage.js`. Os `data-test` `open-menu`/`close-menu` ficam nos ícones, cobertos pelo botão transparente: clicar neles falha com `is being covered by another element` (2026-12-21, P2-08.08).
 - **Zero esperas mágicas:** `cy.wait(<ms>)` é proibido para sincronização de fluxo. Exceção documentada e única no repositório: `cypress/support/e2e.js` usa `cy.wait(300)` como estabilização de I/O antes da escrita de screenshot — isso não é sincronização de teste e não deve ser copiado como padrão para novos specs. Toda nova sincronização deve usar asserções sobre o DOM (`.should(...)`) ou aliases de rede (`cy.wait('@alias')`).
 
 ### 3.6 Anti-falso-positivo `[R-AFP]`

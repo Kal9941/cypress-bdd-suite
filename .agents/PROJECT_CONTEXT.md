@@ -36,9 +36,10 @@ Contagem estrita de blocos `Scenario` (BDD) e `it()` (legado):
 | `6.storage.feature` | 4 | localStorage e cookie de sessão (v5) | BDD ativo |
 | `7.node_files.feature` | 3 | `cy.writeFile`/`readFile`, `cy.task`, `cy.exec` (v5) | BDD ativo |
 | `8.network.feature` | 7 | `cy.intercept` `@mocked`: spy, stub, delay, resposta modificada (v5) | BDD ativo |
-| **Subtotal BDD (executado por `npm test`)** | **49** | | 35 de paridade com `playwright-e2e-portfolio` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 14 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7) |
+| `9.responsive.feature` | 3 | `cy.viewport` em iphone-x, ipad-2 e macbook-15 (v5) | BDD ativo |
+| **Subtotal BDD (executado por `npm test`)** | **52** | | 35 de paridade com `playwright-e2e-portfolio` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 17 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3) |
 | `v1_legacy/*.cy.js` (4 arquivos) | 21 | espelho 1:1 dos 21 cenários da v2/v3 | excluído do run padrão por `excludeSpecPattern` |
-| **Total no repositório** | **70** | | |
+| **Total no repositório** | **73** | | |
 
 Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1. Histórico: `LOGS.md` §1.
 
@@ -64,6 +65,7 @@ cypress/
 │   ├── 6.storage.feature        # BDD — localStorage e cookie de sessão (4 cenários)
 │   ├── 7.node_files.feature     # BDD — cy.task, arquivos e cy.exec (3 cenários)
 │   ├── 8.network.feature        # BDD @mocked — cy.intercept (7 cenários)
+│   ├── 9.responsive.feature     # BDD — cy.viewport por dispositivo (3 cenários)
 │   └── v1_legacy/                # Specs .cy.js tradicionais — EXCLUÍDAS do run padrão
 ├── pages/                        # Page Object Model — locators + ações de UI
 │   ├── 1.LoginPage.js
@@ -177,6 +179,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | `6.storage.feature` | §10.7 | 4 | localStorage, cookie de sessão | SauceDemo inventário/carrinho |
 | `7.node_files.feature` | §10.8 | 3 | Node task, arquivos, shell | disco local (`cypress/reports/`) |
 | `8.network.feature` | §10.9 | 7 | Rede `@mocked` | imagens `/assets/*-1200x1500-*.jpg`, `submit.backtrace.io`, `GET /users` |
+| `9.responsive.feature` | §10.10 | 3 | Layout por viewport | SauceDemo inventário |
 | `v1_legacy/*.cy.js` | §10.5 | 21 | espelho legado (fora do `npm test`) | idem |
 
 ### 10.1 `1.login.feature` — Authentication & Security Tests
@@ -292,3 +295,12 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | 5 | L:35 | Should send the error report without reaching the real tracker | Ativo |
 | 6 | L:44 | Should surface a server error from a stubbed users API | Ativo |
 | 7 | L:50 | Should modify a real API response before the page reads it | Ativo |
+
+### 10.10 `9.responsive.feature` — Responsive Layout by Device Viewport
+> `Scenario Outline` (3 exemplos), sessão cacheada. Medido em 2026-12-21: 1 produto por linha em iphone-x (375) e ipad-2 (768), 2 em macbook-15 (1440); o dropdown de ordenação vira ícone (40 px) abaixo do desktop, não asseverado (depende de CSS).
+
+| # | Local | Nome | Status |
+|---|---|---|---|
+| 1 | L:11 | Should keep the purchase flow usable on iphone-x | Ativo |
+| 2 | L:11 | Should keep the purchase flow usable on ipad-2 | Ativo |
+| 3 | L:11 | Should keep the purchase flow usable on macbook-15 | Ativo |
