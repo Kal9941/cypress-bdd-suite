@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-21 · Task 8 · layout medido nos 3 presets antes de escrever (spec `zz-*` apagado); RED 3/3 por step indefinido; 1ª rodada vermelha: `img[data-test="close-menu"]` coberto pelo botão transparente → `#react-burger-cross-btn`; GREEN 3/3; `5.inventory` 5/5.
 - 2026-12-21 · `AGENTS.md` §0 `[R-COMMITOK]` e §6.3, skill `pre-commit` · regra nova (operador): o agente faz o merge da PR com CI verde e sem review pendente.
 - 2026-12-21 · `ROADMAP.md`, PR #11 · sub-tarefas P2-08.01–07 saíram da tabela; nota de progresso do P2-08 atualizada; 0 `.only`/`.skip`/`@focus` (Grep); commit do ACF 2.3.0 reescrito em pt-BR.
 - 2026-12-11 · P2-12 · prefs de cache: 3→1 falha; `image.cache.size=0` travou o Firefox (descartado); medição de tempos mostrou `cy.visit` preso ao `load` até as imagens atrasadas (5,6 s); após navegação pela SPA, `8.network` 7/7 em Firefox e Chrome.
@@ -21,6 +22,7 @@
 
 ## 2. Log Executivo de Entregas (mais recente primeiro)
 > Item entregue do backlog vira ≤ 3 linhas aqui (data, PR, resultado, o que cobre) — `AGENTS.md` `[R-SYNC]`.
+- 2026-12-21 · **P2-08.08 (v5 F4, Task 8)** · `9.responsive.feature` (3, `Scenario Outline`): `cy.viewport` em iphone-x/ipad-2/macbook-15 prova `innerWidth`, produtos por linha (1/1/2), menu lateral abre e fecha, carrinho com badge 1. 52 cenários BDD.
 - 2026-12-11 · **P2-12** · `8.network` verde no Firefox: cache HTTP desligado por preferência no `before:browser:launch`; cenário de atraso via navegação da SPA e prova pela rede. Libera o Firefox na matriz (P2-08.12).
 - 2026-12-11 · **P2-09** · Cypress `15.19.0` → `15.21.2`: fim do `Error: * is not a valid URL` na 2ª spec em Chrome/Edge 158. Destrava a matriz de navegadores (P2-08.12).
 - 2026-12-11 · **P2-08.07 (v5 F3, Task 7)** · `8.network.feature` `@mocked` (7): spy/stub/404/delay de imagens, relatório de erro do `error_user` stubado, 500 stubado e resposta real modificada; `[R-MOCK]` reescrita. 49 cenários BDD.

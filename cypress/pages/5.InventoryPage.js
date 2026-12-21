@@ -10,6 +10,8 @@ class InventoryPage {
     // Third-party side menu (react-burger-menu): no data-test on the button or the container
     menuButton: () => cy.get('#react-burger-menu-btn'),
     menuContainer: () => cy.get('.bm-menu-wrap'),
+    // The `close-menu` data-test sits on an icon covered by this transparent button (the real click target)
+    menuCloseButton: () => cy.get('#react-burger-cross-btn'),
     logoutLink: () => cy.get('[data-test="logout-sidebar-link"]'),
     // Product images: data-test is `inventory-item-<slug>-img`
     productImages: () => cy.get('[data-test^="inventory-item-"][data-test$="-img"]')
@@ -40,6 +42,26 @@ class InventoryPage {
       .productImages()
       .should('have.length.greaterThan', 0)
       .then(($images) => Cypress._.map($images, (img) => ({ complete: img.complete, width: img.naturalWidth })));
+  }
+
+  // Resolves to how many product cards share the first row of the grid (same top edge)
+  getItemsPerRow() {
+    return this.elements
+      .items()
+      .should('have.length.greaterThan', 0)
+      .then(($items) => {
+        const tops = Cypress._.map($items, (item) => Math.round(item.getBoundingClientRect().top));
+        return tops.filter((top) => top === tops[0]).length;
+      });
+  }
+
+  // Opens the side menu and proves it is open before closing it again
+  openAndCloseMenu() {
+    this.elements.menuContainer().should('have.attr', 'hidden');
+    this.elements.menuButton().click();
+    this.elements.menuContainer().should('have.attr', 'aria-hidden', 'false');
+    this.elements.logoutLink().should('be.visible');
+    this.elements.menuCloseButton().click();
   }
 
   logout() {

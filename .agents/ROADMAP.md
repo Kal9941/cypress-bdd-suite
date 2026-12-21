@@ -3,7 +3,7 @@
 > **Atualizado:** 2026-12-21 · **Como ler:** quente até `<!-- fim-quente -->` — §1 números, §2 tabela do backlog (título + 1 linha), §3 ponteiro, §4 multi-sessão. Frio: §5 corpo de cada item (abrir por `Grep "#### P1-01"`). Histórico de validações e entregas: `LOGS.md`.
 
 ## 1. Status
-- **70 blocos de teste** — 49 Scenarios BDD ativos em `npm test` (`1.login` 12 · `2.cart` 6 · `3.checkout` 5 · `4.user_api` 7 · `5.inventory` 5 · `6.storage` 4 · `7.node_files` 3 · `8.network` 7) + 21 `it()` legados em `v1_legacy/`, preservados e excluídos do run padrão. Mesma fonte de `PROJECT_CONTEXT.md` §1.
+- **73 blocos de teste** — 52 Scenarios BDD ativos em `npm test` (`1.login` 12 · `2.cart` 6 · `3.checkout` 5 · `4.user_api` 7 · `5.inventory` 5 · `6.storage` 4 · `7.node_files` 3 · `8.network` 7 · `9.responsive` 3) + 21 `it()` legados em `v1_legacy/`, preservados e excluídos do run padrão. Mesma fonte de `PROJECT_CONTEXT.md` §1.
 - Exceções ativas (`.only`/`.skip`/`@focus`, desativados, vermelhos propositais): nenhuma (Grep em `cypress/e2e/` e `cypress/support/`, 2026-12-21).
 - Versão do projeto: v4.0.0 (`package.json`). Releases: tags `v1.0.0`…`v4.0.0` no GitHub (`LOGS.md` §2).
 
@@ -21,7 +21,6 @@
 | P2-04 | Testes de contrato (schema) da API | trocar asserções pontuais por schema (`ajv`/`zod`) | §5 P2-04 |
 | P2-11 | Spec ~30 s mais lenta sem falha | 2 rodadas (`5.inventory`, `3.checkout`): tempo fora dos cenários; hipótese: screenshot engolido pelo guard | §5 P2-11 |
 | P2-08 | Release v5.0.0 — vitrine de recursos do Cypress | 7 fases/PRs; fecha P2-01, P2-02, P2-06 e P2-07 | §5 P2-08 |
-| P2-08.08 | F4 · `9.responsive.feature` | `cy.viewport` em iphone-x, ipad-2 e macbook-15 | plano Task 8 |
 | P2-08.09 | F4 · `10.interactions.feature` | `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger` | plano Task 9 |
 | P2-08.10 | F5 · `11.accessibility.feature` `@a11y` | `cypress-axe` com violações conhecidas listadas | plano Task 10 |
 | P2-08.11 | F5 · `12.visual.feature` `@visual` | snapshot visual, baseline só Linux/Chrome no CI | plano Task 11 |
@@ -79,5 +78,5 @@
 - Fases, uma PR cada: (1) fundação — comandos customizados, tags/retries, evidência em falha (fecha P2-02/06/07); (2) `cy.session` (fecha P2-01), storage/cookies, Node/arquivos; (3) rede `@mocked` com `cy.intercept` + reescrita de `[R-MOCK]`; (4) `cy.viewport` + interação avançada; (5) `cypress-axe` `@a11y` + regressão visual `@visual`; (6) CI com action oficial e matriz Chrome/Firefox/Edge; (7) release: README, `5.0.0`, `LOGS.md`, tag.
 - Decisões: screenshot `PASS-*` mantido (padrão `cypress-enterprise-suite`) com `timeout: 60000`, pulado no `cypress open` e filtro de API pelo caminho da spec; `npm test` exclui `@visual`; baseline visual só Linux/Chrome no CI; `v1_legacy/` não adota a infra nova.
 - Fora: Component Testing, `cy.origin`, Cypress Cloud (só nota no README), TypeScript. P1-02/03/04 ficam para depois da v5.
-- Progresso 2026-12-21: F1–F3 entregues (P2-08.01–07, PRs #6, #7 e #8; `LOGS.md` §2), mais P2-09 e P2-12 (PRs #9 e #10), que destravam a matriz da F6. `npm test` 49/49. Próxima: F4 (P2-08.08). Ledger local: `.superpowers/sdd/2026-12-11-v5-cypress-showcase/progress.md` (git-ignorado; se sumir, retomar pelo `git log`).
+- Progresso 2026-12-21: F1–F3 entregues (P2-08.01–07, PRs #6, #7 e #8; `LOGS.md` §2), mais P2-09 e P2-12 (PRs #9 e #10), que destravam a matriz da F6. `npm test` 49/49. F4: P2-08.08 entregue (2026-12-21, 52 cenários); próxima P2-08.09. Ledger local: `.superpowers/sdd/2026-12-11-v5-cypress-showcase/progress.md` (git-ignorado; se sumir, retomar pelo `git log`).
 - Execução: nativa, nesta ordem, pelas sub-tarefas `P2-08.01`–`P2-08.13` da tabela §2 (cada uma = 1 Task do plano, com passos e validação lá). Sub-tarefa entregue sai da tabela; ao fim, o P2-08 inteiro vira ≤ 3 linhas em `LOGS.md` §2.
