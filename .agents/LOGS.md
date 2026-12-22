@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-22 · `.agents/` · pedido do operador · ACF v2.9.0: lint exige linha no Mapa para cada seção fria e conta `[QUENTE]` entre crases; correções nos guards e no `pre-commit`.
 - 2026-12-22 · `.agents/`, `.github/` · pedido do operador · ACF v2.8.0: política de merge `auto-on-green`, `main` só por PR com squash, commits em inglês checados no CI; repositório e pasta renomeados de `qa-cypress-portfolio` para `cypress-bdd-suite`.
 - 2026-12-22 · `.agents/`, `scripts/lint-agents.js` · pedido do operador · ACF v2.7.0: `ask-destructive.js` não pergunta quando nada se perde (temporários, build, texto); `[R-DESTRUCT]` ajustada; lint verde.
 - 2026-12-21 · `8.network`, `getImageStates` · run 50938632972 · `[R-FLAKY]`: 'every product image to load' vermelho 3× na `main` e verde na nova rodada, mesmo conteúdo; causa: largura lida em `.then` (uma vez só); vira query `imageStates`. Sonda `zz-*` (apagada, imagem +1,5 s, sem retry): RED antes, GREEN depois; imagem 404 ainda reprova; `8.network` 7/7 sem retry.

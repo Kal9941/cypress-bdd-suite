@@ -49,6 +49,8 @@ Esta skill é genérica. O que é específico do projeto — flags de `env`, pol
 - Executar em sequência, sem pausa intermediária (o operador autorizou ao invocar a skill):
   ```bash
   git checkout -b <tipo>/<nome-curto>
+  git add <arquivos desta entrega>   # pelo nome: arquivos de outras sessões ficam de fora
+  git commit -F <arquivo da mensagem>
   git push -u origin <tipo>/<nome-curto>
   gh pr create --base <principal> --head <tipo>/<nome-curto> --title "<título do commit>"
   ```
