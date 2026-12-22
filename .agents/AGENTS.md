@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · QA Cypress Portfolio (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-21 · **Template ACF:** v2.5.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-21 · **Template ACF:** v2.6.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -38,6 +38,11 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Início de resposta sobre uma issue/tarefa | `[R-ISSUE]`: declarar o identificador dito pelo operador no chat; sem identificador → perguntar antes de agir |
 | Antes de codificar | `[R-EVID]`: evidência primeiro (log, erro, código real), nunca chute; `[R-CRIT]`: avaliar a sugestão do operador antes de implementar |
 | Antes de mudar arquitetura | `[R-PLANO]`: plano aprovado pelo operador antes de implementar |
+| Relatar uma execução de testes ou checagem | `[R-RESULT]`: comando + passaram / falharam / pulados / instáveis / não rodados. Zero testes executados, ou menos que o esperado, não é aprovação |
+| Alterar, pular ou apagar um teste existente | `[R-TESTGUARD]`: só quando o requisito mudou ou o próprio teste está comprovadamente errado (`[R-CAUSA]`); citar o teste e o motivo no resumo. Nunca apagar, afrouxar, pular ou criar caso especial para ficar verde; teste e especificação em conflito → parar e perguntar |
+| Antes de operação destrutiva ou irreversível (drop, `reset --hard`, force-push, exclusão em massa) | `[R-DESTRUCT]`: ok do operador para aquele alvo exato, em **qualquer** ambiente; olhar antes o que será perdido. O ok de um alvo não vale para o próximo |
+| Antes de escrever função, componente, page object, step ou helper | `[R-REUSE]`: procurar um existente e estendê-lo; o que substitui remove o substituído na mesma mudança |
+| Adicionar dependência | `[R-DEPS]`: só se a stack atual não resolver; confirmar o nome exato no registro oficial, fixar a versão, commitar o lockfile, citar no resumo |
 | Corrigir uma falha | `[R-DIAG]`: 2 tentativas na mesma causa ou 3 fixes no mesmo alvo → parar e perguntar; `[R-CAUSA]`: bug real × erro de teste/ambiente |
 | Fechar o turno | `[R-SYNC]`: docs sincronizados no mesmo turno; resumo com o que foi tocado (`[R-QUEMEU]`, `[R-WHO]`) |
 | Escrever comentário, commit ou doc | `[R-COMENT]`: docs de `.agents/` e commits em português do Brasil; comentários de código em inglês (padrão do repositório) |
@@ -67,15 +72,16 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Quando | Verificar |
 |---|---|
 | Criar/alterar cenário ou `it()` | `[R-ONLY]` (§1.3): escopar com `.only`/`@focus` e rodar só o alvo; `[R-POM]`/`[R-NOME]` (§3.1) na escrita |
-| Antes de escrever ou mockar um teste | `[R-REAL]`: medir o sistema real (UI, API, dados) primeiro; contrato "sugerido" é medido antes de ser afirmado |
-| Escolher um seletor | `[R-SEL]` (§3.5): seguir a hierarquia de seletores de lá; nunca espera estática |
-| Escrever uma asserção | `[R-AFP]` (§3.6): ela tem de poder falhar; nenhuma asserção principal só dentro de um `if` |
-| Rodar testes | `[R-SCOPE]`: só o que a tarefa toca (cenário/spec isolado); regressão completa só a pedido expresso do operador |
-| Um teste acha defeito do produto | `[R-CAUSA]`, `[R-FINDING]`: reportar com evidência; nunca dobrar o teste ao bug nem pular para ficar verde |
-| Pedido lista testes a escrever | `[R-TRIAGE]`: triagem (o quê, onde, com que dados) aprovada pelo operador antes de escrever qualquer teste |
+| Antes de escrever ou mockar um teste | `[R-REAL]`: medir o sistema real para seletores, formato e tempo; o **resultado esperado** vem do requisito ou do operador. Sem fonte → perguntar, ou rotular o teste como "caracterização" (caso dos alvos de demonstração). Medido ≠ exigido → `[R-FINDING]` |
+| Escolher um seletor | `[R-SEL]` (§3.5): seguir a hierarquia de seletores de lá; nunca espera estática. Seletor trocado após uma falha aponta para o **mesmo** elemento e propósito, confirmado na tela real; ferramentas de autocorreção obedecem a `[R-TESTGUARD]` |
+| Escrever uma asserção | `[R-AFP]` (§3.6): conferir o efeito que importa ao usuário, não só a mensagem. Antes do ok, ver a asserção principal **falhar** uma vez, reverter e citar a falha. Checagem de ausência prova antes que a tela é a certa; nenhuma asserção principal só dentro de um `if` |
+| Um teste falha e depois passa sem mudança | `[R-FLAKY]`: é instável, não aprovado: relatar e achar a causa (muitas vezes, o produto). Nunca usar retry, espera ou timeout maior como correção; repetir só para medir |
+| Rodar testes | `[R-SCOPE]`: só o que a tarefa toca (cenário/spec isolado); regressão completa só a pedido expresso do operador. Mudança em page object, step ou fixture compartilhado roda também os dependentes, ou os lista como não rodados |
+| Um teste acha defeito do produto | `[R-CAUSA]`, `[R-FINDING]`: reportar com evidência; nunca dobrar o teste ao bug nem pular para ficar verde. Defeito conhecido continua afirmando o comportamento **exigido**, como falha esperada ligada ao registro; exceção: os defeitos propositais dos usuários do SauceDemo são o próprio alvo do teste, afirmados como são e rotulados |
+| Pedido lista testes a escrever | `[R-TRIAGE]`: triagem (o quê, onde, com que dados) aprovada pelo operador antes de escrever qualquer teste; cada um declara o risco que cobre, com casos negativos e de limite e sem duplicatas |
 | `.only`/`@focus` próprio sem o "ok" do operador | `[R-LOCK]`: sessão travada: nenhum outro teste é escrito ou rodado até esse ser validado ou liberado |
 | Precisa de um diagnóstico descartável | `[R-SCRATCH]`: arquivo `zz-*` fora da suíte canônica ou script na pasta de rascunho, apagado antes do fim do turno |
-| Teste dependeria de um registro específico | `[R-TIMELESS]`: criar o dado no teste ou descobri-lo em tempo de execução; nunca um registro fixo que pode mudar |
+| Teste dependeria de um registro específico | `[R-TIMELESS]`: criar o dado no teste ou descobri-lo em tempo de execução; nunca um registro fixo que pode mudar. Todo teste passa sozinho e em qualquer ordem e zera o estado compartilhado **antes** de começar |
 | Teste precisa de nome, usuário ou valor | `[R-DATA]`: dos módulos de dados compartilhados ou do arquivo de ambiente, nunca literal no step |
 | Planejar cobertura | `[R-COVERAGE]`: toda funcionalidade do inventário (`PROJECT_CONTEXT.md`) tem teste ou lacuna explícita e datada |
 | Citar um teste em resposta, relatório ou doc | `[R-TEST-ID]`: `<arquivo>.feature › <cenário>` |

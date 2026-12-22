@@ -26,6 +26,7 @@ Esta skill é genérica. O que é específico do projeto — flags de `env`, pol
 
 ## 4. Isolamento (obrigatório mesmo após `/atualiza-context`)
 - `grep -n "it\.only\|context\.only\|describe\.only"` nas specs — **bloqueante**; `.only` aguardando aprovação do operador impede o commit, avisar.
+- Testes existentes (`[R-TESTGUARD]`): se o projeto tem `.agents/guards/check-tests.js`, rodar. Cada teste listado precisa do motivo (requisito mudou, ou o teste estava comprovadamente errado) na mensagem de commit; sem motivo, parar e perguntar ao operador.
 - Resíduos: se `/atualiza-context` rodou, só confirmar que nada novo apareceu; senão, varredura completa (dumps, temporários, specs descartáveis).
 
 ## 5. Mensagem de commit
