@@ -18,4 +18,5 @@ cypress/results/
 .env.local
 
 # AI agent session artifacts (governance lives in .agents/)
-.claude/
+.claude/*
+!.claude/settings.json
