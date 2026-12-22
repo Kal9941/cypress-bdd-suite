@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-21 · `.agents/`, `scripts/lint-agents.js` · pedido do operador · ACF v2.6.0: `[R-RESULT]`, `[R-TESTGUARD]`, `[R-DESTRUCT]`, `[R-REUSE]`, `[R-DEPS]` e `[R-FLAKY]` novas, regras de QA revisadas, `guards/`; lint verde.
 - 2026-12-21 · `.agents/`, `scripts/lint-agents.js`, `cypress.yml` · pedido do operador · ACF v2.5.0: linter novo, skills em pt-BR com as mudanças da 2.4.0 e 2.5.0, `[R-FRESH]` e `[R-COUNT]`, lint de docs no CI; lint verde.
 - 2026-12-21 · Task 9 · probe `zz-*` (apagado): ordem do Tab, `trigger('click')` abre o menu, `trigger('change')` ordena, menu esconde com relógio congelado, `mouseover` sem efeito; RED 5/5 por step indefinido; GREEN 5/5; `1.login` + `5.inventory` 17/17.
 - 2026-12-21 · Task 8 · layout medido nos 3 presets antes de escrever (spec `zz-*` apagado); RED 3/3 por step indefinido; 1ª rodada vermelha: `img[data-test="close-menu"]` coberto pelo botão transparente → `#react-burger-cross-btn`; GREEN 3/3; `5.inventory` 5/5.
