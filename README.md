@@ -75,6 +75,7 @@ Page Object Model + Cucumber: Gherkin features describe behavior, thin step defi
 | Command | Type | Where it is used | Why |
 | :--- | :--- | :--- | :--- |
 | `cy.getByTestId(id)` | Query (`addQuery`) | [`1.LoginPage.js`](cypress/pages/1.LoginPage.js) | Retries like `cy.get`, so chained assertions keep retrying |
+| `.imageStates()` | Query (`addQuery`) | [`5.InventoryPage.js`](cypress/pages/5.InventoryPage.js) | Re-reads the load state of the images while the chained assertion retries |
 | `.texts()` | Child | Cart, Checkout and Inventory Page Objects | Gets the trimmed visible text of a list, in DOM order |
 | `cy.login(user, pass)` | Parent | [`2.cart.steps.js`](cypress/support/step_definitions/2.cart.steps.js) | Shared login step that still goes through the Page Object |
 | `type(..., { sensitive: true })` | Overwrite | Password field | Types the real value but hides it in the Command Log |

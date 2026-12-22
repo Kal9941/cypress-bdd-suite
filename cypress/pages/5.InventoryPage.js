@@ -82,7 +82,7 @@ class InventoryPage {
     return this.elements
       .productImages()
       .should('have.length.greaterThan', 0)
-      .then(($images) => Cypress._.map($images, (img) => ({ complete: img.complete, width: img.naturalWidth })));
+      .imageStates();
   }
 
   // Resolves to how many product cards share the first row of the grid (same top edge)

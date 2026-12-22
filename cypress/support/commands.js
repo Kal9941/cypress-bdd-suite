@@ -8,6 +8,12 @@ Cypress.Commands.addQuery('getByTestId', function (testId, options = {}) {
   return (subject) => getFn(subject);
 });
 
+// Query: load state of every image in the subject. A query (not `.then`, which runs once) is re-read
+// while a chained assertion retries, so an image that finishes loading late is still seen.
+Cypress.Commands.addQuery('imageStates', () => ($images) =>
+  Cypress._.map($images, (img) => ({ complete: img.complete, width: img.naturalWidth }))
+);
+
 // Child command: yields the trimmed visible text of every element in the subject, in DOM order
 Cypress.Commands.add('texts', { prevSubject: 'element' }, ($elements) =>
   Cypress._.map($elements, (el) => el.innerText.trim())
