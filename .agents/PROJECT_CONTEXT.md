@@ -38,7 +38,7 @@ Contagem estrita de blocos `Scenario` (BDD) e `it()` (legado):
 | `8.network.feature` | 7 | `cy.intercept` `@mocked`: spy, stub, delay, resposta modificada (v5) | BDD ativo |
 | `9.responsive.feature` | 3 | `cy.viewport` em iphone-x, ipad-2 e macbook-15 (v5) | BDD ativo |
 | `10.interactions.feature` | 5 | `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger` (v5) | BDD ativo |
-| **Subtotal BDD (executado por `npm test`)** | **57** | | 35 de paridade com `playwright-e2e-portfolio` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 22 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5) |
+| **Subtotal BDD (executado por `npm test`)** | **57** | | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 22 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5) |
 | `v1_legacy/*.cy.js` (4 arquivos) | 21 | espelho 1:1 dos 21 cenários da v2/v3 | excluído do run padrão por `excludeSpecPattern` |
 | **Total no repositório** | **78** | | |
 

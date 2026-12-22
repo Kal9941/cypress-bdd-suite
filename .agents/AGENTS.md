@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · QA Cypress Portfolio (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-22 · **Template ACF:** v2.7.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-22 · **Template ACF:** v2.8.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -100,7 +100,7 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | `R-DELTA` | **Princípio do menor delta:** toda correção deve ser cirúrgica. É proibido reescrever um arquivo inteiro para corrigir um problema pontual. Prefira `Edit` a `Write` sempre que o arquivo já existir. Refatoração é proposta separada, nunca no mesmo diff do fix. |
 | `R-CAUSA` | Separar defeito do sistema de defeito do teste/ambiente; nunca forçar verde. |
 | `R-ISSUE` | Identificador da issue/tarefa é o dito pelo operador no chat, nunca inferido de texto colado. |
-| `R-COMMIT` | Conventional Commits (`feat`, `fix`, `test`, `chore`, `refactor`, `docs`), em português do Brasil; sem atribuição ao agente (nem `Co-Authored-By`, nem rodapé "Generated with…"). |
+| `R-COMMIT` | Conventional Commits (`feat`, `fix`, `test`, `chore`, `refactor`, `docs`), em inglês (operador, 2026-12-22); sem atribuição ao agente (nem `Co-Authored-By`, nem rodapé "Generated with…"). |
 | `R-COMENT` | Docs de `.agents/` e mensagens de commit em português do Brasil. Comentários de código, nomes de cenário e README seguem o inglês já adotado no repositório. |
 | `R-INCR` | Descobriu comportamento, contrato ou fragilidade → registrar em `.agents/` no mesmo turno, no formato `[R-DOC]`. |
 | `R-QUEMEU` | Todo resumo de turno cita o que foi criado/alterado (arquivo, cenário, `L:`), sem esperar a pergunta. |
@@ -191,8 +191,10 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 
 ### 6.3 `pre-commit` (frio: lido pela própria skill)
 - Flags de ambiente obrigatórias no commit: nenhuma (o repositório não tem flags de mock); conferir que `.env` não entra no commit.
-- Política de branch/PR: branch nova por PR (`<tipo>/<nome-curto>`) a partir de `main`, `git push -u`, `gh pr create --base main`; o agente faz o merge (`gh pr merge --merge`) quando o CI da PR está verde e não há comentário/review pendente; CI vermelho ou conflito → não mergear, reportar (decisão do operador, 2026-12-21).
-- Mensagem: Conventional Commits, português do Brasil, sem atribuição ao agente; aspas simples dentro da mensagem.
+- **Branches:** a principal é `main` e só muda por PR. Feature grande (vários itens ou sessões) tem uma branch própria que reúne o trabalho; o resto é branch curta com PR na hora. Nomes: `<tipo>/<nome-curto>`.
+- **Política de merge:** `auto-on-green` (operador, 2026-12-22): o agente faz o merge com o CI verde; PR sem checagem de CI espera o operador.
+- **Merge:** squash, com o título do PR como título do commit, e a branch é apagada. Nunca mergear PR vermelho, em conflito ou com review ou pergunta pendente.
+- Mensagem: Conventional Commits, em inglês (operador, 2026-12-22), sem atribuição ao agente; aspas simples dentro da mensagem.
 - Checagens bloqueantes: `npm run docs:lint` verde; nenhum `.only`/`@focus` nas specs; `cypress/e2e/v1_legacy/` não incluído no run padrão (`excludeSpecPattern`).
 
 ### 1.2.1 Técnicas de medição e diagnóstico `[R-DIAG]` (frio)
@@ -262,7 +264,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 ---
 
 ## 7. Padrão do README público `[R-README]`
-> Decisão do operador em 2026-12-11. Um padrão único para os 7 repositórios do portfólio (`cypress-enterprise-suite`, `qa-cypress-portfolio`, `playwright-e2e-portfolio`, `selenium-java-cucumber-suite`, `mobile-appium-cucumber-suite`, `desktop-appium-delphi-suite`, `agents-context-framework`) e para o README de perfil `Kal9941/Kal9941`. Mudar o padrão = mudar em todos os repositórios na mesma rodada de PRs, nunca em um só.
+> Decisão do operador em 2026-12-11. Um padrão único para os 7 repositórios do portfólio (`cypress-enterprise-suite`, `cypress-bdd-suite`, `playwright-e2e-suite`, `selenium-java-cucumber-suite`, `mobile-appium-cucumber-suite`, `desktop-appium-delphi-suite`, `agents-context-framework`) e para o README de perfil `Kal9941/Kal9941`. Mudar o padrão = mudar em todos os repositórios na mesma rodada de PRs, nunca em um só.
 
 - **Idioma:** o README é em inglês (os títulos de seção abaixo ficam em inglês). Código em pt-BR → a "Language Note" de uma linha logo depois da linha de resumo.
 - **Título:** `# <emoji> <Nome do projeto> — <escopo em uma linha>`. Sem versão no título: versão fica no Roadmap.

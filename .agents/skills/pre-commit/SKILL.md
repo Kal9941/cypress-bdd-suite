@@ -45,14 +45,18 @@ Esta skill é genérica. O que é específico do projeto — flags de `env`, pol
 ```
 
 ## 6. Branch, push e PR
-- Seguir a política da Particularidade. Padrão quando ela não disser outra coisa: **branch nova por PR**, nomeada pelo escopo (`<tipo>/<nome-curto>`), mesmo que a branch atual já seja de feature; nunca commitar direto na branch principal.
+- Seguir a política da Particularidade. Padrão quando ela não disser outra coisa: **branch nova por PR**, nomeada pelo escopo (`<tipo>/<nome-curto>`); nunca commitar direto na branch principal. Feature grande em andamento continua na própria branch até ficar completa.
 - Executar em sequência, sem pausa intermediária (o operador autorizou ao invocar a skill):
   ```bash
   git checkout -b <tipo>/<nome-curto>
   git push -u origin <tipo>/<nome-curto>
   gh pr create --base <principal> --head <tipo>/<nome-curto> --title "<título do commit>"
   ```
-  Corpo do PR = mesmo detalhamento da mensagem de commit. O merge segue a Particularidade; sem regra lá, é manual, do operador.
+  Corpo do PR = mesmo detalhamento da mensagem de commit.
+- **Merge** pela linha `**Política de merge:**` da §6.3 (sem a linha → perguntar ao operador e registrar a resposta):
+  - `auto-on-green`: acompanhar o CI (`gh pr checks <n> --watch`). Tudo verde, sem conflito nem review ou pergunta pendente → `gh pr merge <n> --squash --delete-branch` e atualizar a `main` local. Vermelho → corrigir ou reportar, nunca mergear. **Nenhuma checagem no PR** → pedir a aprovação do operador; sem CI não é CI verde.
+  - `manual`: parar no PR aberto e avisar que ele espera o operador.
+  - regra própria do operador: seguir como está escrita.
 - Reportar número e URL do PR.
 
 ## Saída

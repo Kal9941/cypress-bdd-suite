@@ -34,6 +34,7 @@ Ao escrever em `.agents/`, use o idioma e os nomes que o arquivo já usa.
 3. **Nunca ler na abertura:** seções frias sem `[QUENTE]`/`[HOT]`, `LOGS.md`, inventários/tabelas linha a linha, logs de entrega, filas de pedidos inteiras (se o projeto tiver, `[R-QUEUE]`: `Grep` só dos status abertos).
 4. **Medir o estado real, não só o documentado:** `grep -n "it\.only\|context\.only\|describe\.only"` e `grep -n "\.skip("` nas specs (ou o equivalente que o `AGENTS.md` definir); locks e sessões ativas se o projeto usar; `git status --short`. Divergência entre doc e código entra no relatório.
 5. **Carregar as regras ativas** do `AGENTS.md` quente: checklist de disciplina, orçamento de diagnóstico, ciclo de vida de `.only`/`.skip`, execução de testes, multi-sessão, sincronização de docs. Mapear as contagens canônicas (`[R-COUNT]`; `PROJECT_CONTEXT.md` §1, `ROADMAP.md` §1) e o índice de cobertura (`PROJECT_CONTEXT.md` §10.0 ou equivalente).
+6. **Política de merge, uma vez por projeto:** `Grep '\*\*(Merge policy|Política de merge):\*\*' .agents/AGENTS.md`. Sem a linha, ou com um placeholder `{{...}}`, perguntar ao operador (`auto-on-green` recomendado, `manual` ou regra própria) e gravar a resposta na §6.3. Preenchida, nunca perguntar de novo.
 
 ## Relatório de confirmação (compacto, sem despejar o conteúdo lido)
 - 🔖 **Sessão:** o que a Particularidade pedir (rótulo da aba, outras abas ativas, limpeza diária, locks de terceiros). Omitir se o projeto não for multi-aba.
