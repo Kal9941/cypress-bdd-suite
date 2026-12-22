@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · QA Cypress Portfolio (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-21 · **Template ACF:** v2.6.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-22 · **Template ACF:** v2.7.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -40,7 +40,7 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Antes de mudar arquitetura | `[R-PLANO]`: plano aprovado pelo operador antes de implementar |
 | Relatar uma execução de testes ou checagem | `[R-RESULT]`: comando + passaram / falharam / pulados / instáveis / não rodados. Zero testes executados, ou menos que o esperado, não é aprovação |
 | Alterar, pular ou apagar um teste existente | `[R-TESTGUARD]`: só quando o requisito mudou ou o próprio teste está comprovadamente errado (`[R-CAUSA]`); citar o teste e o motivo no resumo. Nunca apagar, afrouxar, pular ou criar caso especial para ficar verde; teste e especificação em conflito → parar e perguntar |
-| Antes de operação destrutiva ou irreversível (drop, `reset --hard`, force-push, exclusão em massa) | `[R-DESTRUCT]`: ok do operador para aquele alvo exato, em **qualquer** ambiente; olhar antes o que será perdido. O ok de um alvo não vale para o próximo |
+| Antes de operação destrutiva ou irreversível (drop, `reset --hard`, force-push, exclusão em massa) | `[R-DESTRUCT]`: ok do operador para aquele alvo exato, em **qualquer** ambiente; olhar antes o que será perdido. O ok de um alvo não vale para o próximo. Não precisa perguntar quando nada se perde: pastas temporárias, saída de build, descartáveis criados nesta sessão |
 | Antes de escrever função, componente, page object, step ou helper | `[R-REUSE]`: procurar um existente e estendê-lo; o que substitui remove o substituído na mesma mudança |
 | Adicionar dependência | `[R-DEPS]`: só se a stack atual não resolver; confirmar o nome exato no registro oficial, fixar a versão, commitar o lockfile, citar no resumo |
 | Corrigir uma falha | `[R-DIAG]`: 2 tentativas na mesma causa ou 3 fixes no mesmo alvo → parar e perguntar; `[R-CAUSA]`: bug real × erro de teste/ambiente |

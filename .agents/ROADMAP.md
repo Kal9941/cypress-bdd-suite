@@ -1,6 +1,6 @@
 # ROADMAP.md — Status, Backlog Priorizado e Coordenação · QA Cypress Portfolio
 
-> **Atualizado:** 2026-12-21 · **Como ler:** quente até `<!-- fim-quente -->` — §1 números, §2 tabela do backlog (título + 1 linha), §3 ponteiro, §4 multi-sessão. Frio: §5 corpo de cada item (abrir por `Grep "#### P1-01"`). Histórico de validações e entregas: `LOGS.md`.
+> **Atualizado:** 2026-12-22 · **Como ler:** quente até `<!-- fim-quente -->` — §1 números, §2 tabela do backlog (título + 1 linha), §3 ponteiro, §4 multi-sessão. Frio: §5 corpo de cada item (abrir por `Grep "#### P1-01"`). Histórico de validações e entregas: `LOGS.md`.
 
 ## 1. Status
 - **78 blocos de teste** — 57 Scenarios BDD ativos em `npm test` (`1.login` 12 · `2.cart` 6 · `3.checkout` 5 · `4.user_api` 7 · `5.inventory` 5 · `6.storage` 4 · `7.node_files` 3 · `8.network` 7 · `9.responsive` 3 · `10.interactions` 5) + 21 `it()` legados em `v1_legacy/`, preservados e excluídos do run padrão. Mesma fonte de `PROJECT_CONTEXT.md` §1.
