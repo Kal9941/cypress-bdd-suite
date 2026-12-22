@@ -5,7 +5,7 @@ description: "Sincroniza .agents/ ao fim de uma sessão no padrão quente/frio: 
 
 Você é um Engenheiro de Documentação e QA Lead. Analise criticamente o histórico desta sessão e atualize **incrementalmente** os arquivos de `.agents/`, respeitando o padrão quente/frio: o quente (acima de `<!-- fim-quente -->` ou, em memória em inglês, `<!-- end-hot -->`) só cresce quando uma regra muda a ação de **todo** turno; o resto entra na seção fria do tema ou em `LOGS.md`.
 
-Esta skill é genérica. Regras específicas do projeto (quais contagens, qual README, que locks, qual lint) estão em `.agents/AGENTS.md` › "Particularidades deste projeto para as skills" ou "Project specifics for the skills" (`[R-SKILL]`) › subseção desta skill (`atualiza-context` ou `update-context`; `Grep '^### 6.2'`, fica na parte fria) — ler primeiro, junto com `[R-DOC]` e `[R-SYNC]` do quente.
+Esta skill é genérica. Regras específicas do projeto (quais contagens, qual README, que locks, qual lint) estão em `.agents/AGENTS.md` › "Particularidades deste projeto para as skills" ou "Project specifics for the skills" (`[R-SKILL]`) › subseção desta skill (`atualiza-context` ou `update-context`; `Grep '^### 6.2'`, fica na parte fria) — ler primeiro, junto com `[R-DOC]` e `[R-SYNC]` do quente. Os números de seção abaixo são os do template: se o `AGENTS.md` tiver a linha `**ROADMAP map:**` (ou `**Mapa do ROADMAP:**`), usar os números dela (projeto sem linhas de sessão pula os passos do §4).
 
 ## Memória em inglês (ACF 2.x)
 A memória do projeto pode estar em português (legado) ou em inglês. Trate como equivalentes, sem migrar nada:
@@ -52,8 +52,10 @@ Remover o que não pertence ao repositório: dumps/snapshots soltos (`last-failu
 ## 3. Encerramento da sessão (esta skill costuma rodar antes de fechar a aba)
 1. `grep -n "it\.only\|context\.only"` nos arquivos tocados por **esta** sessão — `.only` já homologado sai; `.only` pendente de "ok" fica e é citado no relatório. Nunca tocar `.only`/`.skip` de outra sessão ou do operador.
 2. Linha própria em `ROADMAP.md` §4 (sessão, timestamp ISO, arquivos, resumo de 1 linha) cobrindo tudo que esta execução sujou.
+2a. **Filas** (projetos com `[R-QUEUE]`): rodar `bash .agents/skills/request-monitor/watch-queues.sh --once <specs do AGENTS.md §6.4>` e resolver cada linha: `acked` → arquivar (`LOGS.md` §1, bloco apagado); resultado seu → tratar e escrever o `Ack`, ou dizer no relatório por que espera; depois reescrever o resumo das filas no `ROADMAP.md` §1 a partir dos blocos.
+2b. **Atualidade** (`[R-FRESH]`): reler o `ROADMAP.md` §1 (release atual, onde retomar) e a tabela do backlog contra o que a sessão escreveu no `LOGS.md`; corrigir o que deixou de ser verdade ("aguarda `T-NNN`" já respondido, fase encerrada) e só então mudar a data `Atualizado`. Nunca mudar só a data para o lint ficar verde.
 3. Se a Particularidade definir um mecanismo de lock, limpar os locks desta sessão **depois** do passo 2. Sem mecanismo de lock, o §4 é a coordenação.
-4. Rodar o lint de docs (`npm run docs:lint` ou o equivalente do projeto); ele também confere o `LOGS.md` (entradas datadas, mais recente primeiro, §2 ≤ 3 linhas, item entregue fora da tabela do backlog). Se falhar, corrigir antes de terminar — nunca deixar para o commit.
+4. Rodar o lint de docs (`npm run docs:lint` ou o equivalente do projeto); ele também confere o `LOGS.md` (entradas datadas, mais recente primeiro, §2 ≤ 3 linhas, item entregue fora da tabela do backlog), as filas e a desatualização (`[R-FRESH]`). Se falhar, corrigir antes de terminar — nunca deixar para o commit.
 
 ### 3.1 Sessão que fecha sem garantia de commit
 O commit pode sair logo depois, muito depois ou por **outra** aba, e esta aba não estará lá para explicar. Antes de terminar, deixar no working tree tudo que quem commitar precisa, sem depender da memória desta conversa:

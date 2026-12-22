@@ -170,7 +170,7 @@ AI coding agents work on this repository under the [Agents Context Framework](ht
 | [`ROADMAP.md`](.agents/ROADMAP.md) | prioritized backlog (P0–P2) and work in progress |
 | [`LOGS.md`](.agents/LOGS.md) | what was validated and delivered, and what was removed on purpose |
 
-Session skills in `.agents/skills/`: `inicia-contexto-projeto`, `atualiza-context`, `pre-commit`. `npm run docs:lint` checks the structure.
+Session skills in `.agents/skills/`: `inicia-contexto-projeto`, `atualiza-context`, `pre-commit`. `npm run docs:lint` checks the structure in CI.
 
 ---
 

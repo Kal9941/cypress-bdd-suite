@@ -5,7 +5,7 @@ description: "Inicia o contexto do projeto lendo só a parte quente de .agents/ 
 
 Você está abrindo uma sessão de trabalho neste repositório. Carregue o mínimo que muda a ação do próximo turno e nada mais: o resto é aberto sob demanda, quando o fluxo pedir.
 
-Esta skill é genérica. Tudo que é específico do projeto (registro de sessão multi-aba, flags de ambiente, formato do relatório) vive em `.agents/AGENTS.md`, na seção **"Particularidades deste projeto para as skills"** (ou "Project specifics for the skills"; `[R-SKILL]`), lida no passo 1. Se o projeto não tiver essa seção, siga só o que está aqui.
+Esta skill é genérica. Tudo que é específico do projeto (registro de sessão multi-aba, flags de ambiente, formato do relatório) vive em `.agents/AGENTS.md`, na seção **"Particularidades deste projeto para as skills"** (ou "Project specifics for the skills"; `[R-SKILL]`), lida no passo 1. Se o projeto não tiver essa seção, siga só o que está aqui. Os números de seção abaixo são os do template: se o `AGENTS.md` tiver a linha `**ROADMAP map:**` (ou `**Mapa do ROADMAP:**`), usar os números dela (projeto sem linhas de sessão pula os passos do §4).
 
 ## Memória em inglês (ACF 2.x)
 A memória do projeto pode estar em português (legado) ou em inglês. Trate como equivalentes, sem migrar nada:
@@ -33,7 +33,7 @@ Ao escrever em `.agents/`, use o idioma e os nomes que o arquivo já usa.
 2. **`.agents/ROADMAP.md`** e **`.agents/PROJECT_CONTEXT.md`** — ler até o marcador, mais as seções `[QUENTE]`/`[HOT]` abaixo dele (achar por `Grep '^#.*\[(QUENTE|HOT)\]'`; ler do cabeçalho até o próximo cabeçalho de nível igual ou superior). Se um trecho estourar o limite de leitura, ler em partes (offset/limit) até cobrir 100% do quente; nunca parar numa fatia truncada.
 3. **Nunca ler na abertura:** seções frias sem `[QUENTE]`/`[HOT]`, `LOGS.md`, inventários/tabelas linha a linha, logs de entrega, filas de pedidos inteiras (se o projeto tiver, `[R-QUEUE]`: `Grep` só dos status abertos).
 4. **Medir o estado real, não só o documentado:** `grep -n "it\.only\|context\.only\|describe\.only"` e `grep -n "\.skip("` nas specs (ou o equivalente que o `AGENTS.md` definir); locks e sessões ativas se o projeto usar; `git status --short`. Divergência entre doc e código entra no relatório.
-5. **Carregar as regras ativas** do `AGENTS.md` quente: checklist de disciplina, orçamento de diagnóstico, ciclo de vida de `.only`/`.skip`, execução de testes, multi-sessão, sincronização de docs. Mapear as contagens canônicas (`PROJECT_CONTEXT.md` §1, `ROADMAP.md` §1) e o índice de cobertura (`PROJECT_CONTEXT.md` §10.0 ou equivalente).
+5. **Carregar as regras ativas** do `AGENTS.md` quente: checklist de disciplina, orçamento de diagnóstico, ciclo de vida de `.only`/`.skip`, execução de testes, multi-sessão, sincronização de docs. Mapear as contagens canônicas (`[R-COUNT]`; `PROJECT_CONTEXT.md` §1, `ROADMAP.md` §1) e o índice de cobertura (`PROJECT_CONTEXT.md` §10.0 ou equivalente).
 
 ## Relatório de confirmação (compacto, sem despejar o conteúdo lido)
 - 🔖 **Sessão:** o que a Particularidade pedir (rótulo da aba, outras abas ativas, limpeza diária, locks de terceiros). Omitir se o projeto não for multi-aba.

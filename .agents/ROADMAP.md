@@ -34,7 +34,7 @@
 ---
 
 ## 4. Mudanças Não Commitadas por Sessão (coordenação multi-sessão, `AGENTS.md` `[R-MULTI]`)
-> Sessão que fecha sem commit registra aqui os arquivos tocados, o estado (`pronto para commit` / `NÃO COMMITAR ainda: <motivo>`) e o `Commit sugerido:`. Depois do commit sair, apagar as linhas cobertas por ele.
+> Sessão que fecha sem commit registra aqui os arquivos tocados, o estado (`pronto para commit` / `NÃO COMMITAR ainda: <motivo>`) e o `Commit sugerido:`. A linha sai no mesmo commit que leva os arquivos dela (`[R-FRESH]`).
 
 | Sessão | Quando (ISO) | Arquivos | Resumo |
 |---|---|---|---|

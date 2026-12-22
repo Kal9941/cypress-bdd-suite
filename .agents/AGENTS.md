@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · QA Cypress Portfolio (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-21 · **Template ACF:** v2.3.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-21 · **Template ACF:** v2.5.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -47,6 +47,7 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Dúvida, escolha ou confirmação que depende do operador | `[R-ASK]`: pela ferramenta de pergunta do agente, opções objetivas com a recomendada primeiro; nunca pergunta solta no meio da resposta |
 | Ler uma issue ou PR | `[R-READ]`: o corpo **e todos os comentários**, mais os PRs ligados; decisões costumam estar nos comentários |
 | Turno que toca um item do `ROADMAP.md` | `[R-BACKLOG]`: mantê-lo fiel no mesmo turno: item entregue sai da tabela para o `LOGS.md` §2, item obsoleto é removido com o motivo |
+| Fechar um turno que mudou um status, uma linha de sessão ou um arquivo copiado do ACF | `[R-FRESH]`: nenhum fato sobrevive à sua fonte. (1) `ROADMAP.md` §1 e o texto do backlog batem com o que o `LOGS.md` acabou de receber, e só então muda a data `Atualizado`; (2) a linha do §4 sai no mesmo commit que leva os arquivos dela; (3) linter, skills e a versão do ACF neste cabeçalho mudam juntos. O lint de docs bloqueia cada um deles |
 | Operador pede status ou checklist | `[R-CHECKLIST]`: reler o `ROADMAP.md` no disco, nunca responder de memória da conversa |
 | Qualquer `git commit` ou push | `[R-COMMITOK]`: só com aprovação expressa do operador para aquele commit; branch + PR conforme §6.3; merge pelo agente com CI verde (§6.3) |
 | Antes de todo commit | `[R-PRIVATE]`: nenhum `.env`, credencial, token ou dado pessoal rastreado ou em stage (`git status` + `.gitignore`) |
@@ -55,7 +56,8 @@ Checklist de disciplina operacional, válido para **todo** turno.
 - **Fonte única da verdade = `.agents/`.** Outras bases de agente (`CLAUDE.md`, `.cursorrules`…) não valem como política do projeto; em conflito, vale `.agents/`.
 - **Quente × frio:** cada arquivo tem o marcador `<!-- fim-quente -->`. Acima dele só o que muda a ação do próximo turno para qualquer tarefa; abaixo, consulta por Mapa/Grep, numeração preservada. Lição nova entra **na seção fria do tema** (o Mapa aponta), nunca no quente. Item de backlog = 1 linha na tabela `ROADMAP.md` §2 + corpo em §5. Histórico vai para `LOGS.md`.
 - Lição nova = 1 linha na seção dona (sintoma → causa → regra), com data `AAAA-MM-DD` e issue/PR. Regra superada é reescrita no lugar; nunca empilhar "Atualização (data)".
-- **Linhas curtas:** a leitura do agente é por linha. `npm run docs:lint` (`scripts/lint-agents.js`, chamado pela skill `pre-commit`) falha com linha acima do teto, quente acima do teto por arquivo ou marcador ausente.
+- **Linhas curtas:** a leitura do agente é por linha. `npm run docs:lint` (`scripts/lint-agents.js`, chamado pela skill `pre-commit`) falha com linha acima do teto, quente acima do teto por arquivo, marcador ausente ou desatualização (`[R-FRESH]`); roda também no CI.
+- **Atualizar o ACF:** ler o `CHANGELOG.md` do framework acima da versão deste arquivo, copiar o `lint-agents.js`, portar as mudanças das skills (aqui em pt-BR) e só então mudar a versão neste cabeçalho, tudo no mesmo commit.
 - Nomes de ferramenta genéricos (Grep, Read, Bash, `node`), nunca os de uma IDE específica.
 - **Perfis (ACF 2.2.0):** o §0 vale para todo turno; os blocos `<!-- QA -->` (§0.2, §3.3–§3.6) são de suíte de testes, os `<!-- DEV -->` (§0.3, §3.7) de código que vai para produção. Este projeto é QA.
 - **`LOGS.md`:** §1 = uma linha datada por evento (validação, homologação, pedido fechado, correção ou regra fora do backlog); §2 = só itens do backlog entregues, ≤ 3 linhas cada; §3 = histórico sem data ou anterior ao ACF. Mais recente primeiro; o lint confere datas, ordem, tamanho e se o item entregue saiu da tabela do backlog.
@@ -125,6 +127,7 @@ Se a mesma causa raiz de uma falha persistir após **2 tentativas consecutivas**
 
 ### 1.6 Sincronização de documentação `[R-SYNC]`
 - Criou/alterou/removeu cenário (`Scenario`) ou `it()` → no mesmo turno: `PROJECT_CONTEXT.md` §1 (contagens), §10.0 (índice) e §10.x (inventário, `L:` por Grep); `ROADMAP.md` §1; README conforme `[R-README]` (§7): linha de resumo, Executive Summary e `## 🧪 Test Distribution`; `### 📁 Project Structure` quando a mudança aparecer lá.
+- **Contagem canônica `[R-COUNT]`:** um por caso de teste (cada `Scenario` ou linha de `Examples`, cada `it()` legado); navegadores são execuções, sempre com esse rótulo. Mesmo número em `PROJECT_CONTEXT.md` §1, `ROADMAP.md` §1 e README.
 - Item de backlog entregue → sai de `ROADMAP.md` §2/§5 e vira ≤ 3 linhas em `LOGS.md` §2.
 - Mudança em skill, hook ou ferramenta de agente → README (`## 🤖 AI Agent Governance`) no mesmo turno.
 
