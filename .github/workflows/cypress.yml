@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Docs lint (.agents)
+        run: node scripts/lint-agents.js
+
       - name: Install Dependencies
         run: npm install
 

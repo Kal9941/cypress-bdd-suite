@@ -13,7 +13,7 @@ Esta skill é genérica. O que é específico do projeto — flags de `env`, pol
 - Ler `ROADMAP.md` §4 (mudanças não commitadas por sessão) e o arquivo de locks que o projeto usar: lock ativo de **outra** sessão (menos de 4 h) = trabalho em andamento; não incluir esses arquivos sem checar com o operador.
 - Cruzar com `git status --short`: arquivo sujo sem linha em §4 nem lock pode ser de outra sessão que não registrou — perguntar antes de assumir que é seu.
 - Ler também o **estado** de cada linha: `NÃO COMMITAR ainda: <motivo>` ou `DO NOT COMMIT yet: <reason>` (a sessão fechou sem concluir) bloqueia os arquivos dela até o operador decidir; `pronto para commit` ou `ready to commit` pode entrar. A linha traz o `Commit sugerido:` e as dependências deixadas pela aba que fechou (`atualiza-context` §3.1).
-- Depois do commit (passo 6), apagar de §4 as linhas cobertas por ele; o `git log` vira o registro permanente.
+- Antes do stage, apagar de §4 as linhas que este commit cobre (guardar o `Commit sugerido:` para o passo 5): a linha sai no mesmo commit que leva os arquivos dela e o `git log` vira o registro permanente. Linhas de arquivos que ficaram de fora permanecem. O lint falha em linha sem nada a commitar (`[R-FRESH]`).
 
 ## 2. Ambiente
 - Aplicar as checagens de flag definidas na Particularidade (ex.: `USE_MOCKS: true`). Se divergir, ajustar antes de versionar; nunca tocar nas flags que a Particularidade reserva ao operador.
@@ -21,7 +21,7 @@ Esta skill é genérica. O que é específico do projeto — flags de `env`, pol
 
 ## 3. Documentação
 - Se `/atualiza-context` já rodou, tratar `.agents/` como fonte correta e conferir o README contra ela (contagens, inventário, comandos/scripts novos) — não re-derivar do diff.
-- Senão, derivar do diff (`git diff HEAD`): contagem canônica só por blocos `it()` estáticos (nunca `describe`/`context` nem contagem de runtime), inventário suíte → contexto, novos comandos/scripts.
+- Senão, derivar do diff (`git diff HEAD`): contagem canônica conforme `[R-COUNT]` (nunca `describe`/`context` nem execuções por navegador), inventário suíte → contexto, novos comandos/scripts.
 - Rodar o lint de docs (`npm run docs:lint` ou equivalente). **Bloqueante:** não seguir com lint vermelho.
 
 ## 4. Isolamento (obrigatório mesmo após `/atualiza-context`)
