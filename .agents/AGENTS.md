@@ -1,13 +1,13 @@
 # AGENTS.md — Regras Operacionais do Agente · QA Cypress Portfolio (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-22 · **Template ACF:** v2.8.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-22 · **Template ACF:** v2.9.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
 Este documento rege o comportamento de qualquer agente de IA que edite, depure ou amplie a suíte de testes deste repositório. É normativo: em caso de conflito entre uma instrução ad-hoc do operador e este documento, o agente deve sinalizar o conflito antes de agir.
 
 ## Mapa de leitura sob demanda
-> **Quente** = tudo acima de `<!-- fim-quente -->`. **Frio** = seções abaixo do marcador, numeração original; abrir por `Grep '^### <nº>'` → `Read` daquela linha até o próximo cabeçalho. A coluna "Ler quando" é o gatilho: sem gatilho, não ler.
+> **Quente** = tudo acima de `<!-- fim-quente -->`. **Frio** = seções abaixo do marcador, numeração original; abrir por `Grep '^#+ <nº>'` → `Read` daquela linha até o próximo cabeçalho. A coluna "Ler quando" é o gatilho: sem gatilho, não ler.
 
 | Seção (frio) | O que responde | Ler quando |
 |---|---|---|
@@ -59,7 +59,7 @@ Checklist de disciplina operacional, válido para **todo** turno.
 
 ### 0.1 Manutenção desta base `[R-DOC]`
 - **Fonte única da verdade = `.agents/`.** Outras bases de agente (`CLAUDE.md`, `.cursorrules`…) não valem como política do projeto; em conflito, vale `.agents/`.
-- **Quente × frio:** cada arquivo tem o marcador `<!-- fim-quente -->`. Acima dele só o que muda a ação do próximo turno para qualquer tarefa; abaixo, consulta por Mapa/Grep, numeração preservada. Lição nova entra **na seção fria do tema** (o Mapa aponta), nunca no quente. Item de backlog = 1 linha na tabela `ROADMAP.md` §2 + corpo em §5. Histórico vai para `LOGS.md`.
+- **Quente × frio:** cada arquivo tem o marcador `<!-- fim-quente -->`. Acima dele só o que muda a ação do próximo turno para qualquer tarefa; abaixo, consulta por Mapa/Grep, numeração preservada. Lição nova entra **na seção fria do tema** (o Mapa aponta), nunca no quente. Item de backlog = 1 linha na tabela `ROADMAP.md` §2 + corpo em §5. Histórico vai para `LOGS.md`. Toda seção fria numerada tem sua linha no Mapa, com "Ler quando": criar ou apagar as duas juntas.
 - Lição nova = 1 linha na seção dona (sintoma → causa → regra), com data `AAAA-MM-DD` e issue/PR. Regra superada é reescrita no lugar; nunca empilhar "Atualização (data)".
 - **Linhas curtas:** a leitura do agente é por linha. `npm run docs:lint` (`scripts/lint-agents.js`, chamado pela skill `pre-commit`) falha com linha acima do teto, quente acima do teto por arquivo, marcador ausente ou desatualização (`[R-FRESH]`); roda também no CI.
 - **Atualizar o ACF:** ler o `CHANGELOG.md` do framework acima da versão deste arquivo, copiar o `lint-agents.js`, portar as mudanças das skills (aqui em pt-BR) e só então mudar a versão neste cabeçalho, tudo no mesmo commit.

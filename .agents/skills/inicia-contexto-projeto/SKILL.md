@@ -23,7 +23,7 @@ A memória do projeto pode estar em português (legado) ou em inglês. Trate com
 Ao escrever em `.agents/`, use o idioma e os nomes que o arquivo já usa.
 
 ## Convenção dos arquivos (padrão quente/frio)
-- Cada arquivo de `.agents/` tem o marcador `<!-- fim-quente -->` (ou `<!-- end-hot -->`) sozinho numa linha. **Quente** = tudo acima dele. **Frio** = tudo abaixo, com numeração de seção preservada, aberto por `Grep` no cabeçalho (`^### 3.3`) seguido de `Read` daquela linha até o próximo cabeçalho.
+- Cada arquivo de `.agents/` tem o marcador `<!-- fim-quente -->` (ou `<!-- end-hot -->`) sozinho numa linha. **Quente** = tudo acima dele. **Frio** = tudo abaixo, com numeração de seção preservada, aberto por `Grep` no cabeçalho (`^#+ 3.3`) seguido de `Read` daquela linha até o próximo cabeçalho.
 - Uma seção abaixo do marcador cujo cabeçalho termina com `[QUENTE]` (ou `[HOT]`) também é lida na abertura (ex.: um índice que roteia buscas).
 - O "Mapa de leitura sob demanda" (ou "Reading map") no topo de cada arquivo tem a coluna **"Ler quando"** (ou "Read when"): esse é o gatilho para abrir uma seção fria. Sem gatilho, não ler.
 - `LOGS.md` (quando existir) é só escrita: nunca é lido na abertura; consulta-se por `Grep` de issue/PR/teste/data.
