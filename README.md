@@ -21,7 +21,7 @@
 | **Performance SLA** | k6 load stages on `GET /users` | The run fails when p95 goes above 500 ms or the error rate above 1% |
 | **Maintainable architecture** | Selectors only in Page Objects (`data-test`), thin steps, custom commands added only when a test uses them | 4 custom commands, one of each Cypress kind (query, child, parent, overwrite) |
 | **CI** | GitHub Actions on every push and pull request | HTML (Mochawesome) and JUnit reports kept as artifacts |
-| **AI agent governance** | [Agents Context Framework](https://github.com/Kal9941/agents-context-framework) hot/cold memory in `.agents/` | Startup context 44% smaller than the full memory ([measured](https://github.com/Kal9941/agents-context-framework#-measured-on-the-production-projects)) |
+| **AI agent governance** | [Agents Context Framework](https://github.com/Kal9941/agents-context-framework) hot/cold memory in `.agents/` | Rules, status and history linted on every pull request |
 
 ---
 
