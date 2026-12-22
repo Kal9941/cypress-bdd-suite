@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-22 · `.agents/`, `scripts/lint-agents.js` · pedido do operador · ACF v2.7.0: `ask-destructive.js` não pergunta quando nada se perde (temporários, build, texto); `[R-DESTRUCT]` ajustada; lint verde.
 - 2026-12-21 · `8.network`, `getImageStates` · run 50938632972 · `[R-FLAKY]`: 'every product image to load' vermelho 3× na `main` e verde na nova rodada, mesmo conteúdo; causa: largura lida em `.then` (uma vez só); vira query `imageStates`. Sonda `zz-*` (apagada, imagem +1,5 s, sem retry): RED antes, GREEN depois; imagem 404 ainda reprova; `8.network` 7/7 sem retry.
 - 2026-12-21 · `.agents/`, `scripts/lint-agents.js` · pedido do operador · ACF v2.6.0: `[R-RESULT]`, `[R-TESTGUARD]`, `[R-DESTRUCT]`, `[R-REUSE]`, `[R-DEPS]` e `[R-FLAKY]` novas, regras de QA revisadas, `guards/`; lint verde.
 - 2026-12-21 · `.agents/`, `scripts/lint-agents.js`, `cypress.yml` · pedido do operador · ACF v2.5.0: linter novo, skills em pt-BR com as mudanças da 2.4.0 e 2.5.0, `[R-FRESH]` e `[R-COUNT]`, lint de docs no CI; lint verde.
