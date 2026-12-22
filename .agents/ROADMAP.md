@@ -78,7 +78,7 @@
 - Pronto quando: sonda vermelha antes e verde depois; `2.cart`, `3.checkout`, `5.inventory`, `7.node_files`, `9.responsive` e `10.interactions` verdes com `retries=0`.
 
 #### P2-08 · Release v5.0.0 — vitrine de recursos do Cypress
-- Objetivo (operador, 2026-12-11): mostrar a recrutadores o repertório máximo do Cypress. Abordagem C: infra transversal na suíte atual + features `6`–`12` só para recursos que pedem cenário próprio + índice "Recurso → arquivo + cenário" no README. Fim da paridade 1:1 com o `playwright-e2e-portfolio`.
+- Objetivo (operador, 2026-12-11): mostrar a recrutadores o repertório máximo do Cypress. Abordagem C: infra transversal na suíte atual + features `6`–`12` só para recursos que pedem cenário próprio + índice "Recurso → arquivo + cenário" no README. Fim da paridade 1:1 com o `playwright-e2e-suite`.
 - Design: `docs/superpowers/specs/2026-12-11-v5-cypress-showcase-design.md`. Plano (tasks e validações): `docs/superpowers/plans/2026-12-11-v5-cypress-showcase.md`.
 - Fases, uma PR cada: (1) fundação — comandos customizados, tags/retries, evidência em falha (fecha P2-02/06/07); (2) `cy.session` (fecha P2-01), storage/cookies, Node/arquivos; (3) rede `@mocked` com `cy.intercept` + reescrita de `[R-MOCK]`; (4) `cy.viewport` + interação avançada; (5) `cypress-axe` `@a11y` + regressão visual `@visual`; (6) CI com action oficial e matriz Chrome/Firefox/Edge; (7) release: README, `5.0.0`, `LOGS.md`, tag.
 - Decisões: screenshot `PASS-*` mantido (padrão `cypress-enterprise-suite`) com `timeout: 60000`, pulado no `cypress open` e filtro de API pelo caminho da spec; `npm test` exclui `@visual`; baseline visual só Linux/Chrome no CI; `v1_legacy/` não adota a infra nova.

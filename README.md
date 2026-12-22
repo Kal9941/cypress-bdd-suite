@@ -1,13 +1,13 @@
 # 🌲 Cypress Portfolio — Web E2E, REST API & k6 Performance
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Kal9941/qa-cypress-portfolio/cypress.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/Kal9941/qa-cypress-portfolio/actions/workflows/cypress.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/Kal9941/cypress-bdd-suite/cypress.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)
 ![Cypress](https://img.shields.io/badge/Cypress-15-17202C?style=for-the-badge&logo=cypress&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Node%2020%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Cucumber](https://img.shields.io/badge/BDD-Cucumber-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **78 tests** (57 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-portfolio](https://github.com/Kal9941/playwright-e2e-portfolio) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
+> **78 tests** (57 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
 
 ---
 
@@ -119,8 +119,8 @@ The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs i
 **Prerequisites:** Node.js 20+, Git and [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) (only for the performance test).
 
 ```bash
-git clone https://github.com/Kal9941/qa-cypress-portfolio.git
-cd qa-cypress-portfolio
+git clone https://github.com/Kal9941/cypress-bdd-suite.git
+cd cypress-bdd-suite
 npm install
 ```
 
@@ -154,7 +154,7 @@ Automatic screenshots and diagnostics **on failure** are part of v5.0 F1.
 
 ## 🔄 CI/CD
 
-[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24. Mochawesome HTML and JUnit XML reports are uploaded as build artifacts. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/qa-cypress-portfolio/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
+[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24. Mochawesome HTML and JUnit XML reports are uploaded as build artifacts. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
 
 A multi-browser matrix (Chrome, Firefox, Edge) is planned for v5.0 F6.
 
@@ -180,7 +180,7 @@ Session skills in `.agents/skills/`: `inicia-contexto-projeto`, `atualiza-contex
 * [x] **v1.0 — Foundation:** Web E2E & REST API coverage with Page Object Model and GitHub Actions CI/CD.
 * [x] **v2.0 — BDD & dynamic data:** Gherkin `.feature` specs with Cucumber, esbuild compilation, Faker test data and HTML reports.
 * [x] **v3.0 — Performance & maturity:** k6 load scripts with SLA thresholds and the v1.0 suite kept as legacy.
-* [x] **v4.0 — Coverage parity & agent governance:** 35 BDD scenarios matching the functional coverage of [playwright-e2e-portfolio](https://github.com/Kal9941/playwright-e2e-portfolio), catalog-based oracles and the `.agents/` base.
+* [x] **v4.0 — Coverage parity & agent governance:** 35 BDD scenarios matching the functional coverage of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite), catalog-based oracles and the `.agents/` base.
 * [ ] **v5.0 — Cypress feature depth:** seven phases, each one exercising more of Cypress inside real-domain tests:
   * **F1 Foundation:** custom commands (query, child, parent, overwrite), tags + filtering, retries, failure evidence, Node events.
   * **F2 Session & state:** `cy.session` cached login, `localStorage` and cookies, `cy.task`, file I/O and `cy.exec`.
@@ -190,7 +190,7 @@ Session skills in `.agents/skills/`: `inicia-contexto-projeto`, `atualiza-contex
   * **F6 Cross-browser CI:** official `cypress-io/github-action` with a Chrome / Firefox / Edge matrix.
   * **F7 Release:** Cypress feature index (feature → file → scenario) and `v5.0.0`.
 
-Release notes: [GitHub Releases](https://github.com/Kal9941/qa-cypress-portfolio/releases)
+Release notes: [GitHub Releases](https://github.com/Kal9941/cypress-bdd-suite/releases)
 
 ---
 
