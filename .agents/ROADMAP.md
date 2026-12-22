@@ -20,6 +20,7 @@
 | P2-03 | k6 com `POST`/`PUT`/`DELETE` | carga hoje cobre só `GET /users` | §5 P2-03 |
 | P2-04 | Testes de contrato (schema) da API | trocar asserções pontuais por schema (`ajv`/`zod`) | §5 P2-04 |
 | P2-11 | Spec ~30 s mais lenta sem falha | 2 rodadas (`5.inventory`, `3.checkout`): tempo fora dos cenários; hipótese: screenshot engolido pelo guard | §5 P2-11 |
+| P2-13 | Leituras que não repetem: `getItemsPerRow()` e `.texts()` | leem a tela uma vez; o `.should` seguinte compara o valor antigo (mesma causa do PR #17) | §5 P2-13 |
 | P2-08 | Release v5.0.0 — vitrine de recursos do Cypress | 7 fases/PRs; fecha P2-01, P2-02, P2-06 e P2-07 | §5 P2-08 |
 | P2-08.10 | F5 · `11.accessibility.feature` `@a11y` | `cypress-axe` com violações conhecidas listadas | plano Task 10 |
 | P2-08.11 | F5 · `12.visual.feature` `@visual` | snapshot visual, baseline só Linux/Chrome no CI | plano Task 11 |
@@ -70,6 +71,11 @@
 
 #### P2-11 · Spec ~30 s mais lenta sem falha
 - 2026-12-11: `npm test` com 1 spec por rodada ~30 s acima do normal (`5.inventory` 35 s; `3.checkout` 39 s), com cenários somando < 8 s no JUnit, nenhuma falha e todos os `PASS-*` gravados. Hipótese (não provada): `cy.screenshot()` do `afterEach` estoura os 30 s, o guard engole e o arquivo é escrito depois. Medir antes de mexer: logar duração da captura (`after:screenshot`) ou baixar o `timeout` do screenshot e ver se o atraso cai.
+
+#### P2-13 · Leituras que não repetem: `getItemsPerRow()` e `.texts()`
+- 2026-12-21 (PR #17): `getImageStates()` ficou instável por ler num `.then()`, que roda uma vez só. Têm o mesmo formato `getItemsPerRow()` (`.then()`, usado em `9.responsive`) e `.texts()` (`Cypress.Commands.add`, usado nos Page Objects de carrinho, checkout e inventário). Risco por leitura do código; nenhuma falha observada.
+- Como: provar antes com sonda `zz-*` (a página muda depois da leitura, `retries: 0`); converter em query (`addQuery`), como `imageStates`; `getPrices()` encadeia outro `.then()` sobre `.texts()` e precisa entrar junto. Sem mudar timeout, retry ou asserção `[R-FLAKY]`.
+- Pronto quando: sonda vermelha antes e verde depois; `2.cart`, `3.checkout`, `5.inventory`, `7.node_files`, `9.responsive` e `10.interactions` verdes com `retries=0`.
 
 #### P2-08 · Release v5.0.0 — vitrine de recursos do Cypress
 - Objetivo (operador, 2026-12-11): mostrar a recrutadores o repertório máximo do Cypress. Abordagem C: infra transversal na suíte atual + features `6`–`12` só para recursos que pedem cenário próprio + índice "Recurso → arquivo + cenário" no README. Fim da paridade 1:1 com o `playwright-e2e-portfolio`.
