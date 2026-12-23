@@ -205,7 +205,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 |---|---|
 | `npx cypress open` | runner interativo, escopo reduzido a uma feature |
 | `npx cypress run --spec "<arquivo>"` | execução headless de um alvo único |
-| `npm run test:performance` | k6 contra `GET /users` do JSONPlaceholder (`performance/user_api_load.js`) |
+| `npm run test:performance` | k6 com GET/POST/PUT/DELETE em `/users` do JSONPlaceholder (`performance/user_api_load.js`) |
 | `npm run docs:lint` | lint quente/frio de `.agents/` (`scripts/lint-agents.js`) |
 | script Python em arquivo + `python -X utf8` | edição em lote de `.agents/`/README; heredoc do Git Bash para o Python do Windows corrompe os acentos e o `assert` não acha o texto (2026-12-21) |
 
@@ -216,6 +216,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 | `` `cy.screenshot()` timed out `` no `afterEach` | hang do Electron/Windows (issue 5016 do Cypress), pior com vídeo; desde 2026-12-11 o hook engole o erro e loga `evidence: PASS screenshot skipped` → o teste segue verde (§5) |
 | `reading 'id'` no cenário + `Expected there to be a timestamp for current step` no `afterEach` | preprocessor Cucumber perdeu o estado após falha de hook com `retries` no cenário anterior → olhar o hook do cenário de antes, não este (§5) |
 | spec ~30 s mais lenta, cenários com tempo normal, nenhuma falha, todos os `PASS-*` gravados | provável `cy.screenshot()` estourando os 30 s e engolido pelo guard do `afterEach` → `ROADMAP.md` P2-11 |
+| `cy.<comando customizado> is not a function` em spec não alterada, com vários `cypress run` ao mesmo tempo | hipótese: runs iniciados juntos disputam o mesmo bundle do support (2026-12-22; isolado, 7/7 verde) → escalonar os inícios em ~10 s e repetir isolado antes de olhar o código |
 | `Error: * is not a valid URL` e o runner morre ao abrir a 2ª spec (sem cenário falho) | Cypress 15.19 × Chromium 158 (Chrome/Edge), reproduzido até em projeto sem plugin; corrigido no Cypress `15.21.2` (2026-12-11). Reapareceu → conferir a versão do Cypress contra a do navegador antes de olhar o código |
 
 ### 3.3 Mocks e intercepts `[R-MOCK]`
@@ -233,7 +234,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 
 ### 3.6 Anti-falso-positivo `[R-AFP]`
 - Proibida qualquer asserção condicional dentro de blocos `if` sem um caminho alternativo explícito (`else` com sua própria asserção, ou `cy.then` com verificação de ambos os ramos). Um `if` sem `else` que "silencia" a ausência de um elemento é um falso positivo.
-- Testes que envolvam regras de permissão, RBAC ou controle de acesso devem validar **obrigatoriamente os dois caminhos**: o cenário positivo (acesso concedido) e o cenário negativo (acesso negado). Hoje o repositório não possui testes de RBAC — isso é lacuna registrada no `ROADMAP.md` (P1-03).
+- Testes que envolvam regras de permissão, RBAC ou controle de acesso devem validar **obrigatoriamente os dois caminhos**: o cenário positivo (acesso concedido) e o cenário negativo (acesso negado). Usuários alternativos do SauceDemo: `13.alternative_users.feature` (defeito) × `standard_user` (saudável).
 - Asserções vazias/ocas são proibidas: `.should('exist')` isolado não é suficiente para validar conteúdo — sempre complementar com asserção de valor, texto ou estado (`.and('contain', ...)`, `.and('have.text', ...)`).
 
 ### 3.7 Cucumber, steps e suíte legada `[R-BDD]`
@@ -249,7 +250,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 
 - **Rota interna responde 404 (2026-12-10, v4.0):** `cy.visit('/inventory.html')` sem sessão falha com `404: Not Found` porque o SauceDemo é SPA; a app renderiza e aplica o guard. Usar `loginPage.visitProtected(path)` (`failOnStatusCode: false`); nunca limpar cookies para "provar" logout — só `visitWithoutSession` limpa, e só no teste de acesso direto.
 - **Menu lateral (react-burger-menu):** a lib aplica `hidden` no menu fechado alguns ms após o load; clicar antes pode deixar o menu oculto (medido no Playwright/WebKit). `InventoryPage.logout()` espera `.bm-menu-wrap` com `hidden` antes do clique — asserção de estado, não espera fixa.
-- **Usuários alternativos (medido 2026-12-22):** `problem_user` = 6 imagens iguais (`sl-404`), ordenação sem efeito, 3 produtos não entram no carrinho, Remove não remove, sobrenome fica vazio e barra o checkout. `error_user` = ordenação dispara alerta, mesmos 3 produtos, Remove não remove, sobrenome vazio passa, mas Finish não conclui.
+- **Usuários alternativos (medido 2026-12-22):** `problem_user` = 6 imagens iguais (`sl-404`), ordenação sem efeito, 3 produtos não entram no carrinho, Remove não remove, sobrenome fica vazio e barra o checkout. `error_user` = ordenação dispara alerta, mesmos 3 produtos, Remove não remove, sobrenome vazio passa, mas Finish não conclui (`cesetRart is not a function`).
 - `performance_glitch_user` = login em ~5 s, resto normal. `visual_user` = imagem errada na mochila e preços diferentes do catálogo; compra conclui.
 - **Oráculo de catálogo:** `cypress/fixtures/products.json` (nome, preço, `taxRate`) é a fonte dos valores esperados de catálogo, ordenação e totais; cálculo em centavos. Produto novo no SauceDemo → atualizar a fixture, nunca ler o valor esperado da tela.
 

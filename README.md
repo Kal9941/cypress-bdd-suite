@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **78 tests** (57 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
+> **86 tests** (65 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
 
 ---
 
@@ -15,11 +15,11 @@
 
 | Capability | Implementation | Result |
 | :--- | :--- | :--- |
-| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 7 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 | **57 scenarios** in the default run |
+| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 11 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 · Alternative users 4 | **65 scenarios** in the default run |
 | **Security & negative paths** | SQL injection, XSS and oversized inputs, protected-page guard, logout that proves the session is gone | 12 login scenarios, 5 of them security payloads |
 | **Independent oracles** | Expected prices, 8% tax and totals computed from a catalog fixture, compared in cents | Checkout math is verified, not copied from the screen |
-| **Performance SLA** | k6 load stages on `GET /users` | The run fails when p95 goes above 500 ms or the error rate above 1% |
-| **Maintainable architecture** | Selectors only in Page Objects (`data-test`), thin steps, custom commands added only when a test uses them | 4 custom commands, one of each Cypress kind (query, child, parent, overwrite) |
+| **Performance SLA** | k6 load stages on `GET`, `POST`, `PUT` and `DELETE` of `/users` | The run fails when p95 goes above 500 ms on reads or 800 ms on writes, or the error rate above 1% |
+| **Maintainable architecture** | Selectors only in Page Objects (`data-test`), thin steps, custom commands added only when a test uses them | 7 custom commands: 4 queries, 2 parent commands and 1 overwrite |
 | **CI** | GitHub Actions on every push and pull request | HTML (Mochawesome) and JUnit reports kept as artifacts |
 | **AI agent governance** | [Agents Context Framework](https://github.com/Kal9941/agents-context-framework) hot/cold memory in `.agents/` | Rules, status and history linted on every pull request |
 
@@ -51,16 +51,17 @@ Page Object Model + Cucumber: Gherkin features describe behavior, thin step defi
 │   │   ├── 1.login.feature              # Authentication & security
 │   │   ├── 2.cart.feature               # Shopping cart
 │   │   ├── 3.checkout.feature           # End-to-end checkout
-│   │   ├── 4.user_api.feature           # REST API CRUD
+│   │   ├── 4.user_api.feature           # REST API CRUD, errors & JSON Schema contract
 │   │   ├── 5.inventory.feature          # Catalog, sorting & logout
 │   │   ├── 6.storage.feature            # localStorage cart & session cookie
 │   │   ├── 7.node_files.feature         # Node task, file I/O & shell
 │   │   ├── 8.network.feature            # cy.intercept: spy, stub, delay (@mocked)
 │   │   ├── 9.responsive.feature         # cy.viewport per device preset
 │   │   ├── 10.interactions.feature      # cy.press, within, each, invoke/its, trigger
+│   │   ├── 13.alternative_users.feature # Users with planted defects
 │   │   └── v1_legacy/                   # Original v1.0 .cy.js specs (excluded from default run)
 │   ├── pages/                           # Page Object Model
-│   ├── fixtures/products.json           # Catalog oracle
+│   ├── fixtures/                        # Catalog oracle (products.json) and user contract (user.schema.json)
 │   └── support/
 │       ├── step_definitions/            # Cucumber step definitions
 │       ├── commands.js                  # Custom commands
@@ -102,14 +103,15 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 | [`5.inventory.feature`](cypress/e2e/5.inventory.feature) | 5 | Full catalog compared with the fixture, sorting by price and name, logout with session invalidation |
 | [`2.cart.feature`](cypress/e2e/2.cart.feature) | 6 | Adding and removing single and multiple items, badge counter, button state, cart kept after reload |
 | [`3.checkout.feature`](cypress/e2e/3.checkout.feature) | 5 | Multi-item order, item total / 8% tax / grand total checked against the catalog, required-field validation |
-| [`4.user_api.feature`](cypress/e2e/4.user_api.feature) | 7 | `GET` (list and by id), `POST`, `PUT`, `PATCH`, `DELETE`, `404` for an unknown user, status codes, headers, payload structure |
+| [`4.user_api.feature`](cypress/e2e/4.user_api.feature) | 11 | `GET` (list and by id), `POST`, `PUT`, `PATCH`, `DELETE`, status codes, unknown user on `GET`, `PUT` and `DELETE`, user contract validated with JSON Schema (`ajv`) |
 | [`6.storage.feature`](cypress/e2e/6.storage.feature) | 4 | Cart seeded and read through `localStorage`, session cookie removed and set by hand (`cy.setCookie` / `cy.clearCookie`) |
 | [`7.node_files.feature`](cypress/e2e/7.node_files.feature) | 3 | Cart summary written and read back (`cy.writeFile` / `cy.readFile`), catalog loaded by a Node task (`cy.task`), shell command output (`cy.exec`) |
 | [`8.network.feature`](cypress/e2e/8.network.feature) | 7 | `cy.intercept` in the only mocked feature: image spying, 404 and stub images, delayed responses, error report to a stubbed tracker, stubbed 500 and a modified real API response |
 | [`9.responsive.feature`](cypress/e2e/9.responsive.feature) | 3 | `cy.viewport` on iphone-x, ipad-2 and macbook-15: window width, products per row (1 / 1 / 2), side menu open and close, add to cart |
 | [`10.interactions.feature`](cypress/e2e/10.interactions.feature) | 5 | Keyboard focus order (`cy.press`), a click scoped to one card (`.within`), every card price checked against the catalog (`.each`), field values (`.invoke` / `.its`), sorting through a triggered `change` event |
-| [`performance/user_api_load.js`](performance/user_api_load.js) | k6 | Load stages on `GET /users` with SLA thresholds (p95 < 500 ms, errors < 1%) |
-| **Total** | **57** | BDD scenarios in the default run; with the 21 legacy specs below, 78 tests in the repository |
+| [`13.alternative_users.feature`](cypress/e2e/13.alternative_users.feature) | 4 | Planted defects of `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`: wrong images and prices, broken sorting, blocked checkout, slow login |
+| [`performance/user_api_load.js`](performance/user_api_load.js) | k6 | Load stages on `GET`, `POST`, `PUT` and `DELETE` with SLA thresholds per verb (p95 < 500 ms on reads, < 800 ms on writes, errors < 1%) |
+| **Total** | **65** | BDD scenarios in the default run; with the 21 legacy specs below, 86 tests in the repository |
 
 The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs in [`cypress/e2e/v1_legacy/`](cypress/e2e/v1_legacy/)) to show how the architecture evolved. It is excluded from the default run.
 
@@ -183,7 +185,7 @@ Session skills in `.agents/skills/`: `inicia-contexto-projeto`, `atualiza-contex
 * [x] **v3.0 — Performance & maturity:** k6 load scripts with SLA thresholds and the v1.0 suite kept as legacy.
 * [x] **v4.0 — Coverage parity & agent governance:** 35 BDD scenarios matching the functional coverage of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite), catalog-based oracles and the `.agents/` base.
 * [ ] **v5.0 — Cypress feature depth:** seven phases, each one exercising more of Cypress inside real-domain tests:
-  * **F1 Foundation:** custom commands (query, child, parent, overwrite), tags + filtering, retries, failure evidence, Node events.
+  * **F1 Foundation:** custom commands (query, parent, overwrite), tags + filtering, retries, failure evidence, Node events.
   * **F2 Session & state:** `cy.session` cached login, `localStorage` and cookies, `cy.task`, file I/O and `cy.exec`.
   * **F3 Network:** `cy.intercept` spying, stubbing, forced errors, delays and modified responses in a dedicated `@mocked` feature.
   * **F4 Responsive & interaction:** `cy.viewport` presets, `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger`.
