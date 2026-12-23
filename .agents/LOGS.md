@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-23 (acf) · `.agents/`, `AGENTS.md`, `.claude/settings.json`, CI · pedido do operador · ACF v2.11.0: `check-tests.js` roda no CI como aviso, aviso de contexto acima de 200 mil tokens, `AGENTS.md` na raiz apontando para `.agents/`; nenhum teste mudou.
 - 2026-12-23 · `.agents/`, `scripts/lint-agents.js`, `README.md` · pedido do operador · ACF v2.10.0: contagem refeita no código (92 = 69 BDD + 2 visuais + 21 legados, sem diferença), âncoras `R-COUNT` em toda linha que a cita; total da Test Distribution corrigido de 71 para 92; nenhum teste mudou.
 - 2026-12-23 · manutenção · preprocessor 28 + reporter 5: smoke 11/11, legado 21/21, `8.network` + `13` 11/11 (`retries=0`), visual 2/2 no contêiner com imagens idênticas; sem referência continua reprovando com `--expose tags`.
 - 2026-12-23 · P2-08.11 · contêiner `cypress/included` 15.21.2 (Chrome 152), `retries=0`: 4 gerações idênticas byte a byte; provas de falha: sem referência, `letter-spacing` de 0,2 px (59 e 129 pixels), fontes não fixadas e captura travada reprovam; evidência travada continua passando. Referências do CI (run 51247765862) aprovadas pelo operador.
