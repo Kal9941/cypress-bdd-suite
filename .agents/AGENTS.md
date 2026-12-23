@@ -18,6 +18,7 @@ Este documento rege o comportamento de qualquer agente de IA que edite, depure o
 | §3.5 `[R-SEL]` | hierarquia de seletores `data-test`, proibição de espera estática | antes de escolher seletor; "não encontrado"/"não visível"/"detached" |
 | §3.6 `[R-AFP]` | asserção que passa sem provar nada (`if` sem `else`, RBAC unidirecional, `should('exist')` isolado) | ao revisar ou escrever asserção |
 | §3.7 `[R-BDD]` | registro global de steps, reuso entre arquivos, suíte legada `v1_legacy`, `commands.js` | antes de criar/editar step definition ou `.feature`; erro de step ambíguo/indefinido |
+| §3.8 `[R-VISUAL]` | imagens de referência: onde gerar, quem aprova, por que a tolerância é zero | `12.visual` vermelho; mudar versão do Cypress; criar cenário visual |
 | §4.1 SauceDemo `[R-UI]` | login cacheado por `cy.session` nas features 2/3/5, login sem cache na 1 | a tarefa toca login, carrinho ou checkout |
 | §4.2 JSONPlaceholder `[R-UI]` | API fake sem persistência; o que POST/PUT/DELETE provam | a tarefa toca `4.user_api` ou o script k6 |
 | §5 `[R-ERR]` | evidência automática (hook `afterEach`), reporters Mochawesome/JUnit | ao ler um relatório de falha; ao mexer em `cypress.config.js`, `e2e.js` ou reporters |
@@ -220,7 +221,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 | `Error: * is not a valid URL` e o runner morre ao abrir a 2ª spec (sem cenário falho) | Cypress 15.19 × Chromium 158 (Chrome/Edge), reproduzido até em projeto sem plugin; corrigido no Cypress `15.21.2` (2026-12-11). Reapareceu → conferir a versão do Cypress contra a do navegador antes de olhar o código |
 
 ### 3.3 Mocks e intercepts `[R-MOCK]`
-- **Mock só em feature `@mocked` (2026-12-11, P2-08.07):** hoje só `8.network.feature`. As features 1–7 batem em serviço real — SauceDemo e JSONPlaceholder (fake, não persiste): POST/PUT/DELETE de `4.user_api` provam só o *shape* da resposta; não assumir estado entre execuções.
+- **Mock só em feature `@mocked` (2026-12-11, P2-08.07):** hoje `8.network.feature` e `12.visual.feature` (só as fontes do Google). As features 1–7 batem em serviço real — SauceDemo e JSONPlaceholder (fake, não persiste): POST/PUT/DELETE de `4.user_api` provam só o *shape* da resposta; não assumir estado entre execuções.
 - **`cy.request` não passa por `cy.intercept`:** para interceptar API, a chamada tem de sair da página (`win.fetch`), como em `8.network`.
 - **Cache HTTP esconde requisição (2026-12-11, P2-12):** imagens do SauceDemo vêm com `max-age=600`; servidas do cache, nunca chegam ao intercept (`No request ever occurred`, flaky) → Chromium: `Before`/`After` `@mocked` limpam e desligam o cache via CDP; Firefox: preferências `browser.cache.disk/memory.enable = false` no `before:browser:launch` (`image.cache.size = 0` trava o Firefox, não usar).
 - **`cy.visit` espera o `load` (2026-12-11, P2-12):** no Firefox o `load` só dispara depois das imagens inseridas no carregamento → medir "algo antes da resposta lenta" via navegação interna da SPA (ex.: carrinho → Continue Shopping), nunca logo após `cy.visit`; provar pela rede (respostas entregues), não pela pintura (`naturalWidth`), que o cache de imagens do Firefox mascara.
@@ -243,6 +244,15 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 - **Comandos customizados (`cypress/support/commands.js`, 2026-12-11, P2-08.01):** `cy.getByTestId` (query via `addQuery`, com retry), `.imageStates()` (query; `.then` roda uma vez e congela o valor para o `.should` seguinte), `.texts(parse?)` (query, `innerText` trimado) e `.firstRowCount()` (query; P2-13, 2026-12-22), `cy.login` (parent, delega ao `LoginPage`), overwrite do `type` com `{ sensitive: true }` (mascara no log). Comando novo só entra se um Page Object/step usar; seletor continua no Page Object (`[R-POM]`).
 - **Config do preprocessor (2026-12-11, P2-08.02):** sintoma: `filterSpecs`/`omitFiltered` sem efeito (filtrados viram pending) → causa: o cosmiconfig do `@badeball` procura `.cypress-cucumber-preprocessorrc.json` (ou chave no `package.json`), nunca `.cucumberrc.json` → regra: config do preprocessor só nesse arquivo; filtrar por tag com `--env tags="<expr>"`. Detalhe: `PROJECT_CONTEXT.md` §4.
 - **Alias com "focus" no nome (2026-12-21, P2-08.09):** `cy.get('@focusPath')` casou com o Grep de `@focus` do `pre-commit` (falso positivo bloqueante) → nunca usar `focus` em nome de alias (hoje `@tabOrder`).
+
+### 3.8 Regressão visual `[R-VISUAL]` (2026-12-23, P2-08.11)
+- **Imagem de referência só pelo CI:** Actions → Run workflow com `update_visual_baselines` → artefato `visual-baselines` → o operador confere as imagens → commit. Nunca gerar no Windows (o `Before` `@visual` barra) nem trocar a imagem só para ficar verde (`[R-TESTGUARD]`).
+- **Ambiente fixo:** contêiner `cypress/included` com Cypress e Chrome travados. Subiu o Cypress → trocar a tag no workflow e no README e regenerar as imagens no mesmo PR.
+- **Tolerância zero:** o Google Fonts às vezes serve outro arquivo da DM Sans e muda alguns pixels (medido no `playwright-e2e-suite`) → fontes gravadas em `cypress/fixtures/fonts/`. Diferença que vai e volta = procurar o que varia, nunca subir a tolerância.
+- **O plugin cria a referência que falta e passa:** `expose.requireSnapshots: true` no `cypress.config.js` faz reprovar.
+- **`isDeleteScreenshot: false` é obrigatório:** apagar a captura quebra os outros handlers de `after:screenshot` (`ENOENT ... (failed).png`).
+- **Imagem cortada ou com barra de rolagem extra:** a janela headless do Chrome é menor que a tela do teste → `--window-size` no `before:browser:launch`; `select` rola a página → `cy.scrollTo('top')` antes da captura.
+- **Captura travada reprova o teste visual:** o guard do screenshot vale só para a evidência `PASS-*` (`capturingEvidence` em `e2e.js`).
 
 ## 4. Heurísticas do sistema `[R-UI]`
 ### 4.1 SauceDemo (UI)

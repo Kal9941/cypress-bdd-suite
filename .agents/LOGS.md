@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-23 · P2-08.11 · contêiner `cypress/included` 15.21.2 (Chrome 152), `retries=0`: 4 gerações idênticas byte a byte; provas de falha: sem referência, `letter-spacing` de 0,2 px (59 e 129 pixels), fontes não fixadas e captura travada reprovam; evidência travada continua passando.
 - 2026-12-23 · P2-08.12 e P2-11 · suíte completa local em Chrome 159, Firefox 160 e Edge 159: 69/69 em cada, sem retry; Allure dos 3 juntos = 207 resultados. P2-11: com cada captura atrasada em 7 s, `5.inventory` 5/5 com `retries=0` (a captura atrasada não afeta o cenário seguinte).
 - 2026-12-23 · relatório Allure no GitHub Pages · pedido do operador · padrão dos outros repositórios; achado: o Allure anulava o guard do screenshot (hang de 30 s derrubou `13.alternative_users`); com `timeout: 1`, `5.inventory` 0/5 antes e 5/5 depois; falha proposital (`zz-*`, apagada) continua vermelha e sai com screenshot no relatório.
 - 2026-12-23 · P2-08.10 · `11.accessibility` 4/4 em Electron e Firefox, `retries=0`; controles negativos: botão sem nome injetado reprovou as 4 páginas (`button-name`, critical) e tirar `region` da lista reprovou o login.
@@ -34,6 +35,7 @@
 
 ## 2. Log Executivo de Entregas (mais recente primeiro)
 > Item entregue do backlog vira ≤ 3 linhas aqui (data, PR, resultado, o que cobre) — `AGENTS.md` `[R-SYNC]`.
+- 2026-12-23 · **P2-08.11 (v5 F5, Task 11)** · `12.visual.feature` `@visual` (2) com `@simonsmith/cypress-image-snapshot`, tolerância zero; job `visual` em contêiner fixo, que também gera as referências por disparo manual. 71 cenários BDD.
 - 2026-12-23 · **P2-08.12 (v5 F6, Task 12)** · CI com matriz Chrome/Firefox/Edge (`cypress-io/github-action@v7`), lint de docs em job próprio, artefatos por navegador. Os jobs visuais foram para a P2-08.11.
 - 2026-12-23 · **P2-11** · spec ~30 s mais lenta: `cy.screenshot()` travado; captura `PASS-*` com `timeout: 5000`.
 - 2026-12-23 · **P2-08.10 (v5 F5, Task 10)** · `11.accessibility.feature` `@a11y` (4) com `cypress-axe`. Desvio do plano: verifica todos os níveis, não só crítico/sério (o SauceDemo não tem nenhum desses e a lista ficaria vazia). 69 cenários BDD.

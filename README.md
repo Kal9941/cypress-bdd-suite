@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **90 tests · 207 executions** (69 BDD scenarios on Chrome, Firefox and Edge + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
+> **92 tests · 209 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
 
 [![Allure Report](https://img.shields.io/badge/Allure%20report-view%20live%20%E2%86%92-FF6A00?style=for-the-badge)](https://kal9941.github.io/cypress-bdd-suite/)
 
@@ -17,7 +17,7 @@
 
 | Capability | Implementation | Result |
 | :--- | :--- | :--- |
-| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 11 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 · Accessibility 4 · Alternative users 4 | **69 scenarios** in the default run |
+| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 11 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 · Accessibility 4 · Alternative users 4 · Visual 2 | **71 scenarios**, 69 of them in the default run |
 | **Security & negative paths** | SQL injection, XSS and oversized inputs, protected-page guard, logout that proves the session is gone | 12 login scenarios, 5 of them security payloads |
 | **Independent oracles** | Expected prices, 8% tax and totals computed from a catalog fixture, compared in cents | Checkout math is verified, not copied from the screen |
 | **Performance SLA** | k6 load stages on `GET`, `POST`, `PUT` and `DELETE` of `/users` | The run fails when p95 goes above 500 ms on reads or 800 ms on writes, or the error rate above 1% |
@@ -61,6 +61,7 @@ Page Object Model + Cucumber: Gherkin features describe behavior, thin step defi
 │   │   ├── 9.responsive.feature         # cy.viewport per device preset
 │   │   ├── 10.interactions.feature      # cy.press, within, each, invoke/its, trigger
 │   │   ├── 11.accessibility.feature     # axe-core audit per page (@a11y)
+│   │   ├── 12.visual.feature            # Visual regression (@visual, Linux + Chrome)
 │   │   ├── 13.alternative_users.feature # Users with planted defects
 │   │   └── v1_legacy/                   # Original v1.0 .cy.js specs (excluded from default run)
 │   ├── pages/                           # Page Object Model
@@ -113,9 +114,10 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 | [`9.responsive.feature`](cypress/e2e/9.responsive.feature) | 3 | `cy.viewport` on iphone-x, ipad-2 and macbook-15: window width, products per row (1 / 1 / 2), side menu open and close, add to cart |
 | [`10.interactions.feature`](cypress/e2e/10.interactions.feature) | 5 | Keyboard focus order (`cy.press`), a click scoped to one card (`.within`), every card price checked against the catalog (`.each`), field values (`.invoke` / `.its`), sorting through a triggered `change` event |
 | [`11.accessibility.feature`](cypress/e2e/11.accessibility.feature) | 4 | `cypress-axe` audit of login, inventory, cart and checkout at every impact level; only the violations listed with a reason in the fixture are accepted |
+| [`12.visual.feature`](cypress/e2e/12.visual.feature) | 2 | Login and sorted inventory compared with approved images, zero pixel tolerance, web fonts pinned; own CI job in a fixed Docker image |
 | [`13.alternative_users.feature`](cypress/e2e/13.alternative_users.feature) | 4 | Planted defects of `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`: wrong images and prices, broken sorting, blocked checkout, slow login |
 | [`performance/user_api_load.js`](performance/user_api_load.js) | k6 | Load stages on `GET`, `POST`, `PUT` and `DELETE` with SLA thresholds per verb (p95 < 500 ms on reads, < 800 ms on writes, errors < 1%) |
-| **Total** | **69** | BDD scenarios in the default run; with the 21 legacy specs below, 90 tests in the repository |
+| **Total** | **71** | BDD scenarios, 69 of them in the default run; with the 21 legacy specs below, 92 tests in the repository |
 
 The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs in [`cypress/e2e/v1_legacy/`](cypress/e2e/v1_legacy/)) to show how the architecture evolved. It is excluded from the default run.
 
@@ -139,12 +141,20 @@ On Windows, k6 can be installed with `winget install k6 --source winget`.
 | :--- | :--- |
 | `npm test` | Full BDD suite, headless (cleans old reports first) |
 | `npm run test:smoke` | `@smoke`: one critical path per feature |
-| `npm run test:regression` | `@regression`: every BDD feature |
+| `npm run test:regression` | `@regression`: every BDD feature except the visual one |
 | `npx cypress run --env tags="@api"` | Any Cucumber tag expression |
 | `npx cypress run --spec "cypress/e2e/4.user_api.feature"` | A single feature |
 | `npm run test:performance` | k6 load test with SLA thresholds |
 | `npx cypress run --spec "cypress/e2e/v1_legacy/*.cy.js"` | Legacy v1.0 suite |
 | `npx cypress open` | Interactive Test Runner |
+
+**Visual tests** compare pixels, and each system draws text differently, so they run only on Linux + Chrome. On any machine with Docker:
+
+```bash
+docker run --rm -v "${PWD}:/e2e" -v /e2e/node_modules -w /e2e --entrypoint bash cypress/included:cypress-15.21.2-node-24.20.0-chrome-152.0.7977.64-1-ff-154.0.1-edge-151.0.4129.107-1 -c "npm ci && npm run test:visual"
+```
+
+The baselines in [`cypress/snapshots/`](cypress/snapshots/) come only from CI: **Actions → Run workflow** with `update_visual_baselines` checked, then the images are reviewed and committed.
 
 Scenarios removed by a tag filter are left out of the run (they do not show up as pending). In headless runs, failed tests are retried up to 2 times.
 
@@ -162,7 +172,7 @@ Failed tests also leave a screenshot and a text file with the error, the URL and
 
 ## 🔄 CI/CD
 
-[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24, in three parallel jobs: **Chrome, Firefox and Edge** (official `cypress-io/github-action`). A failure in one browser does not stop the others. Mochawesome HTML and JUnit XML reports and the screenshots are uploaded as build artifacts, one set per browser. On `main`, a last job merges the results of the three browsers and publishes the [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with its trend history on GitHub Pages, also when a test is red. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
+[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24, in three parallel jobs: **Chrome, Firefox and Edge** (official `cypress-io/github-action`). A failure in one browser does not stop the others. A fourth job runs the visual regression in a fixed Docker image and uploads the difference images when it fails. Mochawesome HTML and JUnit XML reports and the screenshots are uploaded as build artifacts, one set per browser. On `main`, a last job merges the results of every job and publishes the [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with its trend history on GitHub Pages, also when a test is red. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
 
 ---
 
