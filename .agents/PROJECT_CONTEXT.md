@@ -50,8 +50,8 @@ Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1.
 
 ## 2. Stack Tecnológica
 - Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API) · `cypress-axe` `^1.7` + `axe-core` `^4.14` (acessibilidade).
-- Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` (HTML) + `mocha-junit-reporter` (XML). Eventos Node encadeados com `cypress-on-fix`.
-- Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: `npm install` → `npm test`, upload de `cypress/reports/`).
+- Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` (HTML) + `mocha-junit-reporter` (XML); `allure-cypress` `^3.16` → Allure 2 no GitHub Pages (`AGENTS.md` §5). Eventos Node encadeados com `cypress-on-fix`.
+- Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: `npm install` → `npm test`, upload de `cypress/reports/`; na `main`, job `report` publica o Allure).
 - Governança de agentes: Agents Context Framework (`.agents/`, `scripts/lint-agents.js`).
 
 ---
@@ -142,7 +142,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 
 **Ferramenta de performance:** k6 (`performance/user_api_load.js`), executado fora do Cypress via `npm run test:performance`, com thresholds de SLA por verbo (§9).
 
-**Ordem de plugins em `setupNodeEvents`:** (1) `addCucumberPreprocessorPlugin`, (2) `file:preprocessor` com esbuild, (3) `cypress-mochawesome-reporter/plugin` por último — para que o reporter capture o `after:run`.
+**Ordem de plugins em `setupNodeEvents`:** (1) `addCucumberPreprocessorPlugin`, (2) `file:preprocessor` com esbuild, (3) `allureCypress`, (4) `cypress-mochawesome-reporter/plugin` por último — para que o reporter capture o `after:run`.
 
 ---
 

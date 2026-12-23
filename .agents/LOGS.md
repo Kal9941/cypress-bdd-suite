@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-23 · relatório Allure no GitHub Pages · pedido do operador · padrão dos outros repositórios; achado: o Allure anulava o guard do screenshot (hang de 30 s derrubou `13.alternative_users`); com `timeout: 1`, `5.inventory` 0/5 antes e 5/5 depois; falha proposital (`zz-*`, apagada) continua vermelha e sai com screenshot no relatório.
 - 2026-12-23 · P2-08.10 · `11.accessibility` 4/4 em Electron e Firefox, `retries=0`; controles negativos: botão sem nome injetado reprovou as 4 páginas (`button-name`, critical) e tirar `region` da lista reprovou o login.
 - 2026-12-23 · P1-02, P1-03, P2-04, P2-03 · triagem aprovada pelo operador; `4.user_api` 11/11 (Electron), `13.alternative_users` 4/4 em Electron e Firefox, `retries=0`; controle negativo (`zz-*`, apagado: `standard_user` e ids trocados) reprovou os 8; k6 350/350 checks, p95 GET 147, POST 199, PUT 283, DELETE 213 ms.
 - 2026-12-22 · P2-13/P1-04 · sonda `zz-*` (apagada; página muda 1,5 s após a leitura, `retries=0`): RED 3/3 antes, GREEN 3/3 depois; `2.cart`, `3.checkout`, `5.inventory`, `7.node_files`, `9.responsive` e `10.interactions` 27/27 com `retries=0` (Electron).
