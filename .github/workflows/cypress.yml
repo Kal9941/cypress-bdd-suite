@@ -6,51 +6,64 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
-    
 
 jobs:
-  cypress-run:
+  docs-lint:
+    name: Docs lint (.agents)
     runs-on: ubuntu-latest
-
+    timeout-minutes: 5
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/lint-agents.js
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+  e2e:
+    name: E2E · ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      # A failure in one browser must not hide the result of the others
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, edge]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
 
-      - name: Docs lint (.agents)
-        run: node scripts/lint-agents.js
+      # Installs from the lockfile and caches npm and the Cypress binary. With `command`, the action
+      # ignores its own `browser` input, so the browser goes in the command itself
+      - name: Run Cypress on ${{ matrix.browser }}
+        uses: cypress-io/github-action@v7
+        with:
+          command: npm test -- --browser ${{ matrix.browser }}
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Run Cypress Tests
-        run: npm test
-
-      - name: Upload Test Reports Artifacts
+      - name: Upload reports and evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cypress-test-reports
+          name: reports-${{ matrix.browser }}
           path: |
             cypress/reports/
             !cypress/reports/allure-results/
+            cypress/screenshots/
           retention-days: 7
 
-      - name: Upload Allure Results
+      - name: Upload Allure results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: allure-results-electron
+          name: allure-results-${{ matrix.browser }}
           path: cypress/reports/allure-results/
           retention-days: 7
 
   report:
     name: Publish Allure report
-    needs: cypress-run
+    needs: e2e
     # Also after a red run (the page shows `main` as it is), only on a push to main
     if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
