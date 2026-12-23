@@ -15,7 +15,7 @@
 | ID | Item | Resumo | Detalhe |
 |---|---|---|---|
 | P2-08 | Release v5.0.0 — vitrine de recursos do Cypress | 7 fases/PRs; fecha P2-01, P2-02, P2-06 e P2-07 | §5 P2-08 |
-| P2-08.13 | F7 · Release v5.0.0 | índice de recursos no README, legado validado, `5.0.0`, tag | plano Task 13 |
+| P2-08.13 | F7 · Release v5.0.0 | falta só a versão `5.0.0`, encerrar a P2-08 nos docs e a tag (índice de recursos e legado 21/21 prontos) | plano Task 13 |
 
 ---
 

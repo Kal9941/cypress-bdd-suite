@@ -11,6 +11,7 @@
     "test:regression": "cypress run --env tags=@regression",
     "test:visual": "cypress run --env tags=@visual --browser chrome",
     "test:visual:update": "cypress run --env tags=@visual --browser chrome --expose updateSnapshots=true,requireSnapshots=false",
+    "test:legacy": "cypress run --config \"excludeSpecPattern=[],specPattern=cypress/e2e/v1_legacy/*.cy.js\"",
     "test:performance": "k6 run performance/user_api_load.js",
     "docs:lint": "node scripts/lint-agents.js"
   },
