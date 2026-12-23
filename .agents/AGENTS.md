@@ -55,7 +55,7 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Turno que toca um item do `ROADMAP.md` | `[R-BACKLOG]`: mantê-lo fiel no mesmo turno: item entregue sai da tabela para o `LOGS.md` §2, item obsoleto é removido com o motivo |
 | Fechar um turno que mudou um status, uma linha de sessão ou um arquivo copiado do ACF | `[R-FRESH]`: nenhum fato sobrevive à sua fonte. (1) `ROADMAP.md` §1 e o texto do backlog batem com o que o `LOGS.md` acabou de receber, e só então muda a data `Atualizado`; (2) a linha do §4 sai no mesmo commit que leva os arquivos dela; (3) linter, skills e a versão do ACF neste cabeçalho mudam juntos. O lint de docs bloqueia cada um deles |
 | Operador pede status ou checklist | `[R-CHECKLIST]`: reler o `ROADMAP.md` no disco, nunca responder de memória da conversa |
-| Qualquer `git commit` ou push | `[R-COMMITOK]`: só com aprovação expressa do operador para aquele commit; branch + PR conforme §6.3; merge pelo agente com CI verde (§6.3) |
+| Qualquer `git commit` ou push | `[R-COMMITOK]`: autorizado sem perguntar para o trabalho que o operador pediu (operador, 2026-12-11 e 2026-12-23), sempre em branch + PR (§6.3); merge só com CI verde. Pedir antes: imagem de referência visual (`[R-VISUAL]`), tag e release, outro repositório, PR sem CI |
 | Antes de todo commit | `[R-PRIVATE]`: nenhum `.env`, credencial, token ou dado pessoal rastreado ou em stage (`git status` + `.gitignore`) |
 
 ### 0.1 Manutenção desta base `[R-DOC]`
