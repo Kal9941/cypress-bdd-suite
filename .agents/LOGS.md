@@ -35,6 +35,7 @@
 
 ## 2. Log Executivo de Entregas (mais recente primeiro)
 > Item entregue do backlog vira ≤ 3 linhas aqui (data, PR, resultado, o que cobre) — `AGENTS.md` `[R-SYNC]`.
+- 2026-12-23 · **P2-08.13 (parcial)** · README: `### 🧰 Cypress Features in Use` (dentro do Executive Summary, pela ordem fixa do `[R-README]`), fim da paridade 1:1 com o Playwright; `npm run test:legacy` no lugar do comando que não achava specs (o `specPattern` não alcança `v1_legacy/`).
 - 2026-12-23 · **P2-08.11 (v5 F5, Task 11)** · `12.visual.feature` `@visual` (2) com `@simonsmith/cypress-image-snapshot`, tolerância zero; job `visual` em contêiner fixo, que também gera as referências por disparo manual. 71 cenários BDD.
 - 2026-12-23 · **P2-08.12 (v5 F6, Task 12)** · CI com matriz Chrome/Firefox/Edge (`cypress-io/github-action@v7`), lint de docs em job próprio, artefatos por navegador. Os jobs visuais foram para a P2-08.11.
 - 2026-12-23 · **P2-11** · spec ~30 s mais lenta: `cy.screenshot()` travado; captura `PASS-*` com `timeout: 5000`.

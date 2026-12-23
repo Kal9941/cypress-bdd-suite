@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **92 tests · 209 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
+> **92 tests · 209 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same core scope.
 
 [![Allure Report](https://img.shields.io/badge/Allure%20report-view%20live%20%E2%86%92-FF6A00?style=for-the-badge)](https://kal9941.github.io/cypress-bdd-suite/)
 
@@ -24,6 +24,43 @@
 | **Maintainable architecture** | Selectors only in Page Objects (`data-test`), thin steps, custom commands added only when a test uses them | 7 custom commands: 4 queries, 2 parent commands and 1 overwrite |
 | **CI** | GitHub Actions on every push and pull request, one parallel job per browser (Chrome, Firefox, Edge) | [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with trend history published from `main`; HTML (Mochawesome) and JUnit kept as artifacts |
 | **AI agent governance** | [Agents Context Framework](https://github.com/Kal9941/agents-context-framework) hot/cold memory in `.agents/` | Rules, status and history linted on every pull request |
+
+### 🧰 Cypress Features in Use
+
+Each feature below works inside a real test of the store or the API, and CI runs it on every pull request. The last column names one scenario to open first.
+
+| Area | Cypress features | What the tests prove | See it in |
+| :--- | :--- | :--- | :--- |
+| 🌐 **Network** | `cy.intercept` (spy, stub, delay, edit a live response), `cy.wait` on aliases | How the page behaves with broken images, slow images and a server error, and that error reports never reach the real tracker | [`8.network`](cypress/e2e/8.network.feature) · *Should render product names before slow images arrive* |
+| 🔌 **API** | `cy.request`, JSON Schema contract with `ajv` | Status codes, bodies and the user contract, on success and on error | [`4.user_api`](cypress/e2e/4.user_api.feature) |
+| 🔑 **Session & state** | `cy.session` with `validate`, cookies, `localStorage` | The session cookie alone opens or closes the store, and the cart is kept in the browser | [`6.storage`](cypress/e2e/6.storage.feature) · *Should redirect to login when the session cookie is removed* |
+| ⌨️ **Interaction** | `cy.press`, `.within`, `.each`, `.invoke`, `.its`, `.trigger` | Keyboard focus order, a click limited to one product card, every price equal to the catalog | [`10.interactions`](cypress/e2e/10.interactions.feature) · *Should move focus through the login form with the keyboard* |
+| 📱 **Responsive** | `cy.viewport` with device presets | A product can be added to the cart on phone, tablet and laptop, with the right number of columns | [`9.responsive`](cypress/e2e/9.responsive.feature) |
+| 🖥️ **Node & files** | `cy.task`, `cy.exec`, `cy.readFile`, `cy.writeFile` | The test leaves the browser: it reads the disk, runs a command and checks the result | [`7.node_files`](cypress/e2e/7.node_files.feature) · *Should load the product catalog through a Node task* |
+| 💥 **App errors** | `uncaught:exception` and `window:alert` events, `cy.stub` | Only the known app error is tolerated; any other one fails the test | [`13.alternative_users`](cypress/e2e/13.alternative_users.feature) · *Should fail to sort and to finish the order for error_user* |
+| ♿ **Accessibility** | `cypress-axe` | No violation outside a written list of known ones, at any impact level | [`11.accessibility`](cypress/e2e/11.accessibility.feature) |
+| 👁️ **Visual** | `cy.matchImageSnapshot` | Not one pixel changed on the login and inventory pages | [`12.visual`](cypress/e2e/12.visual.feature) · *Should match the inventory baseline sorted by price* |
+| 🧩 **Extending Cypress** | `Commands.add`, `addQuery` and `overwrite`, `Cypress.automation` | [7 custom commands](#-custom-commands-v50), all of them used by tests | [`commands.js`](cypress/support/commands.js) |
+
+**Three problems behind these tests**
+
+* **A network spy that saw nothing.** The product images came from the browser cache, so `cy.intercept` waited for requests that never happened. The `@mocked` scenarios now turn the cache off through the Chrome DevTools Protocol → [`8.network.steps.js`](cypress/support/step_definitions/8.network.steps.js)
+* **Assertions that read the page only once.** Values read inside `.then` are not read again, so a late render could fail the test. They became custom queries, which Cypress repeats until the assertion passes → [`commands.js`](cypress/support/commands.js)
+* **A visual test that could pass without comparing.** By default the plugin creates a missing baseline and passes. Here a missing baseline fails, and so does a 0.2 px change in letter spacing → [`12.visual.steps.js`](cypress/support/step_definitions/12.visual.steps.js)
+
+The second fix, in code:
+
+```js
+// commands.js: a query is read again on every retry
+Cypress.Commands.addQuery('texts', (parse = (text) => text) => ($elements) =>
+  Cypress._.map($elements, (el) => parse(el.innerText.trim()))
+);
+
+// 5.InventoryPage.js: "$9.99" becomes 9.99 inside the query, so the number is always fresh
+getPrices() {
+  return this.elements.itemPrices().texts((price) => Number(price.replace('$', '')));
+}
+```
 
 ---
 
@@ -84,6 +121,7 @@ Page Object Model + Cucumber: Gherkin features describe behavior, thin step defi
 | `.texts()` | Query (`addQuery`) | Cart, Checkout and Inventory Page Objects | Re-reads the trimmed visible text of a list, in DOM order, while the chained assertion retries |
 | `.firstRowCount()` | Query (`addQuery`) | [`5.InventoryPage.js`](cypress/pages/5.InventoryPage.js) | Counts the product cards in the first row of the grid |
 | `cy.login(user, pass)` | Parent | [`2.cart.steps.js`](cypress/support/step_definitions/2.cart.steps.js) | Shared login step that still goes through the Page Object |
+| `cy.loginBySession(user, pass)` | Parent (`cy.session`) | Background steps of the features that start logged in | Logs in once per user and restores the session; the login feature never uses it, so a broken login is not hidden |
 | `type(..., { sensitive: true })` | Overwrite | Password field | Types the real value but hides it in the Command Log |
 
 Source: [`cypress/support/commands.js`](cypress/support/commands.js)
@@ -92,9 +130,10 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 
 * **Testing:** Cypress 15, `@badeball/cypress-cucumber-preprocessor`, k6
 * **Build:** esbuild (`@bahmutov/cypress-esbuild-preprocessor`)
+* **Quality layers:** `cypress-axe`, `@simonsmith/cypress-image-snapshot`, `ajv` (JSON Schema)
 * **Data:** `@faker-js/faker`, JSON fixtures
-* **Reporting:** `cypress-multi-reporters`, `cypress-mochawesome-reporter`, `mocha-junit-reporter`
-* **CI/CD:** GitHub Actions
+* **Reporting:** `allure-cypress`, `cypress-multi-reporters`, `cypress-mochawesome-reporter`, `mocha-junit-reporter`
+* **CI/CD:** GitHub Actions, GitHub Pages, Docker (visual job)
 * **Language:** JavaScript (Node.js)
 
 ---
@@ -145,7 +184,7 @@ On Windows, k6 can be installed with `winget install k6 --source winget`.
 | `npx cypress run --env tags="@api"` | Any Cucumber tag expression |
 | `npx cypress run --spec "cypress/e2e/4.user_api.feature"` | A single feature |
 | `npm run test:performance` | k6 load test with SLA thresholds |
-| `npx cypress run --spec "cypress/e2e/v1_legacy/*.cy.js"` | Legacy v1.0 suite |
+| `npm run test:legacy` | Legacy v1.0 suite (21 specs) |
 | `npx cypress open` | Interactive Test Runner |
 
 **Visual tests** compare pixels, and each system draws text differently, so they run only on Linux + Chrome. On any machine with Docker:
@@ -197,14 +236,14 @@ Session skills in `.agents/skills/`: `inicia-contexto-projeto`, `atualiza-contex
 * [x] **v2.0 — BDD & dynamic data:** Gherkin `.feature` specs with Cucumber, esbuild compilation, Faker test data and HTML reports.
 * [x] **v3.0 — Performance & maturity:** k6 load scripts with SLA thresholds and the v1.0 suite kept as legacy.
 * [x] **v4.0 — Coverage parity & agent governance:** 35 BDD scenarios matching the functional coverage of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite), catalog-based oracles and the `.agents/` base.
-* [ ] **v5.0 — Cypress feature depth:** seven phases, each one exercising more of Cypress inside real-domain tests:
+* [ ] **v5.0 — Cypress feature depth:** F1 to F6 delivered, F7 in progress. From here on the suite goes deeper into Cypress instead of matching [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) test by test:
   * **F1 Foundation:** custom commands (query, parent, overwrite), tags + filtering, retries, failure evidence, Node events.
   * **F2 Session & state:** `cy.session` cached login, `localStorage` and cookies, `cy.task`, file I/O and `cy.exec`.
   * **F3 Network:** `cy.intercept` spying, stubbing, forced errors, delays and modified responses in a dedicated `@mocked` feature.
   * **F4 Responsive & interaction:** `cy.viewport` presets, `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger`.
   * **F5 Quality layers:** accessibility with `cypress-axe`, visual regression baselines.
-  * **F6 Cross-browser CI:** official `cypress-io/github-action` with a Chrome / Firefox / Edge matrix.
-  * **F7 Release:** Cypress feature index (feature → file → scenario) and `v5.0.0`.
+  * **F6 Cross-browser CI:** official `cypress-io/github-action` with a Chrome / Firefox / Edge matrix and the Allure report on GitHub Pages.
+  * **F7 Release:** [Cypress feature index](#-cypress-features-in-use) and `v5.0.0`.
 
 Release notes: [GitHub Releases](https://github.com/Kal9941/cypress-bdd-suite/releases)
 
