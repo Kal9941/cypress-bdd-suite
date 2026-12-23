@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT.md — Contexto Mestre de Arquitetura e Domínio · QA Cypress Portfolio
 
-> **Atualizado:** 2026-12-21 (última varredura factual do inventário: 2026-12-21, `L:` conferido por Grep) · Versão do projeto: `v4.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
+> **Atualizado:** 2026-12-23 (última varredura factual do inventário: 2026-12-23, `L:` conferido por Grep) · Versão do projeto: `v4.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (§1–§5) mais o §10.0 `[QUENTE]`; o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração preservada.
 
 ## Mapa de leitura sob demanda
@@ -9,7 +9,7 @@
 | Seção (frio) | O que responde | Ler quando |
 |---|---|---|
 | §6 Regras de negócio | comportamento confirmado da AUT (SauceDemo) | a tarefa toca essa regra; antes de afirmar o comportamento esperado |
-| §7 Permissões e acessos | usuários do SauceDemo e o que cada um pode | tarefa/teste liga usuário/permissão a comportamento (`ROADMAP.md` P1-03) |
+| §7 Permissões e acessos | usuários do SauceDemo e o que cada um pode | tarefa/teste liga usuário/permissão a comportamento |
 | §8 Contratos por rota / interface | método, rota, status e campos validados no JSONPlaceholder | **sempre** antes de escrever contra uma rota: `Grep` pela rota |
 | §9 Performance (k6) | cenário de carga, estágios e thresholds de SLA | a tarefa toca `performance/` ou SLA |
 | §10.1+ Inventário | cada cenário/`it()` com `L:` e o que valida | duplicidade antes de criar; impacto de uma mudança; localizar pelo sintoma |
@@ -31,23 +31,24 @@ Contagem estrita de blocos `Scenario` (BDD) e `it()` (legado):
 | `1.login.feature` | 12 | Autenticação/Segurança | BDD ativo |
 | `2.cart.feature` | 6 | Carrinho | BDD ativo |
 | `3.checkout.feature` | 5 | Checkout | BDD ativo |
-| `4.user_api.feature` | 7 | API REST `/users` | BDD ativo |
+| `4.user_api.feature` | 11 | API REST `/users`, erros e contrato | BDD ativo |
 | `5.inventory.feature` | 5 | Catálogo, ordenação, logout | BDD ativo |
 | `6.storage.feature` | 4 | localStorage e cookie de sessão (v5) | BDD ativo |
 | `7.node_files.feature` | 3 | `cy.writeFile`/`readFile`, `cy.task`, `cy.exec` (v5) | BDD ativo |
 | `8.network.feature` | 7 | `cy.intercept` `@mocked`: spy, stub, delay, resposta modificada (v5) | BDD ativo |
 | `9.responsive.feature` | 3 | `cy.viewport` em iphone-x, ipad-2 e macbook-15 (v5) | BDD ativo |
 | `10.interactions.feature` | 5 | `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger` (v5) | BDD ativo |
-| **Subtotal BDD (executado por `npm test`)** | **57** | | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 22 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5) |
+| `13.alternative_users.feature` | 4 | Usuários com defeito proposital (caracterização) | BDD ativo; 11 e 12 reservados à F5 da v5 |
+| **Subtotal BDD (executado por `npm test`)** | **65** | | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 22 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5) + 8 de 2026-12-23 (API 4 · usuários alternativos 4) |
 | `v1_legacy/*.cy.js` (4 arquivos) | 21 | espelho 1:1 dos 21 cenários da v2/v3 | excluído do run padrão por `excludeSpecPattern` |
-| **Total no repositório** | **78** | | |
+| **Total no repositório** | **86** | | |
 
 Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1. Histórico: `LOGS.md` §1.
 
 ---
 
 ## 2. Stack Tecnológica
-- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos).
+- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API).
 - Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` (HTML) + `mocha-junit-reporter` (XML). Eventos Node encadeados com `cypress-on-fix`.
 - Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: `npm install` → `npm test`, upload de `cypress/reports/`).
 - Governança de agentes: Agents Context Framework (`.agents/`, `scripts/lint-agents.js`).
@@ -61,13 +62,14 @@ cypress/
 │   ├── 1.login.feature          # BDD — Autenticação & Segurança (12 cenários)
 │   ├── 2.cart.feature           # BDD — Carrinho de compras (6 cenários)
 │   ├── 3.checkout.feature       # BDD — Fluxo de checkout (5 cenários)
-│   ├── 4.user_api.feature       # BDD — CRUD REST API (7 cenários)
+│   ├── 4.user_api.feature       # BDD — CRUD REST API, erros e contrato (11 cenários)
 │   ├── 5.inventory.feature      # BDD — Catálogo, ordenação e logout (5 cenários)
 │   ├── 6.storage.feature        # BDD — localStorage e cookie de sessão (4 cenários)
 │   ├── 7.node_files.feature     # BDD — cy.task, arquivos e cy.exec (3 cenários)
 │   ├── 8.network.feature        # BDD @mocked — cy.intercept (7 cenários)
 │   ├── 9.responsive.feature     # BDD — cy.viewport por dispositivo (3 cenários)
 │   ├── 10.interactions.feature  # BDD — press, within, each, invoke/its, trigger (5 cenários)
+│   ├── 13.alternative_users.feature # BDD — usuários com defeito proposital (4 cenários)
 │   └── v1_legacy/                # Specs .cy.js tradicionais — EXCLUÍDAS do run padrão
 ├── pages/                        # Page Object Model — locators + ações de UI
 │   ├── 1.LoginPage.js
@@ -76,6 +78,7 @@ cypress/
 │   └── 5.InventoryPage.js        # catálogo, ordenação, menu lateral/logout
 ├── fixtures/
 │   └── products.json             # Oráculo do catálogo (nome, preço, taxRate 0.08)
+│   └── user.schema.json         # Contrato JSON Schema do usuário da API (ajv)
 ├── reports/                      # Relatórios gerados (html/ Mochawesome, junit/ JUnit XML) — não versionar conteúdo gerado
 ├── screenshots/                  # Evidências de execução (PASS-*.png), geradas pelo hook global
 └── support/
@@ -90,10 +93,11 @@ cypress/
         ├── 5.inventory.steps.js
         ├── 6.storage.steps.js … 8.network.steps.js
         ├── 9.responsive.steps.js
-        └── 10.interactions.steps.js
+        ├── 10.interactions.steps.js
+        └── 13.alternative_users.steps.js
 
 performance/
-└── user_api_load.js              # Script k6 — load test do endpoint /users
+└── user_api_load.js              # Script k6 — load test de GET/POST/PUT/DELETE em /users
 
 scripts/
 └── lint-agents.js                # Lint quente/frio de .agents/ (npm run docs:lint)
@@ -132,7 +136,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 
 **Mocks/Intercepts:** só na feature `@mocked` (`8.network.feature`, `[R-MOCK]`): spy, stub (404, 500, fixture `stub-product.png`), atraso e modificação de resposta real. As features 1–7 atingem os serviços reais.
 
-**Ferramenta de performance:** k6 (`performance/user_api_load.js`), executado fora do Cypress via `npm run test:performance`, com thresholds de SLA (`p95 < 500ms`, taxa de erro `< 1%`).
+**Ferramenta de performance:** k6 (`performance/user_api_load.js`), executado fora do Cypress via `npm run test:performance`, com thresholds de SLA por verbo (§9).
 
 **Ordem de plugins em `setupNodeEvents`:** (1) `addCucumberPreprocessorPlugin`, (2) `file:preprocessor` com esbuild, (3) `cypress-mochawesome-reporter/plugin` por último — para que o reporter capture o `after:run`.
 
@@ -152,23 +156,26 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 - SPA: carga direta de rota interna (`/inventory.html`) responde HTTP **404** e a app ainda renderiza e aplica o guard — `cy.visit` precisa de `failOnStatusCode: false` (`AGENTS.md` §4.1). (2026-12-10)
 
 ## 7. Permissões e Acessos
-- `standard_user` (base, via `CURRENT_USER`) e `locked_out_user` (rejeitado no login: `Epic sadface: Sorry, this user has been locked out.`, `1.login.feature:49`). Sem cobertura ainda: `problem_user`, `performance_glitch_user`, `error_user`, `visual_user` — `ROADMAP.md` P1-03.
+- `standard_user` (base, via `CURRENT_USER`), `locked_out_user` (rejeitado no login, `1.login.feature:49`) e os 4 usuários com defeito proposital (`13.alternative_users.feature`; comportamento medido em `AGENTS.md` §4.1).
 
 ## 8. Contratos por Rota / Interface `[ROTA]`
 > Base: `https://jsonplaceholder.typicode.com` (hardcoded em `4.user_api.steps.js`). Respostas simuladas, sem persistência (`AGENTS.md` §3.3).
 
 | `[ROTA]` | Contrato validado hoje | Origem |
 |---|---|---|
-| `GET /users` | status 200; body array não vazio; `[0]` tem `id` e `name` | `4.user_api.feature:6` |
+| `GET /users` | status 200; 10 usuários, todos no contrato `user.schema.json` | `4.user_api.feature:8`, `:54` |
 | `GET /users/{id}` | status 200 (`id` = 1); usuário completo (`name`, `username`, `email`, `address`, `phone`, `website`, `company`) | `4.user_api.feature:25` |
 | `GET /users/{id}` inexistente | status 404 (`id` = 999999); body `{}` | `4.user_api.feature:30` |
 | `POST /users` | status 201; body ecoa `name`/`username` enviados (Faker) e traz `id` | `4.user_api.feature:11` |
 | `PUT /users/{id}` | status 200 (`id` = 1); body reflete o `username` enviado | `4.user_api.feature:16` |
+| `PUT /users/{id}` inexistente | status 404 (`id` = 999999); body `{}` | `4.user_api.feature:43` |
 | `PATCH /users/{id}` | status 200 (`id` = 1); devolve o usuário completo com o `username` novo (merge) | `4.user_api.feature:35` |
-| `DELETE /users/{id}` | status 200 (`id` = 1); body não validado | `4.user_api.feature:21` |
+| `DELETE /users/{id}` | status 200 (`id` = 1); body não validado | `4.user_api.feature:23` |
+| `DELETE /users/{id}` inexistente | status 200 e body `{}` (`id` = 999999; caracterização: a API não confere se o id existe) | `4.user_api.feature:49` |
+| `PATCH /users/{id}` inexistente | medido 2026-12-22, sem teste: status 200, ecoa só o que foi enviado | — |
 
 ## 9. Performance (k6)
-- `performance/user_api_load.js`: `GET /users`; estágios 5s → 5 VUs, 10s em 5 VUs, 5s → 0; thresholds `http_req_failed rate<0.01`, `http_req_duration p(95)<500`; checks `status is 200` e array não vazio.
+- `performance/user_api_load.js`: rodada `GET` → `POST` → `PUT` → `DELETE` por iteração; estágios 5s → 5 VUs, 10s em 5 VUs, 5s → 0; thresholds `http_req_failed rate<0.01`, `checks rate>0.99`, `p(95)<500` no GET e `p(95)<800` por verbo de escrita; checks de status, array não vazio e eco do `username`.
 
 ## 10. Inventário Canônico de Cenários de Teste
 > **Como usar:** Grep por arquivo, nome do cenário ou rota — o índice §10.0 diz onde está; cada linha do §10.x traz a localização (`L:` conferida por Grep), o nome e o status. Sincronização: `AGENTS.md` `[R-SYNC]`.
@@ -179,13 +186,14 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | `1.login.feature` | §10.1 | 12 | Autenticação & Segurança | SauceDemo login → `/inventory.html` |
 | `2.cart.feature` | §10.2 | 6 | Carrinho & badge | SauceDemo inventário/carrinho |
 | `3.checkout.feature` | §10.3 | 5 | Checkout | SauceDemo checkout |
-| `4.user_api.feature` | §10.4 | 7 | API REST | `GET/POST/PUT/PATCH/DELETE /users` |
+| `4.user_api.feature` | §10.4 | 11 | API REST | `GET/POST/PUT/PATCH/DELETE /users` |
 | `5.inventory.feature` | §10.6 | 5 | Catálogo, ordenação, logout | SauceDemo inventário |
 | `6.storage.feature` | §10.7 | 4 | localStorage, cookie de sessão | SauceDemo inventário/carrinho |
 | `7.node_files.feature` | §10.8 | 3 | Node task, arquivos, shell | disco local (`cypress/reports/`) |
 | `8.network.feature` | §10.9 | 7 | Rede `@mocked` | imagens `/assets/*-1200x1500-*.jpg`, `submit.backtrace.io`, `GET /users` |
 | `9.responsive.feature` | §10.10 | 3 | Layout por viewport | SauceDemo inventário |
 | `10.interactions.feature` | §10.11 | 5 | Comandos de interação | SauceDemo login e inventário |
+| `13.alternative_users.feature` | §10.12 | 4 | Usuários com defeito proposital | SauceDemo login, inventário, checkout |
 | `v1_legacy/*.cy.js` | §10.5 | 21 | espelho legado (fora do `npm test`) | idem |
 
 ### 10.1 `1.login.feature` — Authentication & Security Tests
@@ -235,6 +243,10 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | 5 | L:27 | Should fetch a single user by id (GET) | Ativo |
 | 6 | L:32 | Should return 404 for a user that does not exist (GET) | Ativo |
 | 7 | L:37 | Should partially update a user and keep the other fields (PATCH) | Ativo |
+| 8 | L:43 | Should return 404 when updating a user that does not exist (PUT) | Ativo |
+| 9 | L:49 | Should answer 200 when deleting a user that does not exist (DELETE) | Ativo (caracterização) |
+| 10 | L:54 | Should match the user contract for every user of the list (GET) | Ativo |
+| 11 | L:58 | Should match the user contract for a single user (GET) | Ativo |
 
 ### 10.5 `v1_legacy/*.cy.js` — suíte legada (excluída do run padrão via `excludeSpecPattern`)
 | Arquivo | Local | Nome | Status |
@@ -321,3 +333,13 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | 3 | L:19 | Should match every listed price with the catalog | Ativo |
 | 4 | L:23 | Should read form values through invoke and its | Ativo |
 | 5 | L:28 | Should sort products through a triggered change event | Ativo |
+
+### 10.12 `13.alternative_users.feature` — Alternative Users & Known Defects Tests
+> Caracterização: os defeitos são propositais do SauceDemo (`AGENTS.md` §4.1). O caminho saudável é coberto com `standard_user` nas features 1, 2, 3 e 5.
+
+| # | Local | Nome | Status |
+|---|---|---|---|
+| 1 | L:14 | Should show the wrong images and block the checkout for problem_user | Ativo |
+| 2 | L:23 | Should fail to sort and to finish the order for error_user | Ativo |
+| 3 | L:37 | Should show wrong prices and a wrong backpack image for visual_user | Ativo |
+| 4 | L:42 | Should complete a purchase after a slow login for performance_glitch_user | Ativo |

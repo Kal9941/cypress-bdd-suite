@@ -39,3 +39,22 @@ Feature: REST API - Users Endpoint Tests
     Then the response status code should be 200
     And the response body should be a complete user with id 1
     And the response body should reflect the updated username
+
+  Scenario: Should return 404 when updating a user that does not exist (PUT)
+    When the client sends a PUT request to update user 999999 with new dynamic data
+    Then the response status code should be 404
+    And the response body should be an empty object
+
+  # Characterization: the fake API answers 200 for any id, it does not check that the user exists
+  Scenario: Should answer 200 when deleting a user that does not exist (DELETE)
+    When the client sends a DELETE request to remove user 999999
+    Then the response status code should be 200
+    And the response body should be an empty object
+
+  Scenario: Should match the user contract for every user of the list (GET)
+    When the client sends a GET request to fetch all users
+    Then the response should contain 10 user(s) matching the user contract
+
+  Scenario: Should match the user contract for a single user (GET)
+    When the client sends a GET request to fetch user 1
+    Then the response should contain 1 user(s) matching the user contract
