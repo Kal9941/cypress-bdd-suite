@@ -1,0 +1,15 @@
+{
+  "login": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)",
+    "region": "The login logo sits outside any landmark (moderate)"
+  },
+  "inventory": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  },
+  "cart": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  },
+  "checkout": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  }
+}

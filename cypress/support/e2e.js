@@ -17,6 +17,8 @@
 import './commands'
 // Register the cypress-mochawesome-reporter plugin
 import 'cypress-mochawesome-reporter/register';
+// Adds cy.injectAxe and cy.checkA11y (accessibility feature)
+import 'cypress-axe';
 
 import { writeFailureDiagnostic } from './failureDiagnostics';
 
