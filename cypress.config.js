@@ -5,6 +5,7 @@ const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
 const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-preprocessor");
 const { createEsbuildPlugin } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
 const { allureCypress } = require("allure-cypress/reporter");
+const { addMatchImageSnapshotPlugin } = require("@simonsmith/cypress-image-snapshot/plugin");
 
 module.exports = defineConfig({
   reporter: 'cypress-multi-reporters',
@@ -37,6 +38,8 @@ module.exports = defineConfig({
   video: false,
   // screenshotOnRunFailure keeps the Cypress default (true): native evidence on failure
   screenshotsFolder: 'cypress/screenshots',
+  // A missing visual baseline fails the test; by default the plugin would create it and pass
+  expose: { requireSnapshots: true },
   e2e: {
     baseUrl: process.env.BASE_URL || 'https://www.saucedemo.com',
     // Matches both BDD features and standard Cypress specs
@@ -71,6 +74,11 @@ module.exports = defineConfig({
           launchOptions.preferences['browser.cache.disk.enable'] = false;
           launchOptions.preferences['browser.cache.memory.enable'] = false;
         }
+        // The default headless window is smaller than the 1280x720 screen of the visual tests: the capture
+        // would be cropped and show the scrollbars of the runner
+        if (browser.name === 'chrome' && browser.isHeadless) {
+          launchOptions.args.push('--window-size=1600,1000', '--force-device-scale-factor=1');
+        }
         return launchOptions;
       });
 
@@ -100,6 +108,9 @@ module.exports = defineConfig({
           return JSON.parse(fs.readFileSync(file, 'utf8'));
         },
       });
+
+      // Visual baselines (cy.matchImageSnapshot) in cypress/snapshots/
+      addMatchImageSnapshotPlugin(on);
 
       // 3. Allure results: CI turns them into the report published on GitHub Pages
       allureCypress(on, config, { resultsDir: 'cypress/reports/allure-results' });

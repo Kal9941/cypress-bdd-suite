@@ -10,6 +10,7 @@
     "test:smoke": "cypress run --env tags=@smoke",
     "test:regression": "cypress run --env tags=@regression",
     "test:visual": "cypress run --env tags=@visual --browser chrome",
+    "test:visual:update": "cypress run --env tags=@visual --browser chrome --expose updateSnapshots=true,requireSnapshots=false",
     "test:performance": "k6 run performance/user_api_load.js",
     "docs:lint": "node scripts/lint-agents.js"
   },
@@ -20,6 +21,7 @@
     "@badeball/cypress-cucumber-preprocessor": "^26.0.0",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
     "@faker-js/faker": "^10.5.0",
+    "@simonsmith/cypress-image-snapshot": "^11.0.0",
     "ajv": "^8.20.0",
     "allure-cypress": "^3.16.0",
     "allure-js-commons": "^3.16.0",
