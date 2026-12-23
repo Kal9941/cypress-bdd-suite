@@ -35,8 +35,62 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cypress-test-reports
-          path: cypress/reports/
+          path: |
+            cypress/reports/
+            !cypress/reports/allure-results/
           retention-days: 7
+
+      - name: Upload Allure Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-electron
+          path: cypress/reports/allure-results/
+          retention-days: 7
+
+  report:
+    name: Publish Allure report
+    needs: cypress-run
+    # Also after a red run (the page shows `main` as it is), only on a push to main
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: allure-report
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-*
+          merge-multiple: true
+          path: allure-results
+      - name: Check out the published report (absent on the first run)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh-pages
+      - name: Carry the trend history and the run link into the new report
+        run: |
+          if [ -d gh-pages/history ]; then cp -r gh-pages/history allure-results/history; fi
+          cat > allure-results/executor.json <<EOF
+          {"name": "GitHub Actions", "type": "github", "buildOrder": $GITHUB_RUN_NUMBER,
+           "buildName": "run $GITHUB_RUN_NUMBER", "buildUrl": "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"}
+          EOF
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Generate the Allure report
+        run: npx --yes allure-commandline@2.46.2 generate allure-results --clean -o allure-report
+      # One commit only: the screenshots would grow the repository at every publication, and the trend
+      # already travels inside the report (history/)
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-report
+          force_orphan: true
 
   commits:
     name: Commit messages

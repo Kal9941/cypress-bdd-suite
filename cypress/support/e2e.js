@@ -19,11 +19,31 @@ import './commands'
 import 'cypress-mochawesome-reporter/register';
 // Adds cy.injectAxe and cy.checkA11y (accessibility feature)
 import 'cypress-axe';
+// Records every test for the Allure report
+import 'allure-cypress';
+import { parameter } from 'allure-js-commons';
 
 import { writeFailureDiagnostic } from './failureDiagnostics';
 
 // API specs have no page to capture (BDD feature and its legacy mirror)
 const API_SPEC = /(^|[/\\])4\.user_api\.(feature|cy\.js)$/;
+
+// PASS evidence is best effort: a capture hang in Electron (ROADMAP P2-07) must not fail a test that
+// already passed — a failing hook plus retries corrupts the Cucumber preprocessor (P2-10). Only
+// screenshot errors are swallowed (the afterEach below has the only cy.screenshot of the suite).
+// It has to be a `Cypress.on` handler registered after allure-cypress: Allure's own handler rethrows
+// when it is the last one, and a `cy.once('fail')` inside the hook would never be reached.
+Cypress.on('fail', (err) => {
+  if (!err.message.includes('cy.screenshot()')) throw err;
+  Cypress.log({ name: 'evidence', message: `PASS screenshot skipped: ${err.message}` });
+  return false;
+});
+
+// Tells the runs of one test apart when the results of several browsers are merged in one Allure report:
+// without it, they are read as retries of the same test
+beforeEach(() => {
+  parameter('browser', Cypress.browser.name);
+});
 
 // Global hook executed automatically after each individual test run
 afterEach(function () {
@@ -37,15 +57,6 @@ afterEach(function () {
 
     // Sanitize test title by replacing special characters
     const safeName = test.title.replace(/[^a-zA-Z0-9]/g, '-').substring(0, 60);
-
-    // PASS evidence is best effort: a capture hang in Electron (ROADMAP P2-07) must not fail a test
-    // that already passed — a failing hook plus retries corrupts the Cucumber preprocessor (P2-10).
-    // Only screenshot errors are swallowed; any other hook error still fails the test.
-    cy.once('fail', (err) => {
-      if (!err.message.includes('cy.screenshot()')) throw err;
-      Cypress.log({ name: 'evidence', message: `PASS screenshot skipped: ${err.message}` });
-      return false;
-    });
 
     cy.screenshot(`PASS-${safeName}`, {
       capture: 'viewport',

@@ -4,6 +4,7 @@ const { defineConfig } = require("cypress");
 const createBundler = require("@bahmutov/cypress-esbuild-preprocessor");
 const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-preprocessor");
 const { createEsbuildPlugin } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
+const { allureCypress } = require("allure-cypress/reporter");
 
 module.exports = defineConfig({
   reporter: 'cypress-multi-reporters',
@@ -100,7 +101,10 @@ module.exports = defineConfig({
         },
       });
 
-      // 3. Initialize Mochawesome reporter LAST
+      // 3. Allure results: CI turns them into the report published on GitHub Pages
+      allureCypress(on, config, { resultsDir: 'cypress/reports/allure-results' });
+
+      // 4. Initialize Mochawesome reporter LAST
       // This ensures it successfully catches the 'after:run' event and builds the HTML report
       require('cypress-mochawesome-reporter/plugin')(on);
 
