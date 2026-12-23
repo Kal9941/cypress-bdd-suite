@@ -60,6 +60,8 @@ afterEach(function () {
 
     cy.screenshot(`PASS-${safeName}`, {
       capture: 'viewport',
+      // A capture takes about 0.2 s on CI: 5 s is enough, and a hung one no longer costs the default 30 s
+      timeout: 5000,
       overwrite: true,
     });
   }
