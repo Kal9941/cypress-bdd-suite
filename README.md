@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **92 tests · 209 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same core scope.
+> **92 tests · 209 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same core scope. <!-- R-COUNT --> <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> <!-- R-COUNT: legado -->
 
 [![Allure Report](https://img.shields.io/badge/Allure%20report-view%20live%20%E2%86%92-FF6A00?style=for-the-badge)](https://kal9941.github.io/cypress-bdd-suite/)
 
@@ -17,7 +17,7 @@
 
 | Capability | Implementation | Result |
 | :--- | :--- | :--- |
-| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 11 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 · Accessibility 4 · Alternative users 4 · Visual 2 | **71 scenarios**, 69 of them in the default run |
+| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 11 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 · Accessibility 4 · Alternative users 4 · Visual 2 | **69 scenarios** in the default run + 2 visual in their own job <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> |
 | **Security & negative paths** | SQL injection, XSS and oversized inputs, protected-page guard, logout that proves the session is gone | 12 login scenarios, 5 of them security payloads |
 | **Independent oracles** | Expected prices, 8% tax and totals computed from a catalog fixture, compared in cents | Checkout math is verified, not copied from the screen |
 | **Performance SLA** | k6 load stages on `GET`, `POST`, `PUT` and `DELETE` of `/users` | The run fails when p95 goes above 500 ms on reads or 800 ms on writes, or the error rate above 1% |
@@ -140,7 +140,7 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 
 ## 🧪 Test Distribution
 
-| Suite | Scenarios | What it validates |
+| Suite | Tests | What it validates |
 | :--- | :---: | :--- |
 | [`1.login.feature`](cypress/e2e/1.login.feature) | 12 | Valid login, locked-out and invalid users, empty fields, protected-page guard, SQL injection / XSS / oversized inputs |
 | [`5.inventory.feature`](cypress/e2e/5.inventory.feature) | 5 | Full catalog compared with the fixture, sorting by price and name, logout with session invalidation |
@@ -153,12 +153,13 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 | [`9.responsive.feature`](cypress/e2e/9.responsive.feature) | 3 | `cy.viewport` on iphone-x, ipad-2 and macbook-15: window width, products per row (1 / 1 / 2), side menu open and close, add to cart |
 | [`10.interactions.feature`](cypress/e2e/10.interactions.feature) | 5 | Keyboard focus order (`cy.press`), a click scoped to one card (`.within`), every card price checked against the catalog (`.each`), field values (`.invoke` / `.its`), sorting through a triggered `change` event |
 | [`11.accessibility.feature`](cypress/e2e/11.accessibility.feature) | 4 | `cypress-axe` audit of login, inventory, cart and checkout at every impact level; only the violations listed with a reason in the fixture are accepted |
-| [`12.visual.feature`](cypress/e2e/12.visual.feature) | 2 | Login and sorted inventory compared with approved images, zero pixel tolerance, web fonts pinned; own CI job in a fixed Docker image |
+| [`12.visual.feature`](cypress/e2e/12.visual.feature) | 2 | Login and sorted inventory compared with approved images, zero pixel tolerance, web fonts pinned; own CI job in a fixed Docker image <!-- R-COUNT: visual --> |
 | [`13.alternative_users.feature`](cypress/e2e/13.alternative_users.feature) | 4 | Planted defects of `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`: wrong images and prices, broken sorting, blocked checkout, slow login |
+| [`v1_legacy/*.cy.js`](cypress/e2e/v1_legacy/) | 21 | The original v1.0 suite in plain Cypress: login, cart, checkout and REST API <!-- R-COUNT: legado --> |
 | [`performance/user_api_load.js`](performance/user_api_load.js) | k6 | Load stages on `GET`, `POST`, `PUT` and `DELETE` with SLA thresholds per verb (p95 < 500 ms on reads, < 800 ms on writes, errors < 1%) |
-| **Total** | **71** | BDD scenarios, 69 of them in the default run; with the 21 legacy specs below, 92 tests in the repository |
+| **Total** | **92** | Every test in the repository; the default run leaves out `12.visual` and `v1_legacy` <!-- R-COUNT --> |
 
-The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs in [`cypress/e2e/v1_legacy/`](cypress/e2e/v1_legacy/)) to show how the architecture evolved. It is excluded from the default run.
+The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs in [`cypress/e2e/v1_legacy/`](cypress/e2e/v1_legacy/)) to show how the architecture evolved. It is excluded from the default run. <!-- R-COUNT: legado -->
 
 ---
 
@@ -184,7 +185,7 @@ On Windows, k6 can be installed with `winget install k6 --source winget`.
 | `npx cypress run --expose tags="@api"` | Any Cucumber tag expression |
 | `npx cypress run --spec "cypress/e2e/4.user_api.feature"` | A single feature |
 | `npm run test:performance` | k6 load test with SLA thresholds |
-| `npm run test:legacy` | Legacy v1.0 suite (21 specs) |
+| `npm run test:legacy` | Legacy v1.0 suite (21 specs) <!-- R-COUNT: legado --> |
 | `npx cypress open` | Interactive Test Runner |
 
 **Visual tests** compare pixels, and each system draws text differently, so they run only on Linux + Chrome. On any machine with Docker:

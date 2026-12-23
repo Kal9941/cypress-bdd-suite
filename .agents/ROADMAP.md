@@ -3,7 +3,7 @@
 > **Atualizado:** 2026-12-23 · **Como ler:** quente até `<!-- fim-quente -->` — §1 números, §2 tabela do backlog (título + 1 linha), §3 ponteiro, §4 multi-sessão. Frio: §5 corpo de cada item (abrir por `Grep "#### P1-01"`). Histórico de validações e entregas: `LOGS.md`.
 
 ## 1. Status
-- **92 blocos de teste** — 2 visuais (`12.visual`, `npm run test:visual`, só Linux + Chrome) + 69 Scenarios BDD ativos em `npm test` (`1.login` 12 · `2.cart` 6 · `3.checkout` 5 · `4.user_api` 11 · `5.inventory` 5 · `6.storage` 4 · `7.node_files` 3 · `8.network` 7 · `9.responsive` 3 · `10.interactions` 5 · `11.accessibility` 4 · `13.alternative_users` 4) + 21 `it()` legados em `v1_legacy/`, preservados e excluídos do run padrão. Mesma fonte de `PROJECT_CONTEXT.md` §1.
+- **92 blocos de teste** — 2 visuais (`12.visual`, `npm run test:visual`, só Linux + Chrome) + 69 Scenarios BDD ativos em `npm test` (`1.login` 12 · `2.cart` 6 · `3.checkout` 5 · `4.user_api` 11 · `5.inventory` 5 · `6.storage` 4 · `7.node_files` 3 · `8.network` 7 · `9.responsive` 3 · `10.interactions` 5 · `11.accessibility` 4 · `13.alternative_users` 4) + 21 `it()` legados em `v1_legacy/`, preservados e excluídos do run padrão. Mesma fonte de `PROJECT_CONTEXT.md` §1. <!-- R-COUNT --> <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> <!-- R-COUNT: legado -->
 - Exceções ativas (`.only`/`.skip`/`@focus`, desativados, vermelhos propositais): nenhuma (Grep em `cypress/e2e/` e `cypress/support/`, 2026-12-23).
 - Versão do projeto: v5.0.0 (`package.json`). Releases: tags `v1.0.0`…`v5.0.0` no GitHub (`LOGS.md` §2).
 

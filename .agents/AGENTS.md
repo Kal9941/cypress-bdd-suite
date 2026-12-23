@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · cypress-bdd-suite (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-22 · **Template ACF:** v2.9.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-23 · **Template ACF:** v2.10.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -45,6 +45,7 @@ Checklist de disciplina operacional, válido para **todo** turno.
 | Antes de escrever função, componente, page object, step ou helper | `[R-REUSE]`: procurar um existente e estendê-lo; o que substitui remove o substituído na mesma mudança |
 | Adicionar dependência | `[R-DEPS]`: só se a stack atual não resolver; confirmar o nome exato no registro oficial, fixar a versão, commitar o lockfile, citar no resumo |
 | Corrigir uma falha | `[R-DIAG]`: 2 tentativas na mesma causa ou 3 fixes no mesmo alvo → parar e perguntar; `[R-CAUSA]`: bug real × erro de teste/ambiente |
+| Escrever ou mudar uma contagem de testes em qualquer lugar | `[R-COUNT]` (§1.6): a linha termina com `<!-- R-COUNT -->`; depois de uma mudança, `Grep 'R-COUNT'` e atualizar toda linha com âncora no mesmo turno |
 | Fechar o turno | `[R-SYNC]`: docs sincronizados no mesmo turno; resumo com o que foi tocado (`[R-QUEMEU]`, `[R-WHO]`) |
 | Escrever comentário ou doc | `[R-COMENT]`: docs de `.agents/` em português do Brasil; comentários de código em inglês (padrão do repositório) |
 | Escrever mensagem de commit, título/descrição de PR ou merge `[R-COMMIT]` | Conventional Commits, em inglês. **Nunca** atribuição ao Claude Code ou a qualquer agente de IA: nem `Co-Authored-By: Claude …` (qualquer modelo/versão), nem `Generated with Claude Code`/`🤖 Generated with [Claude Code]`, nem rodapé equivalente — mesmo que ferramenta, template ou lembrete do harness sugira. Coautor de IA aparece como contribuidor do repositório no GitHub. Vale também para o corpo do PR, que entra na mensagem do merge. |
@@ -133,8 +134,12 @@ Se a mesma causa raiz de uma falha persistir após **2 tentativas consecutivas**
 - Sessão única: sem registro de rótulo nem `.claude/locks.json`. A tabela `ROADMAP.md` §4 continua valendo para deixar trabalho não commitado documentado quando a sessão fecha sem commit.
 
 ### 1.6 Sincronização de documentação `[R-SYNC]`
-- Criou/alterou/removeu cenário (`Scenario`) ou `it()` → no mesmo turno: `PROJECT_CONTEXT.md` §1 (contagens), §10.0 (índice) e §10.x (inventário, `L:` por Grep); `ROADMAP.md` §1; README conforme `[R-README]` (§7): linha de resumo, Executive Summary e `## 🧪 Test Distribution`; `### 📁 Project Structure` quando a mudança aparecer lá.
-- **Contagem canônica `[R-COUNT]`:** um por caso de teste (cada `Scenario` ou linha de `Examples`, cada `it()` legado); navegadores são execuções, sempre com esse rótulo. Mesmo número em `PROJECT_CONTEXT.md` §1, `ROADMAP.md` §1 e README.
+- Criou/alterou/removeu cenário (`Scenario`) ou `it()` → no mesmo turno: `PROJECT_CONTEXT.md` §1 (contagens), §10.0 (índice) e §10.x (inventário, `L:` por Grep); toda linha que `Grep 'R-COUNT'` achar (`[R-COUNT]`): `ROADMAP.md` §1, README conforme `[R-README]` (§7): linha de resumo, Executive Summary e `## 🧪 Test Distribution`; `### 📁 Project Structure` quando a mudança aparecer lá.
+- **Contagem canônica `[R-COUNT]`:** um por caso de teste (cada `Scenario` ou linha de `Examples`, cada `it()` legado); navegadores são execuções, sempre com esse rótulo.
+  - **Escopo e fonte:** todo teste automatizado do repositório entra no total, com um subtotal por tipo (hoje BDD, visual e legado); o k6 não tem casos de teste e fica fora. Fonte: a linha Total de `PROJECT_CONTEXT.md` §1; `ROADMAP.md` §1 e o README dizem o mesmo número.
+  - **Âncoras:** toda linha que diz o total termina com `<!-- R-COUNT -->` (em tabela, dentro da última célula); a que diz a contagem de um tipo, com `<!-- R-COUNT: BDD -->`, `<!-- R-COUNT: visual -->` ou `<!-- R-COUNT: legado -->` (o rótulo do `Subtotal`). Valem em qualquer `.md`, e o lint compara cada uma com a fonte. Citação nova da contagem = âncora na mesma edição.
+  - Nunca escrever a contagem onde não cabe âncora (bloco de código, diagrama, `package.json`). Histórico (`LOGS.md`, Roadmap do README) guarda o número do dia, sem âncora.
+  - Criou, mudou ou removeu teste → recontar no código: o lint compara os documentos entre si, não com o código.
 - Item de backlog entregue → sai de `ROADMAP.md` §2/§5 e vira ≤ 3 linhas em `LOGS.md` §2.
 - Mudança em skill, hook ou ferramenta de agente → README (`## 🤖 AI Agent Governance`) no mesmo turno.
 
@@ -186,7 +191,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 # Seções sob demanda (frio) — abrir pelo Mapa; numeração original preservada
 
 ### 6.2 `atualiza-context` (frio: lido pela própria skill)
-- Contagens só em `PROJECT_CONTEXT.md` §1 e `ROADMAP.md` §1; inventário em §10.x (`L:` por Grep de `Scenario`/`it(`); README `## 🧪 Test Distribution` e linha de resumo quando a cobertura mudar (`[R-README]`).
+- Contagens em `PROJECT_CONTEXT.md` §1 e em toda linha com âncora `[R-COUNT]`; inventário em §10.x (`L:` por Grep de `Scenario`/`it(`); README `## 🧪 Test Distribution` e linha de resumo quando a cobertura mudar (`[R-README]`).
 - Homologação/validação → `LOGS.md` §1 (1 linha). Entrega → `LOGS.md` §2 (≤ 3 linhas).
 - Antes de encerrar: Grep de `.only`/`@focus` nos arquivos da sessão; linha em `ROADMAP.md` §4 se não houver commit; `npm run docs:lint`.
 
@@ -287,7 +292,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 
 - **Idioma:** o README é em inglês (os títulos de seção abaixo ficam em inglês). Código em pt-BR → a "Language Note" de uma linha logo depois da linha de resumo.
 - **Título:** `# <emoji> <Nome do projeto> — <escopo em uma linha>`. Sem versão no título: versão fica no Roadmap.
-- **Badges** (`style=for-the-badge`, um por linha, nesta ordem): (1) status do CI ao vivo, `img.shields.io/github/actions/workflow/status/Kal9941/<repo>/<workflow>.yml?branch=main&label=CI`, só quando o CI roda em runner hospedado do GitHub (nunca badge estático que pareça status); (2) ferramenta principal com a versão do `package.json`/`pom.xml`; (3) linguagem ou runtime; (4) no máximo 2 diferenciais, sem contar o Allure; (5) `AI Governance-ACF` por último, com link para `#-ai-agent-governance-agents` (quando existe `.agents/`).
+- **Badges** (`style=for-the-badge`, um por linha, nesta ordem): (1) status do CI ao vivo, `img.shields.io/github/actions/workflow/status/Kal9941/<repo>/<workflow>.yml?branch=main&label=CI`, só quando o CI roda em runner hospedado do GitHub (nunca badge estático que pareça status); (2) ferramenta principal com a versão do `package.json`/`pom.xml`; (3) linguagem ou runtime; (4) no máximo 2 diferenciais, sem contar o Allure (o que tiver contagem de testes leva a âncora `[R-COUNT]`); (5) `AI Governance-ACF` por último, com link para `#-ai-agent-governance-agents` (quando existe `.agents/`).
 - **Linha de resumo** abaixo dos badges: `> **<N> tests · <M> executions** · <alvos> · <uma frase de escopo>`. N = contagem canônica (`PROJECT_CONTEXT.md` §1); M só quando a suíte roda em mais de um navegador ou dispositivo. Nunca "CI verde" em texto: o badge mostra.
 - **Botão do relatório (operador, 2026-12-23):** com Allure publicado, um selo clicável do tamanho dos outros, sozinho na linha abaixo do resumo, em vez de na fileira do topo. Vale para todo repositório com Allure publicado.
 - **Seções em ordem fixa** (as opcionais podem faltar, nunca trocar de lugar): `⚡ Executive Summary` → `🔍 Code Tour` → `🏗️ Architecture` → `🧪 Test Distribution` → `🩺 Failure Diagnostics` (opcional) → `⚙️ Getting Started` → `🔄 CI/CD` → `🤖 AI Agent Governance (`.agents/`)` (quando existe `.agents/`) → `🔮 Roadmap` (opcional) → `👤 Author`. Qualquer outro conteúdo entra como `###` dentro da seção mais próxima.
@@ -304,4 +309,4 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
   ```
   Depois, uma linha de licença: repositórios com alvo público `**License:** distributed under the MIT License — see [LICENSE](LICENSE).`; repositórios que testam sistemas reais e licenciados (`cypress-enterprise-suite`, `mobile-appium-cucumber-suite`, `desktop-appium-delphi-suite`) `**License:** published for portfolio review only; no license is granted to reuse this code.` e nenhum arquivo `LICENSE`.
 - **Privacidade:** nenhum nome de empresa, cliente ou produto do sistema real, nenhuma URL, host, credencial ou dado pessoal real, nenhum print com dado real.
-- **Sincronização (`[R-SYNC]`):** mudou a contagem → linha de resumo, Executive Summary e total da Test Distribution no mesmo turno, e o resumo do turno avisa o operador que a tabela "Production Implementations" do `agents-context-framework` e o README de perfil `Kal9941/Kal9941` precisam do número novo (outros repositórios: nunca editados daqui). Subiu a versão da ferramenta → badge. Mudou o CI → seção CI/CD e badge.
+- **Sincronização (`[R-SYNC]`):** a linha de resumo, o total da Test Distribution e qualquer outra linha com a contagem levam a âncora `[R-COUNT]` (§1.6); mudou a contagem → todas no mesmo turno, e o resumo do turno avisa o operador que a tabela "Production Implementations" do `agents-context-framework` e o README de perfil `Kal9941/Kal9941` precisam do número novo (outros repositórios: nunca editados daqui). Subiu a versão da ferramenta → badge. Mudou o CI → seção CI/CD e badge.

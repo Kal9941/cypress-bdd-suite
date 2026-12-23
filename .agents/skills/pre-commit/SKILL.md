@@ -22,6 +22,7 @@ Esta skill é genérica. O que é específico do projeto — flags de `env`, pol
 ## 3. Documentação
 - Se `/atualiza-context` já rodou, tratar `.agents/` como fonte correta e conferir o README contra ela (contagens, inventário, comandos/scripts novos) — não re-derivar do diff.
 - Senão, derivar do diff (`git diff HEAD`): contagem canônica conforme `[R-COUNT]` (nunca `describe`/`context` nem execuções por navegador), inventário suíte → contexto, novos comandos/scripts.
+- Quando o diff cria ou remove testes: recontar, atualizar `PROJECT_CONTEXT.md` §1 e depois toda linha que `Grep 'R-COUNT'` achar. O lint compara os documentos entre si, não com o código: a recontagem é sua.
 - Rodar o lint de docs (`npm run docs:lint` ou equivalente). **Bloqueante:** não seguir com lint vermelho.
 
 ## 4. Isolamento (obrigatório mesmo após `/atualiza-context`)
