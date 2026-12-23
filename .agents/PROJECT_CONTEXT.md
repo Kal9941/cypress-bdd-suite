@@ -38,17 +38,18 @@ Contagem estrita de blocos `Scenario` (BDD) e `it()` (legado):
 | `8.network.feature` | 7 | `cy.intercept` `@mocked`: spy, stub, delay, resposta modificada (v5) | BDD ativo |
 | `9.responsive.feature` | 3 | `cy.viewport` em iphone-x, ipad-2 e macbook-15 (v5) | BDD ativo |
 | `10.interactions.feature` | 5 | `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger` (v5) | BDD ativo |
-| `13.alternative_users.feature` | 4 | Usuários com defeito proposital (caracterização) | BDD ativo; 11 e 12 reservados à F5 da v5 |
-| **Subtotal BDD (executado por `npm test`)** | **65** | | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 22 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5) + 8 de 2026-12-23 (API 4 · usuários alternativos 4) |
+| `11.accessibility.feature` | 4 | Acessibilidade `@a11y` (v5) | BDD ativo |
+| `13.alternative_users.feature` | 4 | Usuários com defeito proposital (caracterização) | BDD ativo; 12 reservado à P2-08.11 |
+| **Subtotal BDD (executado por `npm test`)** | **69** | | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 26 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5 · acessibilidade 4) + 8 de 2026-12-23 (API 4 · usuários alternativos 4) |
 | `v1_legacy/*.cy.js` (4 arquivos) | 21 | espelho 1:1 dos 21 cenários da v2/v3 | excluído do run padrão por `excludeSpecPattern` |
-| **Total no repositório** | **86** | | |
+| **Total no repositório** | **90** | | |
 
 Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1. Histórico: `LOGS.md` §1.
 
 ---
 
 ## 2. Stack Tecnológica
-- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API).
+- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API) · `cypress-axe` `^1.7` + `axe-core` `^4.14` (acessibilidade).
 - Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` (HTML) + `mocha-junit-reporter` (XML). Eventos Node encadeados com `cypress-on-fix`.
 - Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: `npm install` → `npm test`, upload de `cypress/reports/`).
 - Governança de agentes: Agents Context Framework (`.agents/`, `scripts/lint-agents.js`).
@@ -69,6 +70,7 @@ cypress/
 │   ├── 8.network.feature        # BDD @mocked — cy.intercept (7 cenários)
 │   ├── 9.responsive.feature     # BDD — cy.viewport por dispositivo (3 cenários)
 │   ├── 10.interactions.feature  # BDD — press, within, each, invoke/its, trigger (5 cenários)
+│   ├── 11.accessibility.feature # BDD @a11y — auditoria axe por página (4 cenários)
 │   ├── 13.alternative_users.feature # BDD — usuários com defeito proposital (4 cenários)
 │   └── v1_legacy/                # Specs .cy.js tradicionais — EXCLUÍDAS do run padrão
 ├── pages/                        # Page Object Model — locators + ações de UI
@@ -78,6 +80,7 @@ cypress/
 │   └── 5.InventoryPage.js        # catálogo, ordenação, menu lateral/logout
 ├── fixtures/
 │   └── products.json             # Oráculo do catálogo (nome, preço, taxRate 0.08)
+│   ├── a11y-known-violations.json # Violações de acessibilidade conhecidas, por página e com motivo
 │   └── user.schema.json         # Contrato JSON Schema do usuário da API (ajv)
 ├── reports/                      # Relatórios gerados (html/ Mochawesome, junit/ JUnit XML) — não versionar conteúdo gerado
 ├── screenshots/                  # Evidências de execução (PASS-*.png), geradas pelo hook global
@@ -94,6 +97,7 @@ cypress/
         ├── 6.storage.steps.js … 8.network.steps.js
         ├── 9.responsive.steps.js
         ├── 10.interactions.steps.js
+        ├── 11.accessibility.steps.js
         └── 13.alternative_users.steps.js
 
 performance/
@@ -120,7 +124,7 @@ Arquivo de referência: `.env.example` (raiz do repositório). Não existe `cypr
 
 Nenhuma credencial de produção ou dado sensível real está envolvido — trata-se de credenciais públicas de aplicações de demonstração.
 
-Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` + `cypress/e2e/*.cy.js`; `excludeSpecPattern` = `cypress/e2e/v1_legacy/**`; `video: false` (ligar com `--config video=true`; vídeo de spec verde é apagado no `after:spec`); `screenshotOnRunFailure` no default `true`; `chromeWebSecurity: false`; `retries` `{ runMode: 2, openMode: 0 }`. Preprocessor: `.cypress-cucumber-preprocessorrc.json` (nome que o cosmiconfig do `@badeball` procura; o antigo `.cucumberrc.json` nunca foi lido) → steps em `cypress/support/step_definitions/**/*.{js,ts}`, `filterSpecs` + `omitFiltered` (tags via `--env tags=...`). Tags: `@regression` (todas as features), `@smoke` (1 por feature), `@api` (`4.user_api`).
+Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` + `cypress/e2e/*.cy.js`; `excludeSpecPattern` = `cypress/e2e/v1_legacy/**`; `video: false` (ligar com `--config video=true`; vídeo de spec verde é apagado no `after:spec`); `screenshotOnRunFailure` no default `true`; `chromeWebSecurity: false`; `retries` `{ runMode: 2, openMode: 0 }`. Preprocessor: `.cypress-cucumber-preprocessorrc.json` (nome que o cosmiconfig do `@badeball` procura; o antigo `.cucumberrc.json` nunca foi lido) → steps em `cypress/support/step_definitions/**/*.{js,ts}`, `filterSpecs` + `omitFiltered` (tags via `--env tags=...`). Tags: `@regression` (todas as features), `@smoke` (1 por feature), `@api` (`4.user_api`), `@a11y` (`11.accessibility`).
 
 ---
 
@@ -193,6 +197,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | `8.network.feature` | §10.9 | 7 | Rede `@mocked` | imagens `/assets/*-1200x1500-*.jpg`, `submit.backtrace.io`, `GET /users` |
 | `9.responsive.feature` | §10.10 | 3 | Layout por viewport | SauceDemo inventário |
 | `10.interactions.feature` | §10.11 | 5 | Comandos de interação | SauceDemo login e inventário |
+| `11.accessibility.feature` | §10.13 | 4 | Acessibilidade `@a11y` | SauceDemo login, inventário, carrinho, checkout |
 | `13.alternative_users.feature` | §10.12 | 4 | Usuários com defeito proposital | SauceDemo login, inventário, checkout |
 | `v1_legacy/*.cy.js` | §10.5 | 21 | espelho legado (fora do `npm test`) | idem |
 
@@ -343,3 +348,10 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | 2 | L:23 | Should fail to sort and to finish the order for error_user | Ativo |
 | 3 | L:37 | Should show wrong prices and a wrong backpack image for visual_user | Ativo |
 | 4 | L:42 | Should complete a purchase after a slow login for performance_glitch_user | Ativo |
+
+### 10.13 `11.accessibility.feature` — Accessibility Tests (`@a11y`)
+> Medido em 2026-12-23 (axe-core 4.14): nenhuma violação crítica ou séria. Conhecidas, todas moderadas: `page-has-heading-one` nas 4 páginas e `region` no login. A lista por página, com motivo, é a fixture `a11y-known-violations.json`; violação fora dela reprova em qualquer nível.
+
+| # | Local | Nome | Status |
+|---|---|---|---|
+| 1–4 | L:10 | Should have no unknown accessibility violations on the `<page>` page (login, inventory, cart, checkout) | Ativo |
