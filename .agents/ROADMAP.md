@@ -14,10 +14,8 @@
 
 | ID | Item | Resumo | Detalhe |
 |---|---|---|---|
-| P2-11 | Spec ~30 s mais lenta sem falha | 2 rodadas (`5.inventory`, `3.checkout`): causa medida em 2026-12-23: `cy.screenshot()` trava 30,3 s; falta decidir o `timeout` | §5 P2-11 |
 | P2-08 | Release v5.0.0 — vitrine de recursos do Cypress | 7 fases/PRs; fecha P2-01, P2-02, P2-06 e P2-07 | §5 P2-08 |
-| P2-08.12 | F6 · CI com matriz de navegadores | `cypress-io/github-action`, Chrome/Firefox/Edge, jobs visuais | plano Task 12 |
-| P2-08.11 | F5 · `12.visual.feature` `@visual` | snapshot visual, baseline só Linux/Chrome no CI | plano Task 11 |
+| P2-08.11 | F5 · `12.visual.feature` `@visual` | snapshot visual + jobs do CI; baseline só Linux/Chrome | plano Task 11 |
 | P2-08.13 | F7 · Release v5.0.0 | índice de recursos no README, legado validado, `5.0.0`, tag | plano Task 13 |
 
 ---
@@ -48,10 +46,6 @@
 
 ### 🟢 P2 — Infraestrutura, relatórios e testes de carga/contrato
 
-#### P2-11 · Spec ~30 s mais lenta sem falha
-- 2026-12-23: causa **confirmada** pelo tempo dos hooks no Allure: `after each` de 30.610 ms, dos quais 30.304 ms no `cy.screenshot()`, no 1º cenário de `13.alternative_users`. Próximo passo: `timeout` menor só na captura `PASS-*`, provando que uma captura atrasada não atrapalha o cenário seguinte.
-- 2026-12-11: `npm test` com 1 spec por rodada ~30 s acima do normal (`5.inventory` 35 s; `3.checkout` 39 s), com cenários somando < 8 s no JUnit, nenhuma falha e todos os `PASS-*` gravados. Hipótese (não provada): `cy.screenshot()` do `afterEach` estoura os 30 s, o guard engole e o arquivo é escrito depois. Medir antes de mexer: logar duração da captura (`after:screenshot`) ou baixar o `timeout` do screenshot e ver se o atraso cai.
-
 #### P2-08 · Release v5.0.0 — vitrine de recursos do Cypress
 - Objetivo (operador, 2026-12-11): mostrar a recrutadores o repertório máximo do Cypress. Abordagem C: infra transversal na suíte atual + features `6`–`12` só para recursos que pedem cenário próprio + índice "Recurso → arquivo + cenário" no README. Fim da paridade 1:1 com o `playwright-e2e-suite`.
 - Design: `docs/superpowers/specs/2026-12-11-v5-cypress-showcase-design.md`. Plano (tasks e validações): `docs/superpowers/plans/2026-12-11-v5-cypress-showcase.md`.
@@ -59,6 +53,6 @@
 - Decisões: screenshot `PASS-*` mantido (padrão `cypress-enterprise-suite`) com `timeout: 60000`, pulado no `cypress open` e filtro de API pelo caminho da spec; `npm test` exclui `@visual`; baseline visual só Linux/Chrome no CI; `v1_legacy/` não adota a infra nova.
 - Fora: Component Testing, `cy.origin`, Cypress Cloud (só nota no README), TypeScript. P1-02/03/04 fora da v5; antecipados pelo operador em 2026-12-22.
 - Progresso 2026-12-21: F1–F3 entregues (P2-08.01–07, PRs #6, #7 e #8; `LOGS.md` §2), mais P2-09 e P2-12 (PRs #9 e #10), que destravam a matriz da F6. `npm test` 49/49. F4 entregue: P2-08.08 e P2-08.09 (2026-12-21, 57 cenários); próxima F5 (P2-08.10). Ledger local: `.superpowers/sdd/2026-12-11-v5-cypress-showcase/progress.md` (git-ignorado; se sumir, retomar pelo `git log`).
-- Progresso 2026-12-23: P2-08.10 entregue (69 cenários); próxima P2-08.12.
+- Progresso 2026-12-23: P2-08.10 e P2-08.12 entregues (69 cenários, 3 navegadores); próxima P2-08.11, que traz também os jobs `visual` e `update-visual-baselines` (sem a feature `@visual` eles não teriam o que rodar).
 - Ordem ajustada (operador, 2026-12-22): P2-08.10 → P2-08.12 → P2-08.11 → P2-08.13; o job da P2-08.12 gera o baseline visual da P2-08.11.
 - Execução: nativa, nessa ordem, pelas sub-tarefas `P2-08.01`–`P2-08.13` da tabela §2 (cada uma = 1 Task do plano, com passos e validação lá). Sub-tarefa entregue sai da tabela; ao fim, o P2-08 inteiro vira ≤ 3 linhas em `LOGS.md` §2.
