@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT.md — Contexto Mestre de Arquitetura e Domínio · QA Cypress Portfolio
 
-> **Atualizado:** 2026-12-23 (última varredura factual do inventário: 2026-12-23, `L:` conferido por Grep) · Versão do projeto: `v4.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
+> **Atualizado:** 2026-12-23 (última varredura factual do inventário: 2026-12-23, `L:` conferido por Grep) · Versão do projeto: `v5.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (§1–§5) mais o §10.0 `[QUENTE]`; o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração preservada.
 
 ## Mapa de leitura sob demanda
