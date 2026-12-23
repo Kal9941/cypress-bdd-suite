@@ -36,7 +36,7 @@
 
 ## 2. Log Executivo de Entregas (mais recente primeiro)
 > Item entregue do backlog vira ≤ 3 linhas aqui (data, PR, resultado, o que cobre) — `AGENTS.md` `[R-SYNC]`.
-- 2026-12-23 · **Manutenção pós-v5.0.0** · `Cypress.env` → `Cypress.expose`; actions do CI em Node 24; `npm audit` 21 → 6 (moderadas, presas ao `@cucumber/cucumber` e ao `mocha` do preprocessor, sem correção publicada; nada em produção); idioma do commit unificado em inglês.
+- 2026-12-23 · **Manutenção pós-v5.0.0** · `Cypress.env` → `Cypress.expose`; actions do CI em Node 24; `npm audit` 21 → 6 (moderadas, `glob`, `minimatch` e `semver` presos pelas versões que o preprocessor e o `mocha` pedem; não forçar com `overrides`, esperar versão nova deles; nada em produção); idioma do commit unificado em inglês.
 - 2026-12-23 · **v5.0.0 (P2-08 completa)** · vitrine de recursos do Cypress em 7 fases: 71 cenários BDD, 92 testes, 3 navegadores, acessibilidade, visual e Allure público. Tag e release criadas pelo agente a pedido do operador.
 - 2026-12-23 · **Fora da v5 por decisão** · Component Testing, `cy.origin`, TypeScript e Cypress Cloud (o relatório Allure público cumpre o papel).
 - 2026-12-23 · **P2-08.13 (parcial)** · README: `### 🧰 Cypress Features in Use` (dentro do Executive Summary, pela ordem fixa do `[R-README]`), fim da paridade 1:1 com o Playwright; `npm run test:legacy` no lugar do comando que não achava specs (o `specPattern` não alcança `v1_legacy/`).
