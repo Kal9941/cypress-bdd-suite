@@ -39,17 +39,18 @@ Contagem estrita de blocos `Scenario` (BDD) e `it()` (legado):
 | `9.responsive.feature` | 3 | `cy.viewport` em iphone-x, ipad-2 e macbook-15 (v5) | BDD ativo |
 | `10.interactions.feature` | 5 | `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger` (v5) | BDD ativo |
 | `11.accessibility.feature` | 4 | Acessibilidade `@a11y` (v5) | BDD ativo |
-| `13.alternative_users.feature` | 4 | Usuários com defeito proposital (caracterização) | BDD ativo; 12 reservado à P2-08.11 |
+| `13.alternative_users.feature` | 4 | Usuários com defeito proposital (caracterização) | BDD ativo |
 | **Subtotal BDD (executado por `npm test`)** | **69** | | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 26 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5 · acessibilidade 4) + 8 de 2026-12-23 (API 4 · usuários alternativos 4) |
 | `v1_legacy/*.cy.js` (4 arquivos) | 21 | espelho 1:1 dos 21 cenários da v2/v3 | excluído do run padrão por `excludeSpecPattern` |
-| **Total no repositório** | **90** | | |
+| `12.visual.feature` | 2 | Regressão visual `@visual` (v5) | fora do `npm test`; job `visual` do CI |
+| **Total no repositório** | **92** | | |
 
 Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1. Histórico: `LOGS.md` §1.
 
 ---
 
 ## 2. Stack Tecnológica
-- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API) · `cypress-axe` `^1.7` + `axe-core` `^4.14` (acessibilidade).
+- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API) · `cypress-axe` `^1.7` + `axe-core` `^4.14` (acessibilidade) · `@simonsmith/cypress-image-snapshot` `^11` (visual).
 - Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` (HTML) + `mocha-junit-reporter` (XML); `allure-cypress` `^3.16` → Allure 2 no GitHub Pages (`AGENTS.md` §5). Eventos Node encadeados com `cypress-on-fix`.
 - Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: lint de docs + matriz `e2e` Chrome/Firefox/Edge com `cypress-io/github-action@v7`, artefatos por navegador; na `main`, job `report` publica o Allure).
 - Governança de agentes: Agents Context Framework (`.agents/`, `scripts/lint-agents.js`).
@@ -71,6 +72,7 @@ cypress/
 │   ├── 9.responsive.feature     # BDD — cy.viewport por dispositivo (3 cenários)
 │   ├── 10.interactions.feature  # BDD — press, within, each, invoke/its, trigger (5 cenários)
 │   ├── 11.accessibility.feature # BDD @a11y — auditoria axe por página (4 cenários)
+│   ├── 12.visual.feature        # BDD @visual — imagem aprovada × tela, só Linux + Chrome (2 cenários)
 │   ├── 13.alternative_users.feature # BDD — usuários com defeito proposital (4 cenários)
 │   └── v1_legacy/                # Specs .cy.js tradicionais — EXCLUÍDAS do run padrão
 ├── pages/                        # Page Object Model — locators + ações de UI
@@ -80,8 +82,10 @@ cypress/
 │   └── 5.InventoryPage.js        # catálogo, ordenação, menu lateral/logout
 ├── fixtures/
 │   └── products.json             # Oráculo do catálogo (nome, preço, taxRate 0.08)
+│   ├── fonts/                   # Google Fonts gravadas (OFL), usadas só pela 12.visual
 │   ├── a11y-known-violations.json # Violações de acessibilidade conhecidas, por página e com motivo
 │   └── user.schema.json         # Contrato JSON Schema do usuário da API (ajv)
+├── snapshots/                    # Imagens de referência da 12.visual (geradas só pelo CI)
 ├── reports/                      # Relatórios gerados (html/ Mochawesome, junit/ JUnit XML) — não versionar conteúdo gerado
 ├── screenshots/                  # Evidências de execução (PASS-*.png), geradas pelo hook global
 └── support/
@@ -98,6 +102,7 @@ cypress/
         ├── 9.responsive.steps.js
         ├── 10.interactions.steps.js
         ├── 11.accessibility.steps.js
+        ├── 12.visual.steps.js
         └── 13.alternative_users.steps.js
 
 performance/
@@ -124,7 +129,7 @@ Arquivo de referência: `.env.example` (raiz do repositório). Não existe `cypr
 
 Nenhuma credencial de produção ou dado sensível real está envolvido — trata-se de credenciais públicas de aplicações de demonstração.
 
-Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` + `cypress/e2e/*.cy.js`; `excludeSpecPattern` = `cypress/e2e/v1_legacy/**`; `video: false` (ligar com `--config video=true`; vídeo de spec verde é apagado no `after:spec`); `screenshotOnRunFailure` no default `true`; `chromeWebSecurity: false`; `retries` `{ runMode: 2, openMode: 0 }`. Preprocessor: `.cypress-cucumber-preprocessorrc.json` (nome que o cosmiconfig do `@badeball` procura; o antigo `.cucumberrc.json` nunca foi lido) → steps em `cypress/support/step_definitions/**/*.{js,ts}`, `filterSpecs` + `omitFiltered` (tags via `--env tags=...`). Tags: `@regression` (todas as features), `@smoke` (1 por feature), `@api` (`4.user_api`), `@a11y` (`11.accessibility`).
+Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` + `cypress/e2e/*.cy.js`; `excludeSpecPattern` = `cypress/e2e/v1_legacy/**`; `video: false` (ligar com `--config video=true`; vídeo de spec verde é apagado no `after:spec`); `screenshotOnRunFailure` no default `true`; `chromeWebSecurity: false`; `retries` `{ runMode: 2, openMode: 0 }`. Preprocessor: `.cypress-cucumber-preprocessorrc.json` (nome que o cosmiconfig do `@badeball` procura; o antigo `.cucumberrc.json` nunca foi lido) → steps em `cypress/support/step_definitions/**/*.{js,ts}`, `filterSpecs` + `omitFiltered` (tags via `--env tags=...`). Tags: `@regression` (todas, menos a visual), `@visual` (`12.visual`), `@smoke` (1 por feature), `@api` (`4.user_api`), `@a11y` (`11.accessibility`).
 
 ---
 
@@ -138,7 +143,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 
 **Oráculos independentes (v4.0):** preços, imposto de 8%, totais e ordenações são calculados a partir de `cypress/fixtures/products.json` (em centavos), nunca lidos da tela sob teste.
 
-**Mocks/Intercepts:** só na feature `@mocked` (`8.network.feature`, `[R-MOCK]`): spy, stub (404, 500, fixture `stub-product.png`), atraso e modificação de resposta real. As features 1–7 atingem os serviços reais.
+**Mocks/Intercepts:** só em feature `@mocked` (`[R-MOCK]`): `12.visual.feature` (só as fontes) e `8.network.feature`: spy, stub (404, 500, fixture `stub-product.png`), atraso e modificação de resposta real. As features 1–7 atingem os serviços reais.
 
 **Ferramenta de performance:** k6 (`performance/user_api_load.js`), executado fora do Cypress via `npm run test:performance`, com thresholds de SLA por verbo (§9).
 
@@ -198,6 +203,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | `9.responsive.feature` | §10.10 | 3 | Layout por viewport | SauceDemo inventário |
 | `10.interactions.feature` | §10.11 | 5 | Comandos de interação | SauceDemo login e inventário |
 | `11.accessibility.feature` | §10.13 | 4 | Acessibilidade `@a11y` | SauceDemo login, inventário, carrinho, checkout |
+| `12.visual.feature` | §10.14 | 2 | Regressão visual `@visual` | SauceDemo login, inventário; `fonts.googleapis.com` |
 | `13.alternative_users.feature` | §10.12 | 4 | Usuários com defeito proposital | SauceDemo login, inventário, checkout |
 | `v1_legacy/*.cy.js` | §10.5 | 21 | espelho legado (fora do `npm test`) | idem |
 
@@ -355,3 +361,11 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | # | Local | Nome | Status |
 |---|---|---|---|
 | 1–4 | L:9 | Should have no unknown accessibility violations on the `<page>` page (login, inventory, cart, checkout) | Ativo |
+
+### 10.14 `12.visual.feature` — Visual Regression Tests (`@visual`, `@mocked`)
+> Tolerância zero, tela 1280×720, fontes fixadas. Fora do `npm test`; regras em `AGENTS.md` §3.8.
+
+| # | Local | Nome | Status |
+|---|---|---|---|
+| 1 | L:15 | Should match the login page baseline | Ativo |
+| 2 | L:19 | Should match the inventory baseline sorted by price | Ativo |

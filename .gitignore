@@ -20,3 +20,7 @@ cypress/results/
 # AI agent session artifacts (governance lives in .agents/)
 .claude/*
 !.claude/settings.json
+
+# Images of a failed visual comparison
+__diff_output__/
+*(failed)*.snap.png
