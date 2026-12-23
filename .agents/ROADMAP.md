@@ -5,7 +5,7 @@
 ## 1. Status
 - **92 blocos de teste** — 2 visuais (`12.visual`, `npm run test:visual`, só Linux + Chrome) + 69 Scenarios BDD ativos em `npm test` (`1.login` 12 · `2.cart` 6 · `3.checkout` 5 · `4.user_api` 11 · `5.inventory` 5 · `6.storage` 4 · `7.node_files` 3 · `8.network` 7 · `9.responsive` 3 · `10.interactions` 5 · `11.accessibility` 4 · `13.alternative_users` 4) + 21 `it()` legados em `v1_legacy/`, preservados e excluídos do run padrão. Mesma fonte de `PROJECT_CONTEXT.md` §1.
 - Exceções ativas (`.only`/`.skip`/`@focus`, desativados, vermelhos propositais): nenhuma (Grep em `cypress/e2e/` e `cypress/support/`, 2026-12-23).
-- Versão do projeto: v4.0.0 (`package.json`). Releases: tags `v1.0.0`…`v4.0.0` no GitHub (`LOGS.md` §2).
+- Versão do projeto: v5.0.0 (`package.json`). Releases: tags `v1.0.0`…`v5.0.0` no GitHub (`LOGS.md` §2).
 
 ---
 
@@ -14,8 +14,7 @@
 
 | ID | Item | Resumo | Detalhe |
 |---|---|---|---|
-| P2-08 | Release v5.0.0 — vitrine de recursos do Cypress | 7 fases/PRs; fecha P2-01, P2-02, P2-06 e P2-07 | §5 P2-08 |
-| P2-08.13 | F7 · Release v5.0.0 | falta só a versão `5.0.0`, encerrar a P2-08 nos docs e a tag (índice de recursos e legado 21/21 prontos) | plano Task 13 |
+| — | Nenhum item aberto | | |
 
 ---
 
@@ -45,13 +44,4 @@
 
 ### 🟢 P2 — Infraestrutura, relatórios e testes de carga/contrato
 
-#### P2-08 · Release v5.0.0 — vitrine de recursos do Cypress
-- Objetivo (operador, 2026-12-11): mostrar a recrutadores o repertório máximo do Cypress. Abordagem C: infra transversal na suíte atual + features `6`–`12` só para recursos que pedem cenário próprio + índice "Recurso → arquivo + cenário" no README. Fim da paridade 1:1 com o `playwright-e2e-suite`.
-- Design: `docs/superpowers/specs/2026-12-11-v5-cypress-showcase-design.md`. Plano (tasks e validações): `docs/superpowers/plans/2026-12-11-v5-cypress-showcase.md`.
-- Fases, uma PR cada: (1) fundação — comandos customizados, tags/retries, evidência em falha (fecha P2-02/06/07); (2) `cy.session` (fecha P2-01), storage/cookies, Node/arquivos; (3) rede `@mocked` com `cy.intercept` + reescrita de `[R-MOCK]`; (4) `cy.viewport` + interação avançada; (5) `cypress-axe` `@a11y` + regressão visual `@visual`; (6) CI com action oficial e matriz Chrome/Firefox/Edge; (7) release: README, `5.0.0`, `LOGS.md`, tag.
-- Decisões: screenshot `PASS-*` mantido (padrão `cypress-enterprise-suite`) com `timeout: 60000`, pulado no `cypress open` e filtro de API pelo caminho da spec; `npm test` exclui `@visual`; baseline visual só Linux/Chrome no CI; `v1_legacy/` não adota a infra nova.
-- Fora: Component Testing, `cy.origin`, Cypress Cloud (só nota no README), TypeScript. P1-02/03/04 fora da v5; antecipados pelo operador em 2026-12-22.
-- Progresso 2026-12-21: F1–F3 entregues (P2-08.01–07, PRs #6, #7 e #8; `LOGS.md` §2), mais P2-09 e P2-12 (PRs #9 e #10), que destravam a matriz da F6. `npm test` 49/49. F4 entregue: P2-08.08 e P2-08.09 (2026-12-21, 57 cenários); próxima F5 (P2-08.10). Ledger local: `.superpowers/sdd/2026-12-11-v5-cypress-showcase/progress.md` (git-ignorado; se sumir, retomar pelo `git log`).
-- Progresso 2026-12-23: F5 e F6 completas (P2-08.10, P2-08.11 e P2-08.12): 71 cenários, 3 navegadores e job visual; falta só a P2-08.13.
-- Ordem ajustada (operador, 2026-12-22): P2-08.10 → P2-08.12 → P2-08.11 → P2-08.13; o job da P2-08.12 gera o baseline visual da P2-08.11.
-- Execução: nativa, nessa ordem, pelas sub-tarefas `P2-08.01`–`P2-08.13` da tabela §2 (cada uma = 1 Task do plano, com passos e validação lá). Sub-tarefa entregue sai da tabela; ao fim, o P2-08 inteiro vira ≤ 3 linhas em `LOGS.md` §2.
+- Nenhum item aberto.

@@ -211,7 +211,7 @@ Failed tests also leave a screenshot and a text file with the error, the URL and
 
 ## 🔄 CI/CD
 
-[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24, in three parallel jobs: **Chrome, Firefox and Edge** (official `cypress-io/github-action`). A failure in one browser does not stop the others. A fourth job runs the visual regression in a fixed Docker image and uploads the difference images when it fails. Mochawesome HTML and JUnit XML reports and the screenshots are uploaded as build artifacts, one set per browser. On `main`, a last job merges the results of every job and publishes the [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with its trend history on GitHub Pages, also when a test is red. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
+[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24, in three parallel jobs: **Chrome, Firefox and Edge** (official `cypress-io/github-action`). A failure in one browser does not stop the others. A fourth job runs the visual regression in a fixed Docker image and uploads the difference images when it fails. Mochawesome HTML and JUnit XML reports and the screenshots are uploaded as build artifacts, one set per browser. On `main`, a last job merges the results of every job and publishes the [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with its trend history on GitHub Pages, also when a test is red. Cypress Cloud is not used: the public report covers that need. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
 
 ---
 
@@ -236,7 +236,7 @@ Session skills in `.agents/skills/`: `inicia-contexto-projeto`, `atualiza-contex
 * [x] **v2.0 — BDD & dynamic data:** Gherkin `.feature` specs with Cucumber, esbuild compilation, Faker test data and HTML reports.
 * [x] **v3.0 — Performance & maturity:** k6 load scripts with SLA thresholds and the v1.0 suite kept as legacy.
 * [x] **v4.0 — Coverage parity & agent governance:** 35 BDD scenarios matching the functional coverage of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite), catalog-based oracles and the `.agents/` base.
-* [ ] **v5.0 — Cypress feature depth:** F1 to F6 delivered, F7 in progress. From here on the suite goes deeper into Cypress instead of matching [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) test by test:
+* [x] **v5.0 — Cypress feature depth:** seven phases, 35 → 71 BDD scenarios. From here on the suite goes deeper into Cypress instead of matching [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) test by test:
   * **F1 Foundation:** custom commands (query, parent, overwrite), tags + filtering, retries, failure evidence, Node events.
   * **F2 Session & state:** `cy.session` cached login, `localStorage` and cookies, `cy.task`, file I/O and `cy.exec`.
   * **F3 Network:** `cy.intercept` spying, stubbing, forced errors, delays and modified responses in a dedicated `@mocked` feature.

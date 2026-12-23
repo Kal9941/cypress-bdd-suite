@@ -1,6 +1,6 @@
 {
   "name": "cypress-bdd-suite",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "Cypress E2E Automation & Performance Portfolio",
   "main": "index.js",
   "scripts": {
