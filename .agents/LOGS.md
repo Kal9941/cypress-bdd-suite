@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-23 · P2-08.10 · `11.accessibility` 4/4 em Electron e Firefox, `retries=0`; controles negativos: botão sem nome injetado reprovou as 4 páginas (`button-name`, critical) e tirar `region` da lista reprovou o login.
 - 2026-12-23 · P1-02, P1-03, P2-04, P2-03 · triagem aprovada pelo operador; `4.user_api` 11/11 (Electron), `13.alternative_users` 4/4 em Electron e Firefox, `retries=0`; controle negativo (`zz-*`, apagado: `standard_user` e ids trocados) reprovou os 8; k6 350/350 checks, p95 GET 147, POST 199, PUT 283, DELETE 213 ms.
 - 2026-12-22 · P2-13/P1-04 · sonda `zz-*` (apagada; página muda 1,5 s após a leitura, `retries=0`): RED 3/3 antes, GREEN 3/3 depois; `2.cart`, `3.checkout`, `5.inventory`, `7.node_files`, `9.responsive` e `10.interactions` 27/27 com `retries=0` (Electron).
 - 2026-12-22 · `.agents/` · pedido do operador · ACF v2.9.0: lint exige linha no Mapa para cada seção fria e conta `[QUENTE]` entre crases; correções nos guards e no `pre-commit`.
@@ -31,6 +32,7 @@
 
 ## 2. Log Executivo de Entregas (mais recente primeiro)
 > Item entregue do backlog vira ≤ 3 linhas aqui (data, PR, resultado, o que cobre) — `AGENTS.md` `[R-SYNC]`.
+- 2026-12-23 · **P2-08.10 (v5 F5, Task 10)** · `11.accessibility.feature` `@a11y` (4) com `cypress-axe`. Desvio do plano: verifica todos os níveis, não só crítico/sério (o SauceDemo não tem nenhum desses e a lista ficaria vazia). 69 cenários BDD.
 - 2026-12-23 · **P1-03** · `13.alternative_users.feature` (4): defeitos propositais de `problem_user`, `error_user`, `visual_user` e `performance_glitch_user`. 65 cenários BDD.
 - 2026-12-23 · **P1-02** · `4.user_api`: `PUT` em id inexistente → 404; `DELETE` → 200 (caracterização).
 - 2026-12-23 · **P2-04** · contrato JSON Schema (`user.schema.json`, `ajv` 8) em `GET /users` e `GET /users/{id}`.
