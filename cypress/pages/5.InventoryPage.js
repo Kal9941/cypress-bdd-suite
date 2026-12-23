@@ -85,6 +85,15 @@ class InventoryPage {
       .imageStates();
   }
 
+  // Yields the image elements; assertions on their `src` tell the real picture from the placeholder
+  getProductImages() {
+    return this.elements.productImages();
+  }
+
+  getProductImage(slug) {
+    return cy.getByTestId(`inventory-item-${slug}-img`);
+  }
+
   // Resolves to how many product cards share the first row of the grid (same top edge)
   getItemsPerRow() {
     return this.elements
