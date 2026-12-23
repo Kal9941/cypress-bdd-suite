@@ -20,7 +20,7 @@ When('the user sorts the products by {string}', (optionLabel) => {
 
 Then('the product prices should be sorted in {string} order', (direction) => {
   cy.fixture('products').then(({ products }) => {
-    inventoryPage.getPrices().then((prices) => {
+    inventoryPage.getPrices().should((prices) => {
       const sorted = [...prices].sort((a, b) => (direction === 'ascending' ? a - b : b - a));
       expect(prices, `prices in ${direction} order`).to.deep.equal(sorted);
       expect(prices, 'every catalog product is listed').to.have.length(Object.keys(products).length);

@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-22 · P2-13/P1-04 · sonda `zz-*` (apagada; página muda 1,5 s após a leitura, `retries=0`): RED 3/3 antes, GREEN 3/3 depois; `2.cart`, `3.checkout`, `5.inventory`, `7.node_files`, `9.responsive` e `10.interactions` 27/27 com `retries=0` (Electron).
 - 2026-12-22 · `.agents/` · pedido do operador · ACF v2.9.0: lint exige linha no Mapa para cada seção fria e conta `[QUENTE]` entre crases; correções nos guards e no `pre-commit`.
 - 2026-12-22 · `.agents/`, `.github/` · pedido do operador · ACF v2.8.0: política de merge `auto-on-green`, `main` só por PR com squash, commits em inglês checados no CI; repositório e pasta renomeados de `qa-cypress-portfolio` para `cypress-bdd-suite`.
 - 2026-12-22 · `.agents/`, `scripts/lint-agents.js` · pedido do operador · ACF v2.7.0: `ask-destructive.js` não pergunta quando nada se perde (temporários, build, texto); `[R-DESTRUCT]` ajustada; lint verde.
@@ -29,6 +30,8 @@
 
 ## 2. Log Executivo de Entregas (mais recente primeiro)
 > Item entregue do backlog vira ≤ 3 linhas aqui (data, PR, resultado, o que cobre) — `AGENTS.md` `[R-SYNC]`.
+- 2026-12-22 · **P2-13** · `.texts()` e `firstRowCount` (usado por `getItemsPerRow()`) viram queries e releem a tela a cada tentativa; `getPrices()` converte dentro da query; steps de ordenação e de botões trocam `.then` por `.should`.
+- 2026-12-22 · **P1-04** · `2.cart.steps.js` sem `cy.get`: usa `InventoryPage` e `CartPage`, sem mudar asserção.
 - 2026-12-21 · **P2-08.09 (v5 F4, Task 9)** · `10.interactions.feature` (5): `cy.press('Tab')` no login, `.within` no card, `.each` preço × catálogo, `.invoke`/`.its` nos campos, `invoke('val')` + `trigger('change')` na ordenação. `cy.clock` omitido (sem timer no app). 57 cenários BDD.
 - 2026-12-21 · **P2-08.08 (v5 F4, Task 8)** · `9.responsive.feature` (3, `Scenario Outline`): `cy.viewport` em iphone-x/ipad-2/macbook-15 prova `innerWidth`, produtos por linha (1/1/2), menu lateral abre e fecha, carrinho com badge 1. 52 cenários BDD.
 - 2026-12-11 · **P2-12** · `8.network` verde no Firefox: cache HTTP desligado por preferência no `before:browser:launch`; cenário de atraso via navegação da SPA e prova pela rede. Libera o Firefox na matriz (P2-08.12).

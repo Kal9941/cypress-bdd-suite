@@ -12,11 +12,11 @@ Given('the user is logged in and on the inventory page', () => {
 
 // Actions (When)
 When('the user adds the backpack to the cart', () => {
-  cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  inventoryPage.addToCart('sauce-labs-backpack');
 });
 
 When('the user adds the bike light to the cart', () => {
-  cy.get('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
+  inventoryPage.addToCart('sauce-labs-bike-light');
 });
 
 When('the user opens the cart', () => {
@@ -28,7 +28,7 @@ When('the user removes the backpack from the cart page', () => {
 });
 
 When('the user removes the backpack from the inventory page', () => {
-  cy.get('[data-test="remove-sauce-labs-backpack"]').click();
+  inventoryPage.elements.removeButton('sauce-labs-backpack').click();
 });
 
 // Assertions (Then)
@@ -37,7 +37,7 @@ Then('the cart badge should display {string}', (count) => {
 });
 
 Then('the {string} should be visible in the cart', (itemName) => {
-  cy.get('[data-test="inventory-item-name"]')
+  cartPage.elements.itemNames()
     .should('contain.text', itemName)
     .and('be.visible');
 });
@@ -47,17 +47,17 @@ Then('the cart badge should not exist', () => {
 });
 
 Then('the item should be removed from the cart list', () => {
-  cy.get('[data-test="inventory-item-name"]').should('not.exist');
+  cartPage.elements.itemNames().should('not.exist');
 });
 
 Then('the button for the backpack should change to "Remove"', () => {
-  cy.get('[data-test="remove-sauce-labs-backpack"]')
+  inventoryPage.elements.removeButton('sauce-labs-backpack')
     .should('be.visible')
     .and('have.text', 'Remove');
 });
 
 Then('the button for the backpack should change back to "Add to cart"', () => {
-  cy.get('[data-test="add-to-cart-sauce-labs-backpack"]')
+  inventoryPage.elements.addToCartButton('sauce-labs-backpack')
     .should('be.visible')
     .and('have.text', 'Add to cart');
 });

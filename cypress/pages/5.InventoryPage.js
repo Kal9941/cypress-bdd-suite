@@ -73,7 +73,7 @@ class InventoryPage {
 
   // Resolves to the list of displayed prices as numbers, in screen order
   getPrices() {
-    return this.elements.itemPrices().texts().then((prices) => prices.map((price) => Number(price.replace('$', ''))));
+    return this.elements.itemPrices().texts((price) => Number(price.replace('$', '')));
   }
 
   // Yields the load state of every product image: `complete` (request settled) and `naturalWidth`
@@ -90,10 +90,7 @@ class InventoryPage {
     return this.elements
       .items()
       .should('have.length.greaterThan', 0)
-      .then(($items) => {
-        const tops = Cypress._.map($items, (item) => Math.round(item.getBoundingClientRect().top));
-        return tops.filter((top) => top === tops[0]).length;
-      });
+      .firstRowCount();
   }
 
   // Opens the side menu and proves it is open before closing it again
