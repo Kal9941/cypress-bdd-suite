@@ -1,5 +1,6 @@
 import { When, Then } from '@badeball/cypress-cucumber-preprocessor';
 import { faker } from '@faker-js/faker';
+import Ajv from 'ajv';
 
 const baseUrl = 'https://jsonplaceholder.typicode.com';
 
@@ -71,7 +72,8 @@ When('the client sends a PUT request to update user {int} with new dynamic data'
   cy.request({
     method: 'PUT',
     url: `${baseUrl}/users/${userId}`,
-    body: dynamicUserData
+    body: dynamicUserData,
+    failOnStatusCode: false // The status is asserted explicitly by the next step
   }).as('apiResponse');
 });
 
@@ -127,4 +129,23 @@ When('the client sends a PATCH request to update the username of user {int}', (u
     url: `${baseUrl}/users/${userId}`,
     body: dynamicUserData
   }).as('apiResponse');
+});
+
+// ----------------------------------------
+// Contract (JSON Schema)
+// ----------------------------------------
+Then('the response should contain {int} user\\(s) matching the user contract', (count) => {
+  cy.fixture('user.schema').then((schema) => {
+    const ajv = new Ajv({ allErrors: true });
+    const validate = ajv.compile(schema);
+
+    cy.get('@apiResponse').then(({ body }) => {
+      const users = Cypress._.castArray(body);
+      expect(users, 'users in the response').to.have.length(count);
+      users.forEach((user, index) => {
+        const valid = validate(user);
+        expect(valid, `contract of user #${index + 1}: ${ajv.errorsText(validate.errors)}`).to.eq(true);
+      });
+    });
+  });
 });
