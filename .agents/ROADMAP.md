@@ -1,4 +1,4 @@
-# ROADMAP.md — Status, Backlog Priorizado e Coordenação · QA Cypress Portfolio
+# ROADMAP.md — Status, Backlog Priorizado e Coordenação · cypress-bdd-suite
 
 > **Atualizado:** 2026-12-23 · **Como ler:** quente até `<!-- fim-quente -->` — §1 números, §2 tabela do backlog (título + 1 linha), §3 ponteiro, §4 multi-sessão. Frio: §5 corpo de cada item (abrir por `Grep "#### P1-01"`). Histórico de validações e entregas: `LOGS.md`.
 

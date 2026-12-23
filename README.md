@@ -2,7 +2,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Kal9941/cypress-bdd-suite/cypress.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)
 ![Cypress](https://img.shields.io/badge/Cypress-15-17202C?style=for-the-badge&logo=cypress&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Node%2020%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-Node%2022%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Cucumber](https://img.shields.io/badge/BDD-Cucumber-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
@@ -164,7 +164,7 @@ The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs i
 
 ## ⚙️ Getting Started
 
-**Prerequisites:** Node.js 20+, Git and [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) (only for the performance test).
+**Prerequisites:** Node.js 22+, Git and [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) (only for the performance test).
 
 ```bash
 git clone https://github.com/Kal9941/cypress-bdd-suite.git
@@ -181,7 +181,7 @@ On Windows, k6 can be installed with `winget install k6 --source winget`.
 | `npm test` | Full BDD suite, headless (cleans old reports first) |
 | `npm run test:smoke` | `@smoke`: one critical path per feature |
 | `npm run test:regression` | `@regression`: every BDD feature except the visual one |
-| `npx cypress run --env tags="@api"` | Any Cucumber tag expression |
+| `npx cypress run --expose tags="@api"` | Any Cucumber tag expression |
 | `npx cypress run --spec "cypress/e2e/4.user_api.feature"` | A single feature |
 | `npm run test:performance` | k6 load test with SLA thresholds |
 | `npm run test:legacy` | Legacy v1.0 suite (21 specs) |

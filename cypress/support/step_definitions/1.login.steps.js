@@ -8,8 +8,8 @@ Given('the user navigates to the login page', () => {
 
 // Successful Login
 When('the user enters valid credentials', () => {
-  const validUsername = Cypress.env('CURRENT_USER');
-  const validPassword = Cypress.env('DEFAULT_PASSWORD');
+  const validUsername = Cypress.expose('CURRENT_USER');
+  const validPassword = Cypress.expose('DEFAULT_PASSWORD');
   loginPage.login(validUsername, validPassword);
 });
 
@@ -71,7 +71,7 @@ Then('an error message should be visible on the login page', () => {
 
 // Alternative users & access guard
 When('the user logs in as {string} with the default password', (username) => {
-  loginPage.login(username, Cypress.env('DEFAULT_PASSWORD'));
+  loginPage.login(username, Cypress.expose('DEFAULT_PASSWORD'));
 });
 
 Then('the user should not reach the inventory page', () => {

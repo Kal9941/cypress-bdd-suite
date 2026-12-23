@@ -5,7 +5,7 @@ describe('Shopping Cart & Badge Management Tests', () => {
   beforeEach(() => {
     // Arrange: Perform session authentication using POM
     loginPage.visit();
-    loginPage.login(Cypress.env('CURRENT_USER'), Cypress.env('DEFAULT_PASSWORD'));
+    loginPage.login(Cypress.expose('CURRENT_USER'), Cypress.expose('DEFAULT_PASSWORD'));
     cy.url().should('include', '/inventory.html');
   });
 

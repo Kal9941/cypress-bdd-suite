@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - run: node scripts/lint-agents.js
@@ -35,9 +35,9 @@ jobs:
       matrix:
         browser: [chrome, firefox, edge]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -50,7 +50,7 @@ jobs:
 
       - name: Upload reports and evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reports-${{ matrix.browser }}
           path: |
@@ -61,7 +61,7 @@ jobs:
 
       - name: Upload Allure results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-results-${{ matrix.browser }}
           path: cypress/reports/allure-results/
@@ -79,13 +79,13 @@ jobs:
       # GitHub replaces HOME inside containers
       HOME: /root
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
       - run: npm run ${{ inputs.update_visual_baselines && 'test:visual:update' || 'test:visual' }}
 
       - name: Upload the new baselines
         if: ${{ inputs.update_visual_baselines }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: visual-baselines
           path: cypress/snapshots/
@@ -95,7 +95,7 @@ jobs:
       # Each diff image shows baseline, difference and current screen side by side
       - name: Upload the differences
         if: ${{ failure() && !inputs.update_visual_baselines }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: visual-diff
           path: cypress/snapshots/**/__diff_output__/
@@ -104,7 +104,7 @@ jobs:
 
       - name: Upload Allure results
         if: ${{ !cancelled() && !inputs.update_visual_baselines }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-results-visual
           path: cypress/reports/allure-results/
@@ -121,13 +121,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: allure-results-*
           merge-multiple: true
           path: allure-results
       - name: Check out the published report (absent on the first run)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         continue-on-error: true
         with:
           ref: gh-pages
@@ -139,7 +139,7 @@ jobs:
           {"name": "GitHub Actions", "type": "github", "buildOrder": $GITHUB_RUN_NUMBER,
            "buildName": "run $GITHUB_RUN_NUMBER", "buildUrl": "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"}
           EOF
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -159,7 +159,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - run: node .agents/guards/check-commits.js "$BASE"

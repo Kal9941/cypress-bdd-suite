@@ -38,18 +38,22 @@ module.exports = defineConfig({
   video: false,
   // screenshotOnRunFailure keeps the Cypress default (true): native evidence on failure
   screenshotsFolder: 'cypress/screenshots',
-  // A missing visual baseline fails the test; by default the plugin would create it and pass
-  expose: { requireSnapshots: true },
+  // `Cypress.env()` is deprecated and lets any browser code read every value: turned off
+  allowCypressEnv: false,
+  // Public values only, readable by the page. The demo credentials are printed on the SauceDemo login
+  // page; a real secret would go in `env` and be read with cy.env()
+  expose: {
+    CURRENT_USER: process.env.CURRENT_USER || 'standard_user',
+    DEFAULT_PASSWORD: process.env.DEFAULT_PASSWORD || 'secret_sauce',
+    // A missing visual baseline fails the test; by default the plugin would create it and pass
+    requireSnapshots: true
+  },
   e2e: {
     baseUrl: process.env.BASE_URL || 'https://www.saucedemo.com',
     // Matches both BDD features and standard Cypress specs
     specPattern: ["cypress/e2e/*.feature", "cypress/e2e/*.cy.js"],
     // Excludes the v1_legacy folder from the default test run
     excludeSpecPattern: ["cypress/e2e/v1_legacy/**"],
-    env: {
-      CURRENT_USER: process.env.CURRENT_USER || 'standard_user',
-      DEFAULT_PASSWORD: process.env.DEFAULT_PASSWORD || 'secret_sauce'
-    },
     async setupNodeEvents(cypressOn, config) {
       // Cypress keeps only the last handler per event; cucumber, mochawesome and this file all
       // listen to before:run/after:spec/after:run, so chain them instead of overriding

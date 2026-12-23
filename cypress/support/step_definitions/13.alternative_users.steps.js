@@ -12,6 +12,8 @@ const PLACEHOLDER_IMAGE = 'sl-404';
 const TYPING_ERROR = /cannot read propert|can't access property|is undefined/i;
 const FINISH_ERROR = /cesetRart is not a function/;
 
+let loginStartedAt;
+
 const isPlaceholder = (img) => img.getAttribute('src').includes(PLACEHOLDER_IMAGE);
 
 Given('only the known checkout errors of the app are tolerated', () => {
@@ -29,14 +31,16 @@ Given('the browser alerts are recorded', () => {
 });
 
 When('the user logs in as {string} and the login is timed', (username) => {
-  cy.wrap(null, { log: false }).then(() => Cypress.env('loginStartedAt', Date.now()));
-  loginPage.login(username, Cypress.env('DEFAULT_PASSWORD'));
+  cy.wrap(null, { log: false }).then(() => {
+    loginStartedAt = Date.now();
+  });
+  loginPage.login(username, Cypress.expose('DEFAULT_PASSWORD'));
 });
 
 Then('the inventory should have opened after {int} to {int} seconds', (min, max) => {
   cy.location('pathname', { timeout: max * 1000 }).should('eq', '/inventory.html');
   inventoryPage.elements.items().should('have.length.greaterThan', 0).then(() => {
-    const seconds = (Date.now() - Cypress.env('loginStartedAt')) / 1000;
+    const seconds = (Date.now() - loginStartedAt) / 1000;
     expect(seconds, 'login duration in seconds').to.be.within(min, max);
   });
 });

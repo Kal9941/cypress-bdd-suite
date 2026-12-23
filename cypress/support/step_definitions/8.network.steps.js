@@ -24,12 +24,16 @@ const setHttpCache = (enabled) => {
 Before({ tags: '@mocked' }, () => setHttpCache(false));
 After({ tags: '@mocked' }, () => setHttpCache(true));
 
+// Written by the interceptors below and read by the assertions; each Given resets its own
+let deliveredImages = 0;
+let realUsersCount;
+
 const waitForEveryProductImage = () => cy.wait(Array(PRODUCT_IMAGE_COUNT).fill('@productImage'));
 
 // --- Arrange ------------------------------------------------------------------------------------
 
 Given('the user has an active session as {string}', (username) => {
-  cy.loginBySession(username, Cypress.env('DEFAULT_PASSWORD'));
+  cy.loginBySession(username, Cypress.expose('DEFAULT_PASSWORD'));
 });
 
 Given('product image requests are spied on', () => {
@@ -46,11 +50,13 @@ Given('product image requests answer with the stub image', () => {
 
 Given('product image responses are delayed by {int} ms', (delay) => {
   // The real image still comes from the server; only its delivery to the page is held back
-  Cypress.env('deliveredImages', 0);
+  deliveredImages = 0;
   cy.intercept('GET', PRODUCT_IMAGES, (req) => {
     req.on('response', (res) => res.setDelay(delay));
     // Counts responses actually handed to the browser (after the delay)
-    req.on('after:response', () => Cypress.env('deliveredImages', Cypress.env('deliveredImages') + 1));
+    req.on('after:response', () => {
+      deliveredImages += 1;
+    });
   }).as('productImage');
 });
 
@@ -69,9 +75,10 @@ Given('the users API answers with status {int}', (statusCode) => {
 });
 
 Given('the real users API response is cut down to its first user', () => {
+  realUsersCount = undefined;
   cy.intercept('GET', USERS_API, (req) => {
     req.continue((res) => {
-      Cypress.env('realUsersCount', res.body.length);
+      realUsersCount = res.body.length;
       // Measured on Cypress 15.19: assigning `res.body` is ignored here; `res.send` delivers the change
       res.send(res.body.slice(0, 1));
     });
@@ -135,7 +142,7 @@ Then('every product image should be {int} pixels wide', (width) => {
 // before the (delayed) response arrives, so `naturalWidth` cannot tell "pending" apart (ROADMAP P2-12)
 Then('no product image response should have arrived yet', () => {
   cy.wrap(null).then(() => {
-    expect(Cypress.env('deliveredImages'), 'image responses delivered to the page').to.eq(0);
+    expect(deliveredImages, 'image responses delivered to the page').to.eq(0);
   });
 });
 
@@ -162,5 +169,5 @@ Then('the page should receive exactly {int} user with id {int}', (count, id) => 
 });
 
 Then('the real users API response should have had {int} users', (count) => {
-  cy.wrap(null).should(() => expect(Cypress.env('realUsersCount')).to.eq(count));
+  cy.wrap(null).should(() => expect(realUsersCount).to.eq(count));
 });

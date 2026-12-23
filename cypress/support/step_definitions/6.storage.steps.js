@@ -30,7 +30,7 @@ When('the session cookie is removed', () => {
 });
 
 When('the session cookie is set for the default user', () => {
-  loginPage.setSessionCookie(Cypress.env('CURRENT_USER'));
+  loginPage.setSessionCookie(Cypress.expose('CURRENT_USER'));
 });
 
 When('the user visits {string}', (path) => {

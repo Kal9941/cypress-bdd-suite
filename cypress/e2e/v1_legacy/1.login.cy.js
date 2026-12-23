@@ -8,8 +8,8 @@ describe('Authentication & Security Tests', () => {
 
   it('should login successfully with valid credentials', () => {
     // Arrange
-    const validUsername = Cypress.env('CURRENT_USER');
-    const validPassword = Cypress.env('DEFAULT_PASSWORD');
+    const validUsername = Cypress.expose('CURRENT_USER');
+    const validPassword = Cypress.expose('DEFAULT_PASSWORD');
 
     // Act
     loginPage.login(validUsername, validPassword);
