@@ -215,7 +215,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 | `` `cy.visit()` failed trying to load ... 404: Not Found `` | rota interna do SauceDemo carregada direto: a SPA responde 404 e renderiza mesmo assim → `failOnStatusCode: false` (§4.1) |
 | `` `cy.screenshot()` timed out `` no `afterEach` | hang do Electron/Windows (issue 5016 do Cypress), pior com vídeo; desde 2026-12-11 o hook engole o erro e loga `evidence: PASS screenshot skipped` → o teste segue verde (§5) |
 | `reading 'id'` no cenário + `Expected there to be a timestamp for current step` no `afterEach` | preprocessor Cucumber perdeu o estado após falha de hook com `retries` no cenário anterior → olhar o hook do cenário de antes, não este (§5) |
-| spec ~30 s mais lenta, cenários com tempo normal, nenhuma falha, todos os `PASS-*` gravados | provável `cy.screenshot()` estourando os 30 s e engolido pelo guard do `afterEach` → `ROADMAP.md` P2-11 |
+| spec ~30 s mais lenta, cenários com tempo normal, nenhuma falha, todos os `PASS-*` gravados | `cy.screenshot()` estourando os 30 s (medido 2026-12-23: 30,3 s) e engolido pelo guard → `ROADMAP.md` P2-11 |
 | `cy.<comando customizado> is not a function` em spec não alterada, com vários `cypress run` ao mesmo tempo | hipótese: runs iniciados juntos disputam o mesmo bundle do support (2026-12-22; isolado, 7/7 verde) → escalonar os inícios em ~10 s e repetir isolado antes de olhar o código |
 | `Error: * is not a valid URL` e o runner morre ao abrir a 2ª spec (sem cenário falho) | Cypress 15.19 × Chromium 158 (Chrome/Edge), reproduzido até em projeto sem plugin; corrigido no Cypress `15.21.2` (2026-12-11). Reapareceu → conferir a versão do Cypress contra a do navegador antes de olhar o código |
 
@@ -260,10 +260,13 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 
 ## 5. Relatórios, runner e diagnóstico `[R-ERR]`
 - **Evidência (2026-12-11, P2-08.03):** sucesso → `afterEach` (`e2e.js`) grava `PASS-*` só em run headless e fora de spec de API (caminho exato `4.user_api.(feature|cy.js)`); falha → screenshot nativo (`screenshotOnRunFailure` default) + `cypress/reports/failures/<teste>.txt` (`failureDiagnostics.js`: erro, URL, DOM).
-- **Hook de evidência nunca derruba teste (2026-12-11, P2-07/P2-10):** falha no `afterEach` + `retries` corrompe o preprocessor → regra: o `PASS-*` roda sob `cy.once('fail')` que engole só erro de `cy.screenshot()`; qualquer outro erro do hook continua falhando.
+- **Hook de evidência nunca derruba teste (2026-12-11, P2-07/P2-10):** falha no `afterEach` + `retries` corrompe o preprocessor → regra: um `Cypress.on('fail')` em `e2e.js` engole só erro de `cy.screenshot()`; qualquer outro erro do hook continua falhando.
 - **Vídeo desligado por padrão (2026-12-11, P2-07):** gravar no Electron/Windows multiplica o hang do `cy.screenshot()` (2/3 rodadas vermelhas com vídeo, 3/3 verdes sem) → ligar só por `--config video=true`; o `after:spec` apaga o vídeo de spec sem falha.
 - **Um handler por evento Node (2026-12-11, P2-08.03):** o Cypress guarda só o último `on('before:run'|'after:spec'|'after:run')`; cucumber e mochawesome já ouvem esses eventos → regra: `setupNodeEvents` envolve o `on` com `cypress-on-fix` antes de registrar qualquer handler; conferir que o relatório HTML ainda é gerado.
 - Reporters: `cypress-multi-reporters` → Mochawesome (`cypress/reports/html/`, `report_[datetime]`) + JUnit (`cypress/reports/junit/results-[hash].xml`). `npm test` apaga os relatórios anteriores no `pretest`.
+- **Allure (2026-12-23):** `allure-cypress` grava em `cypress/reports/allure-results/`; o job `report` do CI (só push na `main`, também vermelho) publica em https://kal9941.github.io/cypress-bdd-suite/ pela branch `gh-pages`, de um commit só. O histórico viaja em `history/`: nunca apagar a branch. O relatório é **público**: nada sensível em step, título ou screenshot.
+- **Allure × guard do screenshot (2026-12-23):** o handler `fail` do `allure-cypress` relança o erro quando é o último `Cypress.on` e o `cy.once('fail')` nunca roda → o guard é um `Cypress.on('fail')` registrado depois do import do Allure (`e2e.js`). Provar com `timeout: 1` no `cy.screenshot`.
+- **Navegador em cada resultado Allure:** o `beforeEach` grava o parâmetro `browser`; sem ele, os navegadores da matriz viram repetições do mesmo teste.
 
 ---
 

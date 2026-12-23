@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **90 tests** (69 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
+> **90 tests** (69 BDD scenarios in the default run + the 21-spec v1.0 suite kept as legacy) · 📊 **[live Allure report](https://kal9941.github.io/cypress-bdd-suite/)** · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same functional scope.
 
 ---
 
@@ -20,7 +20,7 @@
 | **Independent oracles** | Expected prices, 8% tax and totals computed from a catalog fixture, compared in cents | Checkout math is verified, not copied from the screen |
 | **Performance SLA** | k6 load stages on `GET`, `POST`, `PUT` and `DELETE` of `/users` | The run fails when p95 goes above 500 ms on reads or 800 ms on writes, or the error rate above 1% |
 | **Maintainable architecture** | Selectors only in Page Objects (`data-test`), thin steps, custom commands added only when a test uses them | 7 custom commands: 4 queries, 2 parent commands and 1 overwrite |
-| **CI** | GitHub Actions on every push and pull request | HTML (Mochawesome) and JUnit reports kept as artifacts |
+| **CI** | GitHub Actions on every push and pull request | [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with trend history published from `main`; HTML (Mochawesome) and JUnit kept as artifacts |
 | **AI agent governance** | [Agents Context Framework](https://github.com/Kal9941/agents-context-framework) hot/cold memory in `.agents/` | Rules, status and history linted on every pull request |
 
 ---
@@ -151,15 +151,16 @@ Scenarios removed by a tag filter are left out of the run (they do not show up a
 Each `npm test` run produces:
 
 * **HTML report** (Mochawesome) in `cypress/reports/html/`, with charts, timestamped as `report_YYYY-MM-DD_HH-mm-ss`, and screenshots of passed UI tests embedded;
-* **JUnit XML** in `cypress/reports/junit/`, ready for any CI dashboard.
+* **JUnit XML** in `cypress/reports/junit/`, ready for any CI dashboard;
+* **Allure results** in `cypress/reports/allure-results/`, with every Gherkin step, its commands and the screenshots. To open them (needs Java): `npx allure-commandline@2.46.2 serve cypress/reports/allure-results`.
 
-Automatic screenshots and diagnostics **on failure** are part of v5.0 F1.
+Failed tests also leave a screenshot and a text file with the error, the URL and the DOM in `cypress/reports/failures/`.
 
 ---
 
 ## 🔄 CI/CD
 
-[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24. Mochawesome HTML and JUnit XML reports are uploaded as build artifacts. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
+[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24. Mochawesome HTML and JUnit XML reports are uploaded as build artifacts. On `main`, a last job publishes the [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with its trend history on GitHub Pages, also when a test is red. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
 
 A multi-browser matrix (Chrome, Firefox, Edge) is planned for v5.0 F6.
 

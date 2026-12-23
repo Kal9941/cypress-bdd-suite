@@ -14,7 +14,7 @@
 
 | ID | Item | Resumo | Detalhe |
 |---|---|---|---|
-| P2-11 | Spec ~30 s mais lenta sem falha | 2 rodadas (`5.inventory`, `3.checkout`): tempo fora dos cenários; hipótese: screenshot engolido pelo guard | §5 P2-11 |
+| P2-11 | Spec ~30 s mais lenta sem falha | 2 rodadas (`5.inventory`, `3.checkout`): causa medida em 2026-12-23: `cy.screenshot()` trava 30,3 s; falta decidir o `timeout` | §5 P2-11 |
 | P2-08 | Release v5.0.0 — vitrine de recursos do Cypress | 7 fases/PRs; fecha P2-01, P2-02, P2-06 e P2-07 | §5 P2-08 |
 | P2-08.12 | F6 · CI com matriz de navegadores | `cypress-io/github-action`, Chrome/Firefox/Edge, jobs visuais | plano Task 12 |
 | P2-08.11 | F5 · `12.visual.feature` `@visual` | snapshot visual, baseline só Linux/Chrome no CI | plano Task 11 |
@@ -49,6 +49,7 @@
 ### 🟢 P2 — Infraestrutura, relatórios e testes de carga/contrato
 
 #### P2-11 · Spec ~30 s mais lenta sem falha
+- 2026-12-23: causa **confirmada** pelo tempo dos hooks no Allure: `after each` de 30.610 ms, dos quais 30.304 ms no `cy.screenshot()`, no 1º cenário de `13.alternative_users`. Próximo passo: `timeout` menor só na captura `PASS-*`, provando que uma captura atrasada não atrapalha o cenário seguinte.
 - 2026-12-11: `npm test` com 1 spec por rodada ~30 s acima do normal (`5.inventory` 35 s; `3.checkout` 39 s), com cenários somando < 8 s no JUnit, nenhuma falha e todos os `PASS-*` gravados. Hipótese (não provada): `cy.screenshot()` do `afterEach` estoura os 30 s, o guard engole e o arquivo é escrito depois. Medir antes de mexer: logar duração da captura (`after:screenshot`) ou baixar o `timeout` do screenshot e ver se o atraso cai.
 
 #### P2-08 · Release v5.0.0 — vitrine de recursos do Cypress
