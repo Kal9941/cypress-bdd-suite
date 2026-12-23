@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-23 · manutenção · preprocessor 28 + reporter 5: smoke 11/11, legado 21/21, `8.network` + `13` 11/11 (`retries=0`), visual 2/2 no contêiner com imagens idênticas; sem referência continua reprovando com `--expose tags`.
 - 2026-12-23 · P2-08.11 · contêiner `cypress/included` 15.21.2 (Chrome 152), `retries=0`: 4 gerações idênticas byte a byte; provas de falha: sem referência, `letter-spacing` de 0,2 px (59 e 129 pixels), fontes não fixadas e captura travada reprovam; evidência travada continua passando. Referências do CI (run 51247765862) aprovadas pelo operador.
 - 2026-12-23 · P2-08.12 e P2-11 · suíte completa local em Chrome 159, Firefox 160 e Edge 159: 69/69 em cada, sem retry; Allure dos 3 juntos = 207 resultados. P2-11: com cada captura atrasada em 7 s, `5.inventory` 5/5 com `retries=0` (a captura atrasada não afeta o cenário seguinte).
 - 2026-12-23 · relatório Allure no GitHub Pages · pedido do operador · padrão dos outros repositórios; achado: o Allure anulava o guard do screenshot (hang de 30 s derrubou `13.alternative_users`); com `timeout: 1`, `5.inventory` 0/5 antes e 5/5 depois; falha proposital (`zz-*`, apagada) continua vermelha e sai com screenshot no relatório.
@@ -35,6 +36,7 @@
 
 ## 2. Log Executivo de Entregas (mais recente primeiro)
 > Item entregue do backlog vira ≤ 3 linhas aqui (data, PR, resultado, o que cobre) — `AGENTS.md` `[R-SYNC]`.
+- 2026-12-23 · **Manutenção pós-v5.0.0** · `Cypress.env` → `Cypress.expose`; actions do CI em Node 24; `npm audit` 21 → 6 (moderadas, presas ao `@cucumber/cucumber` e ao `mocha` do preprocessor, sem correção publicada; nada em produção); idioma do commit unificado em inglês.
 - 2026-12-23 · **v5.0.0 (P2-08 completa)** · vitrine de recursos do Cypress em 7 fases: 71 cenários BDD, 92 testes, 3 navegadores, acessibilidade, visual e Allure público. Tag e release criadas pelo agente a pedido do operador.
 - 2026-12-23 · **Fora da v5 por decisão** · Component Testing, `cy.origin`, TypeScript e Cypress Cloud (o relatório Allure público cumpre o papel).
 - 2026-12-23 · **P2-08.13 (parcial)** · README: `### 🧰 Cypress Features in Use` (dentro do Executive Summary, pela ordem fixa do `[R-README]`), fim da paridade 1:1 com o Playwright; `npm run test:legacy` no lugar do comando que não achava specs (o `specPattern` não alcança `v1_legacy/`).

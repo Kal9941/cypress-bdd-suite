@@ -43,13 +43,13 @@ Then('every product card should show the catalog price of its product', () => {
 });
 
 When('the user types the default credentials without submitting', () => {
-  loginPage.fillCredentials(Cypress.env('CURRENT_USER'), Cypress.env('DEFAULT_PASSWORD'));
+  loginPage.fillCredentials(Cypress.expose('CURRENT_USER'), Cypress.expose('DEFAULT_PASSWORD'));
 });
 
 // The password is compared by length only, so its value never shows in the Command Log
 Then('the username and password fields should hold the typed values', () => {
-  loginPage.elements.usernameInput().invoke('val').should('eq', Cypress.env('CURRENT_USER'));
-  loginPage.elements.passwordInput().invoke('val').its('length').should('eq', Cypress.env('DEFAULT_PASSWORD').length);
+  loginPage.elements.usernameInput().invoke('val').should('eq', Cypress.expose('CURRENT_USER'));
+  loginPage.elements.passwordInput().invoke('val').its('length').should('eq', Cypress.expose('DEFAULT_PASSWORD').length);
 });
 
 When('the sort option {string} is set and a change event is triggered', (optionValue) => {

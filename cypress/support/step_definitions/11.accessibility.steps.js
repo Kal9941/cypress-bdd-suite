@@ -26,7 +26,7 @@ Given('the {string} page is ready to be audited', (page) => {
   }
 
   const { path, title } = PROTECTED_PAGES[page];
-  cy.loginBySession(Cypress.env('CURRENT_USER'), Cypress.env('DEFAULT_PASSWORD'));
+  cy.loginBySession(Cypress.expose('CURRENT_USER'), Cypress.expose('DEFAULT_PASSWORD'));
   cy.fixture('products').then(({ products }) => {
     loginPage.visitProtected(path);
     // One product in the cart, so the badge and the cart line are audited too

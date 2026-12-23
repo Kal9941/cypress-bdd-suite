@@ -1,4 +1,4 @@
-# PROJECT_CONTEXT.md — Contexto Mestre de Arquitetura e Domínio · QA Cypress Portfolio
+# PROJECT_CONTEXT.md — Contexto Mestre de Arquitetura e Domínio · cypress-bdd-suite
 
 > **Atualizado:** 2026-12-23 (última varredura factual do inventário: 2026-12-23, `L:` conferido por Grep) · Versão do projeto: `v5.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (§1–§5) mais o §10.0 `[QUENTE]`; o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração preservada.
@@ -50,8 +50,8 @@ Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1.
 ---
 
 ## 2. Stack Tecnológica
-- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^26` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API) · `cypress-axe` `^1.7` + `axe-core` `^4.14` (acessibilidade) · `@simonsmith/cypress-image-snapshot` `^11` (visual).
-- Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` (HTML) + `mocha-junit-reporter` (XML); `allure-cypress` `^3.16` → Allure 2 no GitHub Pages (`AGENTS.md` §5). Eventos Node encadeados com `cypress-on-fix`.
+- Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^28` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API) · `cypress-axe` `^1.7` + `axe-core` `^4.14` (acessibilidade) · `@simonsmith/cypress-image-snapshot` `^11` (visual).
+- Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` `^5` (HTML, pede Node 22+) + `mocha-junit-reporter` (XML); `allure-cypress` `^3.16` → Allure 2 no GitHub Pages (`AGENTS.md` §5). Eventos Node encadeados com `cypress-on-fix`.
 - Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: lint de docs + matriz `e2e` Chrome/Firefox/Edge com `cypress-io/github-action@v7`, artefatos por navegador; na `main`, job `report` publica o Allure).
 - Governança de agentes: Agents Context Framework (`.agents/`, `scripts/lint-agents.js`).
 
@@ -124,12 +124,12 @@ Arquivo de referência: `.env.example` (raiz do repositório). Não existe `cypr
 | Chave | Origem | Default (fallback em `cypress.config.js`) | Descrição |
 |---|---|---|---|
 | `BASE_URL` | `.env` / variável de ambiente do shell | `https://www.saucedemo.com` | URL base da AUT web, consumida em `e2e.baseUrl`. |
-| `CURRENT_USER` | `.env` / `Cypress.env('CURRENT_USER')` | `standard_user` | Usuário de login válido do SauceDemo (conta demo, não sensível). |
-| `DEFAULT_PASSWORD` | `.env` / `Cypress.env('DEFAULT_PASSWORD')` | `secret_sauce` | Senha de login válido do SauceDemo (credencial pública de demonstração, não é segredo real). |
+| `CURRENT_USER` | `.env` / `Cypress.expose('CURRENT_USER')` | `standard_user` | Usuário de login válido do SauceDemo (conta demo, não sensível). |
+| `DEFAULT_PASSWORD` | `.env` / `Cypress.expose('DEFAULT_PASSWORD')` | `secret_sauce` | Senha de login válido do SauceDemo (credencial pública de demonstração, não é segredo real). |
 
 Nenhuma credencial de produção ou dado sensível real está envolvido — trata-se de credenciais públicas de aplicações de demonstração.
 
-Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` + `cypress/e2e/*.cy.js`; `excludeSpecPattern` = `cypress/e2e/v1_legacy/**`; `video: false` (ligar com `--config video=true`; vídeo de spec verde é apagado no `after:spec`); `screenshotOnRunFailure` no default `true`; `chromeWebSecurity: false`; `retries` `{ runMode: 2, openMode: 0 }`. Preprocessor: `.cypress-cucumber-preprocessorrc.json` (nome que o cosmiconfig do `@badeball` procura; o antigo `.cucumberrc.json` nunca foi lido) → steps em `cypress/support/step_definitions/**/*.{js,ts}`, `filterSpecs` + `omitFiltered` (tags via `--env tags=...`). Tags: `@regression` (todas, menos a visual), `@visual` (`12.visual`), `@smoke` (1 por feature), `@api` (`4.user_api`), `@a11y` (`11.accessibility`).
+Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` + `cypress/e2e/*.cy.js`; `excludeSpecPattern` = `cypress/e2e/v1_legacy/**`; `video: false` (ligar com `--config video=true`; vídeo de spec verde é apagado no `after:spec`); `screenshotOnRunFailure` no default `true`; `chromeWebSecurity: false`; `retries` `{ runMode: 2, openMode: 0 }`. Preprocessor: `.cypress-cucumber-preprocessorrc.json` (nome que o cosmiconfig do `@badeball` procura; o antigo `.cucumberrc.json` nunca foi lido) → steps em `cypress/support/step_definitions/**/*.{js,ts}`, `filterSpecs` + `omitFiltered` (tags via `--expose tags=...`). Tags: `@regression` (todas, menos a visual), `@visual` (`12.visual`), `@smoke` (1 por feature), `@api` (`4.user_api`), `@a11y` (`11.accessibility`).
 
 ---
 
