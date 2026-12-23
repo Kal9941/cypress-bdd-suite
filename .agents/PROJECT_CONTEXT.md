@@ -354,4 +354,4 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 
 | # | Local | Nome | Status |
 |---|---|---|---|
-| 1–4 | L:10 | Should have no unknown accessibility violations on the `<page>` page (login, inventory, cart, checkout) | Ativo |
+| 1–4 | L:9 | Should have no unknown accessibility violations on the `<page>` page (login, inventory, cart, checkout) | Ativo |
