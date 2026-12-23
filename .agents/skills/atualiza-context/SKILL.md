@@ -39,7 +39,7 @@ Remover o que não pertence ao repositório: dumps/snapshots soltos (`last-failu
 | Lição técnica (mock, seletor, timing, comportamento do app, técnica de diagnóstico) | **seção fria** do tema em `AGENTS.md` — achar pelo Mapa de leitura | 1 linha: sintoma → causa → regra, data `AAAA-MM-DD`, issue/PR. Tema sem seção → criar a seção fria **e** a linha correspondente no Mapa |
 | Regra de disciplina nova, pedida pelo operador, que vale para todo turno | **quente** de `AGENTS.md` (checklist §0 ou tabela de governança) | 1 linha. É a única coisa que justifica crescer o quente |
 | Fato do sistema (contrato de rota, permissão, regra de negócio, schema) | seção fria correspondente de `PROJECT_CONTEXT.md` | linha na tabela da seção; nunca narrativa |
-| Teste criado/alterado/removido | `PROJECT_CONTEXT.md` §1 (contagem) + §10.x (linha com `L:` conferido por Grep, tags `[SKIP]`/`[ONLY]`); `ROADMAP.md` §1 (contagem); README se a Particularidade mandar | mesmo texto nos dois inventários |
+| Teste criado/alterado/removido | `PROJECT_CONTEXT.md` §1 (contagem) + §10.x (linha com `L:` conferido por Grep, tags `[SKIP]`/`[ONLY]`); toda outra linha com a contagem: `Grep 'R-COUNT'` nos `.md` do repositório (`ROADMAP.md` §1, README, `docs/`) | mesmo texto nos dois inventários |
 | Item de backlog novo | `ROADMAP.md` §2 (tabela) **+** §5 (corpo) | tabela: `\| <PRIO>-NN \| título \| resumo de 1 linha \| §5 <ID> \|`; corpo: `#### <ID> · título` + o detalhe. ID = próximo da prioridade |
 | Item de backlog que mudou | `ROADMAP.md` §5 (corpo) | tabela só se título/resumo mudou |
 | Item entregue / validado | sai de §2 e §5 → `LOGS.md` §2 | ≤ 3 linhas: data, issue/PR, resultado, testes |
