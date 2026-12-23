@@ -23,7 +23,7 @@ When('the user adds {string} to the cart from within its card', (productName) =>
 
 Then('only the card of {string} should offer {string}', (productName, label) => {
   inventoryPage.getCardButtonText(productName).should('eq', label);
-  inventoryPage.getAllCardButtonTexts().then((labels) => {
+  inventoryPage.getAllCardButtonTexts().should((labels) => {
     expect(labels.filter((text) => text === label), `cards offering "${label}"`).to.have.length(1);
   });
 });

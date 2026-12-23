@@ -14,10 +14,17 @@ Cypress.Commands.addQuery('imageStates', () => ($images) =>
   Cypress._.map($images, (img) => ({ complete: img.complete, width: img.naturalWidth }))
 );
 
-// Child command: yields the trimmed visible text of every element in the subject, in DOM order
-Cypress.Commands.add('texts', { prevSubject: 'element' }, ($elements) =>
-  Cypress._.map($elements, (el) => el.innerText.trim())
+// Query: trimmed visible text of every element in the subject, in DOM order. `parse` converts each
+// text (e.g. "$9.99" to 9.99) inside the query, so the converted list is also re-read on retry.
+Cypress.Commands.addQuery('texts', (parse = (text) => text) => ($elements) =>
+  Cypress._.map($elements, (el) => parse(el.innerText.trim()))
 );
+
+// Query: how many elements of the subject share the top edge of the first one (items in the first row)
+Cypress.Commands.addQuery('firstRowCount', () => ($elements) => {
+  const tops = Cypress._.map($elements, (el) => Math.round(el.getBoundingClientRect().top));
+  return tops.filter((top) => top === tops[0]).length;
+});
 
 // Parent command: UI login delegated to the Page Object (selectors stay in cypress/pages)
 Cypress.Commands.add('login', (username, password) => {
