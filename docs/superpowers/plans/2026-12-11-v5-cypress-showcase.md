@@ -151,6 +151,8 @@
 - [ ] **Step 3:** Rodar → 4 passing; provar que pega regressão removendo 1 regra do JSON localmente → falha → restaurar.
 - [ ] **Step 4:** Commit `test(a11y): adiciona verificação de acessibilidade com cypress-axe`.
 
+> Ordem ajustada (2026-12-22): Task 10 → 12 → 11 → 13; o job da Task 12 gera o baseline da Task 11.
+
 ### Task 11: `12.visual.feature` `@visual` — regressão visual
 
 **Files:** dependência do plugin escolhido (sugestão: `@simonsmith/cypress-image-snapshot`); Modify `cypress.config.js`, `cypress/support/e2e.js`; Create `cypress/e2e/12.visual.feature`, `.../12.visual.steps.js`, `cypress/snapshots/` (versionado).
@@ -165,7 +167,7 @@
 
 **Files:** Modify `.github/workflows/cypress.yml`
 
-- [ ] **Step 1:** Job `e2e`: `strategy.matrix.browser: [chrome, firefox, edge]`, `fail-fast: false`; `cypress-io/github-action@v6` com `browser: ${{ matrix.browser }}` e `command: npm test` (cache de deps já embutido); upload de `cypress/reports/`, `cypress/screenshots/` e `cypress/videos/` com nome `reports-${{ matrix.browser }}`.
+- [ ] **Step 1:** Job `e2e`: `strategy.matrix.browser: [chrome, firefox, edge]`, `fail-fast: false`; `cypress-io/github-action@v6` com `command: npm test -- --browser ${{ matrix.browser }}` (com `command`, a action ignora o parâmetro `browser`; cache de deps já embutido); upload de `cypress/reports/`, `cypress/screenshots/` e `cypress/videos/` com nome `reports-${{ matrix.browser }}`.
 - [ ] **Step 2:** Job `visual`: só chrome, `npm run test:visual`. Job `update-visual-baselines` (`workflow_dispatch`): `--env updateSnapshots=true` + upload de `cypress/snapshots/`.
 - [ ] **Step 3:** Push da branch → 3 jobs `e2e` verdes. Falha específica de navegador → guarda documentada no step (ex.: `Cypress.isBrowser`) + linha em `AGENTS.md` §2.3, nunca `.skip` silencioso.
 - [ ] **Step 4:** README `CI/CD Pipeline`. Commit `ci: matriz de navegadores com a action oficial do cypress`. PR da Fase 6.

@@ -79,7 +79,7 @@ cypress/
 ├── reports/                      # Relatórios gerados (html/ Mochawesome, junit/ JUnit XML) — não versionar conteúdo gerado
 ├── screenshots/                  # Evidências de execução (PASS-*.png), geradas pelo hook global
 └── support/
-    ├── commands.js                # Comandos customizados (getByTestId, imageStates, texts, login, loginBySession, overwrite do type)
+    ├── commands.js                # Comandos customizados (getByTestId, imageStates, texts, firstRowCount, login, loginBySession, overwrite do type)
     ├── e2e.js                     # Hook global afterEach — PASS-* em sucesso, diagnóstico em falha
     ├── failureDiagnostics.js      # .txt por teste falho (erro, URL, DOM) em cypress/reports/failures/
     └── step_definitions/          # Step definitions Cucumber, uma por feature
