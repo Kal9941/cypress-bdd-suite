@@ -59,6 +59,17 @@ jobs:
             cypress/screenshots/
           retention-days: 7
 
+      # Kept 90 days, in one place: the history of each test (flaky, slow, failing).
+      - name: Upload JUnit results
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-${{ matrix.browser }}
+          path: cypress/reports/junit/
+          if-no-files-found: ignore
+          retention-days: 90
+
       - name: Upload Allure results
         if: always()
         uses: actions/upload-artifact@v7
@@ -109,6 +120,16 @@ jobs:
           name: allure-results-visual
           path: cypress/reports/allure-results/
           retention-days: 7
+
+      - name: Upload JUnit results
+        if: ${{ !cancelled() && !inputs.update_visual_baselines }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-visual
+          path: cypress/reports/junit/
+          if-no-files-found: ignore
+          retention-days: 90
 
   report:
     name: Publish Allure report
