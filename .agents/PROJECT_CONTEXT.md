@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT.md — Contexto Mestre de Arquitetura e Domínio · cypress-bdd-suite
 
-> **Atualizado:** 2026-12-23 (última varredura factual do inventário: 2026-12-23, `L:` conferido por Grep) · Versão do projeto: `v5.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
+> **Atualizado:** 2026-12-28 (última varredura factual do inventário: 2026-12-23; unitários: 2026-12-28, `L:` conferido por Grep) · Versão do projeto: `v5.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (§1–§5) mais o §10.0 `[QUENTE]`; o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração preservada.
 
 ## Mapa de leitura sob demanda
@@ -24,7 +24,7 @@ Este repositório **não é** uma aplicação frontend própria — é um **fram
 
 Não há gerenciamento de estado de frontend, bibliotecas de componentes ou SSR a mapear, pois o repositório contém apenas o código de teste, não o código da aplicação.
 
-Contagem estrita de blocos `Scenario` (BDD; cada linha de `Examples` conta) e `it()` (legado). Só testes entram na tabela; a linha Total é a fonte da contagem (`AGENTS.md` `[R-COUNT]`):
+Contagem estrita de blocos `Scenario` (BDD; cada linha de `Examples` conta) e `it()` (unitários e legado). Só testes entram na tabela; a linha Total é a fonte da contagem (`AGENTS.md` `[R-COUNT]`):
 
 | Suíte / Arquivo | Qtd | Escopo | Observações |
 |---|---|---|---|
@@ -45,7 +45,9 @@ Contagem estrita de blocos `Scenario` (BDD; cada linha de `Examples` conta) e `i
 | `12.visual.feature` | 2 | Regressão visual `@visual` (v5) | fora do `npm test`; job `visual` do CI |
 | **Subtotal visual** | **2** | | |
 | **Subtotal legado** | **21** | | |
-| **Total no repositório** | **92** | | <!-- R-COUNT --> |
+| `cypress/unit/*.cy.js` (5 arquivos) | 35 | comandos 10 · evidência 8 · eventos do Node 7 · diagnóstico de falha 5 · contrato da API 5 | página em branco, sem site; fora do `npm test`; job `unit` do CI (Chrome) |
+| **Subtotal unitário** | **35** | | |
+| **Total no repositório** | **127** | | <!-- R-COUNT --> |
 
 Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1. Histórico: `LOGS.md` §1.
 
@@ -54,7 +56,7 @@ Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1.
 ## 2. Stack Tecnológica
 - Cypress `^15.21.2` (Node 24 no CI; 15.19 quebra no Chromium 158, ver `AGENTS.md` §2.3) · `@badeball/cypress-cucumber-preprocessor` `^28` + `@bahmutov/cypress-esbuild-preprocessor` + `esbuild` · `@faker-js/faker` `^10` (dados dinâmicos) · `ajv` `^8` (contrato da API) · `cypress-axe` `^1.7` + `axe-core` `^4.14` (acessibilidade) · `@simonsmith/cypress-image-snapshot` `^11` (visual).
 - Relatórios: `cypress-multi-reporters` → `cypress-mochawesome-reporter` `^5` (HTML, pede Node 22+) + `mocha-junit-reporter` (XML); `allure-cypress` `^3.16` → Allure 2 no GitHub Pages (`AGENTS.md` §5). Eventos Node encadeados com `cypress-on-fix`.
-- Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: lint de docs + matriz `e2e` Chrome/Firefox/Edge com `cypress-io/github-action@v7`, artefatos por navegador, com o JUnit XML em `junit-<navegador>` e `junit-visual` por 90 dias; na `main`, job `report` publica o Allure).
+- Performance: k6 (instalado fora do npm). CI: GitHub Actions (`.github/workflows/cypress.yml`: lint de docs + job `unit` + matriz `e2e` Chrome/Firefox/Edge com `cypress-io/github-action@v7`, artefatos por navegador, com o JUnit XML em `junit-<navegador>`, `junit-unit` e `junit-visual` por 90 dias; na `main`, job `report` publica o Allure).
 - Governança de agentes: Agents Context Framework (`.agents/`, `scripts/lint-agents.js`).
 
 ---
@@ -77,6 +79,7 @@ cypress/
 │   ├── 12.visual.feature        # BDD @visual — imagem aprovada × tela, só Linux + Chrome (2 cenários)
 │   ├── 13.alternative_users.feature # BDD — usuários com defeito proposital (4 cenários)
 │   └── v1_legacy/                # Specs .cy.js tradicionais — EXCLUÍDAS do run padrão
+├── unit/                         # Testes unitários do framework, em página em branco (npm run test:unit)
 ├── pages/                        # Page Object Model — locators + ações de UI
 │   ├── 1.LoginPage.js
 │   ├── 2.CartPage.js
@@ -93,6 +96,8 @@ cypress/
 └── support/
     ├── commands.js                # Comandos customizados (getByTestId, imageStates, texts, firstRowCount, login, loginBySession, overwrite do type)
     ├── e2e.js                     # Hook global afterEach — PASS-* em sucesso, diagnóstico em falha
+    ├── evidence.js                # Quando capturar PASS-*, erro tolerado e nome de arquivo pelo título
+    ├── nodeEvents.js              # Regras dos eventos do Node (vídeo, abertura do navegador), usadas pelo cypress.config.js
     ├── failureDiagnostics.js      # .txt por teste falho (erro, URL, DOM) em cypress/reports/failures/
     └── step_definitions/          # Step definitions Cucumber, uma por feature
         ├── 1.login.steps.js
@@ -208,6 +213,7 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | `12.visual.feature` | §10.14 | 2 | Regressão visual `@visual` | SauceDemo login, inventário; `fonts.googleapis.com` <!-- R-COUNT: visual --> |
 | `13.alternative_users.feature` | §10.12 | 4 | Usuários com defeito proposital | SauceDemo login, inventário, checkout |
 | `v1_legacy/*.cy.js` | §10.5 | 21 | espelho legado (fora do `npm test`) | idem <!-- R-COUNT: legado --> |
+| `cypress/unit/*.cy.js` | §10.15 | 35 | Unitários do framework (fora do `npm test`) | nenhuma: `about:blank` <!-- R-COUNT: unitário --> |
 
 ### 10.1 `1.login.feature` — Authentication & Security Tests
 | # | Local | Nome | Status |
@@ -371,3 +377,44 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 |---|---|---|---|
 | 1 | L:15 | Should match the login page baseline | Ativo |
 | 2 | L:19 | Should match the inventory baseline sorted by price | Ativo |
+
+### 10.15 `cypress/unit/*.cy.js` — Testes unitários do framework
+> Página em branco, `baseUrl` nulo: nenhum site é aberto. Rodar com `npm run test:unit`; regras em `AGENTS.md` §3.7.
+
+| # | Arquivo | Local | Nome | Status |
+|---|---|---|---|---|
+| 1 | `commands.cy.js` | L:12 | Should find only the exact data-test value | Ativo |
+| 2 | `commands.cy.js` | L:17 | Should wait for an element that shows up later | Ativo |
+| 3 | `commands.cy.js` | L:26 | Should tell a loaded image from a broken one | Ativo |
+| 4 | `commands.cy.js` | L:34 | Should read again an image that finishes loading later | Ativo |
+| 5 | `commands.cy.js` | L:43 | Should trim every text and keep the screen order | Ativo |
+| 6 | `commands.cy.js` | L:48 | Should convert each text and read again a value that changes | Ativo |
+| 7 | `commands.cy.js` | L:63 | Should count only the items of the first row | Ativo |
+| 8 | `commands.cy.js` | L:68 | Should count one item in a single column | Ativo |
+| 9 | `commands.cy.js` | L:84 | Should type a sensitive value and never show it in the log | Ativo |
+| 10 | `commands.cy.js` | L:96 | Should keep the original command without the option | Ativo |
+| 11 | `evidence.cy.js` | L:7 | Should capture a UI test that passed in a headless run | Ativo |
+| 12 | `evidence.cy.js` | L:11 | Should not capture a test that failed | Ativo |
+| 13 | `evidence.cy.js` | L:15 | Should not capture in the interactive runner | Ativo |
+| 14 | `evidence.cy.js` | L:19 | Should not capture the API specs, whatever the path separator | Ativo |
+| 15 | `evidence.cy.js` | L:29 | Should capture a spec whose name only looks like the API one | Ativo |
+| 16 | `evidence.cy.js` | L:38 | Should tolerate a hung screenshot while the evidence is captured | Ativo |
+| 17 | `evidence.cy.js` | L:42 | Should not tolerate the same error outside the evidence | Ativo |
+| 18 | `evidence.cy.js` | L:46 | Should not tolerate any other error while the evidence is captured | Ativo |
+| 19 | `failureDiagnostics.cy.js` | L:21 | Should write the test, the spec, the URL, the error and the DOM | Ativo |
+| 20 | `failureDiagnostics.cy.js` | L:36 | Should clean the title and limit the file name to 60 characters | Ativo |
+| 21 | `failureDiagnostics.cy.js` | L:45 | Should cut the DOM at 5000 characters | Ativo |
+| 22 | `failureDiagnostics.cy.js` | L:55 | Should report an unknown error when the test has none | Ativo |
+| 23 | `failureDiagnostics.cy.js` | L:62 | Should keep one file per test when long titles start the same way | Ativo |
+| 24 | `nodeEvents.cy.js` | L:12 | Should delete the video of a spec with no failure | Ativo |
+| 25 | `nodeEvents.cy.js` | L:16 | Should keep the video of a spec with a failed test | Ativo |
+| 26 | `nodeEvents.cy.js` | L:20 | Should keep the video of a test that passed only on a retry | Ativo |
+| 27 | `nodeEvents.cy.js` | L:24 | Should do nothing when the spec ended with no results or no video | Ativo |
+| 28 | `nodeEvents.cy.js` | L:31 | Should open Firefox with the HTTP cache off | Ativo |
+| 29 | `nodeEvents.cy.js` | L:39 | Should open headless Chrome in a 1600x1000 window | Ativo |
+| 30 | `nodeEvents.cy.js` | L:47 | Should not change Chrome with a visible window | Ativo |
+| 31 | `userContract.cy.js` | L:31 | Should accept a valid user | Ativo |
+| 32 | `userContract.cy.js` | L:35 | Should refuse a user without a required field | Ativo |
+| 33 | `userContract.cy.js` | L:41 | Should refuse an id sent as text | Ativo |
+| 34 | `userContract.cy.js` | L:45 | Should refuse a malformed email | Ativo |
+| 35 | `userContract.cy.js` | L:49 | Should refuse a latitude sent as a number | Ativo |

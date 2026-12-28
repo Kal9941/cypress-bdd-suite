@@ -6,6 +6,7 @@ const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-pr
 const { createEsbuildPlugin } = require("@badeball/cypress-cucumber-preprocessor/esbuild");
 const { allureCypress } = require("allure-cypress/reporter");
 const { addMatchImageSnapshotPlugin } = require("@simonsmith/cypress-image-snapshot/plugin");
+const { adjustLaunchOptions, shouldDeleteVideo } = require("./cypress/support/nodeEvents");
 
 module.exports = defineConfig({
   reporter: 'cypress-multi-reporters',
@@ -71,28 +72,14 @@ module.exports = defineConfig({
       );
 
       // Node-side events: run banner, per-spec video cleanup and a terminal logger for specs
-      // Firefox has no CDP to clear the HTTP cache per scenario (see 8.network.steps.js): product
-      // images (`max-age=600`) would come from cache and never reach cy.intercept (ROADMAP P2-12)
-      on('before:browser:launch', (browser, launchOptions) => {
-        if (browser.family === 'firefox') {
-          launchOptions.preferences['browser.cache.disk.enable'] = false;
-          launchOptions.preferences['browser.cache.memory.enable'] = false;
-        }
-        // The default headless window is smaller than the 1280x720 screen of the visual tests: the capture
-        // would be cropped and show the scrollbars of the runner
-        if (browser.name === 'chrome' && browser.isHeadless) {
-          launchOptions.args.push('--window-size=1600,1000', '--force-device-scale-factor=1');
-        }
-        return launchOptions;
-      });
+      on('before:browser:launch', adjustLaunchOptions);
 
       on('before:run', (details) => {
         console.log(`[run] ${details.specs.length} spec(s) on ${details.browser.displayName} ${details.browser.majorVersion}`);
       });
 
       on('after:spec', (spec, results) => {
-        const hadFailure = results && results.tests.some((test) => test.attempts.some((attempt) => attempt.state === 'failed'));
-        if (results && results.video && !hadFailure) fs.rmSync(results.video, { force: true });
+        if (shouldDeleteVideo(results)) fs.rmSync(results.video, { force: true });
       });
 
       on('after:run', (results) => {

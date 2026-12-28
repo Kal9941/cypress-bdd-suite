@@ -12,6 +12,7 @@
     "test:visual": "cypress run --expose tags=@visual --browser chrome",
     "test:visual:update": "cypress run --browser chrome --expose tags=@visual,updateSnapshots=true,requireSnapshots=false",
     "test:legacy": "cypress run --config \"excludeSpecPattern=[],specPattern=cypress/e2e/v1_legacy/*.cy.js\"",
+    "test:unit": "cypress run --config \"{\\\"baseUrl\\\":null,\\\"specPattern\\\":\\\"cypress/unit/*.cy.js\\\"}\"",
     "test:performance": "k6 run performance/user_api_load.js",
     "docs:lint": "node scripts/lint-agents.js"
   },

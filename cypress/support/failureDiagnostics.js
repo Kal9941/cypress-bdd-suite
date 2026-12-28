@@ -2,10 +2,11 @@
 // the start of the live DOM — evidence that the screenshot alone does not carry.
 // Output: cypress/reports/failures/<test>.txt (git-ignored with the rest of cypress/reports/).
 
+import { safeFileName } from './evidence';
+
 const DOM_EXCERPT_LIMIT = 5000;
 
 export function writeFailureDiagnostic(test) {
-  const safeName = test.title.replace(/[^a-zA-Z0-9]/g, '-').substring(0, 60);
   const error = test.err ? test.err.message : 'Unknown error';
 
   cy.window({ log: false }).then((win) => {
@@ -19,6 +20,6 @@ export function writeFailureDiagnostic(test) {
       win.document.body ? win.document.body.outerHTML.substring(0, DOM_EXCERPT_LIMIT) : '(no document body)',
     ].join('\n');
 
-    cy.writeFile(`cypress/reports/failures/${safeName}.txt`, report, { log: false });
+    cy.writeFile(`cypress/reports/failures/${safeFileName(test.title)}.txt`, report, { log: false });
   });
 }
