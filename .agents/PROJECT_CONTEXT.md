@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT.md — Contexto Mestre de Arquitetura e Domínio · cypress-bdd-suite
 
-> **Atualizado:** 2026-12-28 (última varredura factual do inventário: 2026-12-23; unitários: 2026-12-28, `L:` conferido por Grep) · Versão do projeto: `v5.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
+> **Atualizado:** 2026-12-28 (última varredura factual do inventário: 2026-12-23; unitários e features 11 e 13: 2026-12-28, `L:` conferido por Grep) · Versão do projeto: `v5.0.0` (`package.json`) · Regras de trabalho: `AGENTS.md` · Status e backlog: `ROADMAP.md` · Histórico: `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (§1–§5) mais o §10.0 `[QUENTE]`; o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração preservada.
 
 ## Mapa de leitura sob demanda
@@ -38,16 +38,16 @@ Contagem estrita de blocos `Scenario` (BDD; cada linha de `Examples` conta) e `i
 | `8.network.feature` | 7 | `cy.intercept` `@mocked`: spy, stub, delay, resposta modificada (v5) | BDD ativo |
 | `9.responsive.feature` | 3 | `cy.viewport` em iphone-x, ipad-2 e macbook-15 (v5) | BDD ativo |
 | `10.interactions.feature` | 5 | `cy.press`, `.within`, `.each`, `.invoke`/`.its`, `.trigger` (v5) | BDD ativo |
-| `11.accessibility.feature` | 4 | Acessibilidade `@a11y` (v5) | BDD ativo |
-| `13.alternative_users.feature` | 4 | Usuários com defeito proposital (caracterização) | BDD ativo |
-| **Subtotal BDD** | **69** | executado por `npm test` | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 26 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5 · acessibilidade 4) + 8 de 2026-12-23 (API 4 · usuários alternativos 4) |
+| `11.accessibility.feature` | 10 | Acessibilidade `@a11y` (v5) | BDD ativo |
+| `13.alternative_users.feature` | 20 | Usuários com defeito proposital (caracterização) | BDD ativo |
+| **Subtotal BDD** | **91** | executado por `npm test` | 35 de paridade com `playwright-e2e-suite` (login 12 · inventory 5 · cart 6 · checkout 5 · API 7) + 26 da vitrine v5 (storage 4 · node/arquivos 3 · rede 7 · responsivo 3 · interações 5 · acessibilidade 4) + 8 de 2026-12-23 (API 4 · usuários alternativos 4) + 22 de 2026-12-28 (usuários alternativos 16 · acessibilidade 6) |
 | `v1_legacy/*.cy.js` (4 arquivos) | 21 | espelho 1:1 dos 21 cenários da v2/v3 | excluído do run padrão por `excludeSpecPattern` |
 | `12.visual.feature` | 2 | Regressão visual `@visual` (v5) | fora do `npm test`; job `visual` do CI |
 | **Subtotal visual** | **2** | | |
 | **Subtotal legado** | **21** | | |
 | `cypress/unit/*.cy.js` (5 arquivos) | 35 | comandos 10 · evidência 8 · eventos do Node 7 · diagnóstico de falha 5 · contrato da API 5 | página em branco, sem site; fora do `npm test`; job `unit` do CI (Chrome) |
 | **Subtotal unitário** | **35** | | |
-| **Total no repositório** | **127** | | <!-- R-COUNT --> |
+| **Total no repositório** | **149** | | <!-- R-COUNT --> |
 
 Estado atual de exceções (desativados, `.only`/`.skip`): ver `ROADMAP.md` §1. Histórico: `LOGS.md` §1.
 
@@ -75,16 +75,17 @@ cypress/
 │   ├── 8.network.feature        # BDD @mocked — cy.intercept (7 cenários)
 │   ├── 9.responsive.feature     # BDD — cy.viewport por dispositivo (3 cenários)
 │   ├── 10.interactions.feature  # BDD — press, within, each, invoke/its, trigger (5 cenários)
-│   ├── 11.accessibility.feature # BDD @a11y — auditoria axe por página (4 cenários)
+│   ├── 11.accessibility.feature # BDD @a11y — auditoria axe por página e estado (10 cenários)
 │   ├── 12.visual.feature        # BDD @visual — imagem aprovada × tela, só Linux + Chrome (2 cenários)
-│   ├── 13.alternative_users.feature # BDD — usuários com defeito proposital (4 cenários)
+│   ├── 13.alternative_users.feature # BDD — usuários com defeito proposital (20 cenários)
 │   └── v1_legacy/                # Specs .cy.js tradicionais — EXCLUÍDAS do run padrão
 ├── unit/                         # Testes unitários do framework, em página em branco (npm run test:unit)
 ├── pages/                        # Page Object Model — locators + ações de UI
 │   ├── 1.LoginPage.js
 │   ├── 2.CartPage.js
 │   ├── 3.CheckoutPage.js
-│   └── 5.InventoryPage.js        # catálogo, ordenação, menu lateral/logout
+│   ├── 5.InventoryPage.js        # catálogo, ordenação, menu lateral/logout
+│   └── 13.ProductPage.js         # página do produto (nome, descrição, preço)
 ├── fixtures/
 │   └── products.json             # Oráculo do catálogo (nome, preço, taxRate 0.08)
 │   ├── fonts/                   # Google Fonts gravadas (OFL), usadas só pela 12.visual
@@ -209,9 +210,9 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | `8.network.feature` | §10.9 | 7 | Rede `@mocked` | imagens `/assets/*-1200x1500-*.jpg`, `submit.backtrace.io`, `GET /users` |
 | `9.responsive.feature` | §10.10 | 3 | Layout por viewport | SauceDemo inventário |
 | `10.interactions.feature` | §10.11 | 5 | Comandos de interação | SauceDemo login e inventário |
-| `11.accessibility.feature` | §10.13 | 4 | Acessibilidade `@a11y` | SauceDemo login, inventário, carrinho, checkout |
+| `11.accessibility.feature` | §10.13 | 10 | Acessibilidade `@a11y` | SauceDemo: todas as páginas, menu aberto, erros de login e checkout |
 | `12.visual.feature` | §10.14 | 2 | Regressão visual `@visual` | SauceDemo login, inventário; `fonts.googleapis.com` <!-- R-COUNT: visual --> |
-| `13.alternative_users.feature` | §10.12 | 4 | Usuários com defeito proposital | SauceDemo login, inventário, checkout |
+| `13.alternative_users.feature` | §10.12 | 20 | Usuários com defeito proposital | SauceDemo login, inventário, produto, carrinho, checkout |
 | `v1_legacy/*.cy.js` | §10.5 | 21 | espelho legado (fora do `npm test`) | idem <!-- R-COUNT: legado --> |
 | `cypress/unit/*.cy.js` | §10.15 | 35 | Unitários do framework (fora do `npm test`) | nenhuma: `about:blank` <!-- R-COUNT: unitário --> |
 
@@ -362,13 +363,29 @@ Config relevante (`cypress.config.js`): `specPattern` = `cypress/e2e/*.feature` 
 | 2 | L:23 | Should fail to sort and to finish the order for error_user | Ativo |
 | 3 | L:37 | Should show wrong prices and a wrong backpack image for visual_user | Ativo |
 | 4 | L:42 | Should complete a purchase after a slow login for performance_glitch_user | Ativo |
+| 5 | L:51 | Should keep the order whatever sort is chosen for problem_user | Ativo |
+| 6 | L:61 | Should not add three of the products to the cart for problem_user | Ativo |
+| 7 | L:71 | Should not remove products from the inventory page for problem_user | Ativo |
+| 8 | L:81 | Should open the wrong product page for problem_user | Ativo |
+| 9 | L:87 | Should point the About link to an error page for problem_user | Ativo |
+| 10 | L:93 | Should charge twice the catalog prices for problem_user | Ativo |
+| 11 | L:101 | Should keep the cart after the order is finished for problem_user | Ativo |
+| 12 | L:111 | Should throw when three of the products are added to the cart for error_user | Ativo |
+| 13 | L:122 | Should throw when a product is removed from the inventory page for error_user | Ativo |
+| 14 | L:133 | Should open the product page without its description for error_user | Ativo |
+| 15 | L:140 | Should continue the checkout without the last name for error_user | Ativo |
+| 16 | L:150 | Should charge the catalog prices whatever prices are shown for visual_user | Ativo |
+| 17 | L:161 | Should move the cart icon out of the header and tilt the menu icon for visual_user | Ativo |
+| 18 | L:168 | Should push the last product button out of its column for visual_user | Ativo |
+| 19 | L:174 | Should move the Checkout button out of the cart footer for visual_user | Ativo |
+| 20 | L:182 | Should sort the products after a long delay for performance_glitch_user | Ativo |
 
 ### 10.13 `11.accessibility.feature` — Accessibility Tests (`@a11y`)
-> Medido em 2026-12-23 (axe-core 4.14): nenhuma violação crítica ou séria. Conhecidas, todas moderadas: `page-has-heading-one` nas 4 páginas e `region` no login. A lista por página, com motivo, é a fixture `a11y-known-violations.json`; violação fora dela reprova em qualquer nível.
+> Medido em 2026-12-28 (axe-core 4.14, Chrome e Firefox): nenhuma violação crítica ou séria. Conhecidas: `page-has-heading-one` (moderada) em tudo, `region` (moderada) no login, `aria-allowed-role` (leve, `<h3 role="alert">`) nas telas de erro. A lista, com motivo, é a fixture `a11y-known-violations.json`, comparada por igualdade: violação nova reprova, e conhecida que sumir também.
 
 | # | Local | Nome | Status |
 |---|---|---|---|
-| 1–4 | L:9 | Should have no unknown accessibility violations on the `<page>` page (login, inventory, cart, checkout) | Ativo |
+| 1–10 | L:10 | Should have only the known accessibility violations on the `<page>` page (login, inventory, open menu, product, cart, checkout, overview, order complete, login error, checkout error) | Ativo |
 
 ### 10.14 `12.visual.feature` — Visual Regression Tests (`@visual`, `@mocked`)
 > Tolerância zero, tela 1280×720, fontes fixadas. Fora do `npm test`; regras em `AGENTS.md` §3.8.

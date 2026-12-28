@@ -13,6 +13,9 @@ class InventoryPage {
     // The `close-menu` data-test sits on an icon covered by this transparent button (the real click target)
     menuCloseButton: () => cy.get('#react-burger-cross-btn'),
     logoutLink: () => cy.get('[data-test="logout-sidebar-link"]'),
+    aboutLink: () => cy.get('[data-test="about-sidebar-link"]'),
+    // Covered by the transparent menu button: good for reading its style, not for clicking
+    menuIcon: () => cy.get('[data-test="open-menu"]'),
     // Product images: data-test is `inventory-item-<slug>-img`
     productImages: () => cy.get('[data-test^="inventory-item-"][data-test$="-img"]')
   };
@@ -102,12 +105,21 @@ class InventoryPage {
       .firstRowCount();
   }
 
-  // Opens the side menu and proves it is open before closing it again
-  openAndCloseMenu() {
+  // Clicks the product name, which opens the product page
+  openProduct(productName) {
+    this.card(productName).find('[data-test="inventory-item-name"]').click();
+  }
+
+  openMenu() {
     this.elements.menuContainer().should('have.attr', 'hidden');
     this.elements.menuButton().click();
     this.elements.menuContainer().should('have.attr', 'aria-hidden', 'false');
     this.elements.logoutLink().should('be.visible');
+  }
+
+  // Opens the side menu and proves it is open before closing it again
+  openAndCloseMenu() {
+    this.openMenu();
     this.elements.menuCloseButton().click();
   }
 

@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **127 tests · 244 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios and 35 framework unit tests on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same core scope. <!-- R-COUNT --> <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> <!-- R-COUNT: legado --> <!-- R-COUNT: unitário -->
+> **149 tests · 310 executions** (91 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios and 35 framework unit tests on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same core scope. <!-- R-COUNT --> <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> <!-- R-COUNT: legado --> <!-- R-COUNT: unitário -->
 
 [![Allure Report](https://img.shields.io/badge/Allure%20report-view%20live%20%E2%86%92-FF6A00?style=for-the-badge)](https://kal9941.github.io/cypress-bdd-suite/)
 
@@ -17,7 +17,7 @@
 
 | Capability | Implementation | Result |
 | :--- | :--- | :--- |
-| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 11 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 · Accessibility 4 · Alternative users 4 · Visual 2 | **69 scenarios** in the default run + 2 visual in their own job <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> |
+| **BDD coverage** | Gherkin features: Login 12 · Inventory 5 · Cart 6 · Checkout 5 · REST API 11 · Storage 4 · Node & files 3 · Network 7 · Responsive 3 · Interactions 5 · Accessibility 10 · Alternative users 20 · Visual 2 | **91 scenarios** in the default run + 2 visual in their own job <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> |
 | **Security & negative paths** | SQL injection, XSS and oversized inputs, protected-page guard, logout that proves the session is gone | 12 login scenarios, 5 of them security payloads |
 | **Independent oracles** | Expected prices, 8% tax and totals computed from a catalog fixture, compared in cents | Checkout math is verified, not copied from the screen |
 | **Performance SLA** | k6 load stages on `GET`, `POST`, `PUT` and `DELETE` of `/users` | The run fails when p95 goes above 500 ms on reads or 800 ms on writes, or the error rate above 1% |
@@ -39,7 +39,7 @@ Each feature below works inside a real test of the store or the API, and CI runs
 | 📱 **Responsive** | `cy.viewport` with device presets | A product can be added to the cart on phone, tablet and laptop, with the right number of columns | [`9.responsive`](cypress/e2e/9.responsive.feature) |
 | 🖥️ **Node & files** | `cy.task`, `cy.exec`, `cy.readFile`, `cy.writeFile` | The test leaves the browser: it reads the disk, runs a command and checks the result | [`7.node_files`](cypress/e2e/7.node_files.feature) · *Should load the product catalog through a Node task* |
 | 💥 **App errors** | `uncaught:exception` and `window:alert` events, `cy.stub` | Only the known app error is tolerated; any other one fails the test | [`13.alternative_users`](cypress/e2e/13.alternative_users.feature) · *Should fail to sort and to finish the order for error_user* |
-| ♿ **Accessibility** | `cypress-axe` | No violation outside a written list of known ones, at any impact level | [`11.accessibility`](cypress/e2e/11.accessibility.feature) |
+| ♿ **Accessibility** | `cypress-axe` | The violations of each page match a written list exactly, at any impact level, error messages and open menu included | [`11.accessibility`](cypress/e2e/11.accessibility.feature) |
 | 👁️ **Visual** | `cy.matchImageSnapshot` | Not one pixel changed on the login and inventory pages | [`12.visual`](cypress/e2e/12.visual.feature) · *Should match the inventory baseline sorted by price* |
 | 🧩 **Extending Cypress** | `Commands.add`, `addQuery` and `overwrite`, `Cypress.automation` | [7 custom commands](#-custom-commands-v50), all of them used by tests | [`commands.js`](cypress/support/commands.js) |
 
@@ -158,13 +158,13 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 | [`8.network.feature`](cypress/e2e/8.network.feature) | 7 | `cy.intercept` in the only mocked feature: image spying, 404 and stub images, delayed responses, error report to a stubbed tracker, stubbed 500 and a modified real API response |
 | [`9.responsive.feature`](cypress/e2e/9.responsive.feature) | 3 | `cy.viewport` on iphone-x, ipad-2 and macbook-15: window width, products per row (1 / 1 / 2), side menu open and close, add to cart |
 | [`10.interactions.feature`](cypress/e2e/10.interactions.feature) | 5 | Keyboard focus order (`cy.press`), a click scoped to one card (`.within`), every card price checked against the catalog (`.each`), field values (`.invoke` / `.its`), sorting through a triggered `change` event |
-| [`11.accessibility.feature`](cypress/e2e/11.accessibility.feature) | 4 | `cypress-axe` audit of login, inventory, cart and checkout at every impact level; only the violations listed with a reason in the fixture are accepted |
+| [`11.accessibility.feature`](cypress/e2e/11.accessibility.feature) | 10 | `cypress-axe` audit of every page of the purchase flow, the open menu and the two error messages, at every impact level; the result must match the list of known violations exactly |
 | [`12.visual.feature`](cypress/e2e/12.visual.feature) | 2 | Login and sorted inventory compared with approved images, zero pixel tolerance, web fonts pinned; own CI job in a fixed Docker image <!-- R-COUNT: visual --> |
-| [`13.alternative_users.feature`](cypress/e2e/13.alternative_users.feature) | 4 | Planted defects of `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`: wrong images and prices, broken sorting, blocked checkout, slow login |
+| [`13.alternative_users.feature`](cypress/e2e/13.alternative_users.feature) | 20 | Planted defects of `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`: wrong images, prices and product links, broken sorting, cart and checkout, order charged twice, misplaced buttons, 5 s delays |
 | [`v1_legacy/*.cy.js`](cypress/e2e/v1_legacy/) | 21 | The original v1.0 suite in plain Cypress: login, cart, checkout and REST API <!-- R-COUNT: legado --> |
 | [`cypress/unit/*.cy.js`](cypress/unit/) | 35 | The framework itself: custom commands and their retries, failure report, when evidence is captured, video cleanup, browser launch options, and wrong users refused by the API contract <!-- R-COUNT: unitário --> |
 | [`performance/user_api_load.js`](performance/user_api_load.js) | k6 | Load stages on `GET`, `POST`, `PUT` and `DELETE` with SLA thresholds per verb (p95 < 500 ms on reads, < 800 ms on writes, errors < 1%) |
-| **Total** | **127** | Every test in the repository; the default run leaves out `12.visual`, `unit` and `v1_legacy` <!-- R-COUNT --> |
+| **Total** | **149** | Every test in the repository; the default run leaves out `12.visual`, `unit` and `v1_legacy` <!-- R-COUNT --> |
 
 The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs in [`cypress/e2e/v1_legacy/`](cypress/e2e/v1_legacy/)) to show how the architecture evolved. It is excluded from the default run. <!-- R-COUNT: legado -->
 

@@ -6,6 +6,7 @@
 
 ## 1. Validações e incrementos
 > Uma linha por evento, mais recente primeiro: `- <AAAA-MM-DD> (<sessão>) · <arquivo/identificadores> · Issue/PR · resultado`.
+- 2026-12-28 · `13.alternative_users` (+16), `11.accessibility` (+6) · pedido do operador, triagem aprovada · 20/20 e 10/10 em Chrome 159 e Firefox 160, `retries=0`; controles: com `standard_user` os 16 novos reprovam, com a lista de violações errada os 10 reprovam. Os 4 de acessibilidade antigos passaram a comparar a lista exata (ok do operador); `6.storage` e `9.responsive` 7/7.
 - 2026-12-28 · `cypress/unit/` (35 testes), `evidence.js`, `nodeEvents.js`, CI · pedido do operador, triagem aprovada · 35/35 em Chrome 159, `retries=0` nos controles: com defeitos plantados em cópias, cada um dos 35 falhou ao menos uma vez; `1.login`, `2.cart` e `4.user_api` 29/29 (Chrome) e `8.network` 7/7 (Firefox) depois da extração. Nome de evidência com título longo ganhou hash (títulos iguais nos 60 primeiros caracteres se sobrescreveriam; sem caso atual).
 - 2026-12-23 (acf) · `.agents/`, `AGENTS.md`, `.claude/settings.json`, CI · pedido do operador · ACF v2.11.0: `check-tests.js` roda no CI como aviso, aviso de contexto acima de 200 mil tokens, `AGENTS.md` na raiz apontando para `.agents/`; nenhum teste mudou.
 - 2026-12-23 · `.agents/`, `scripts/lint-agents.js`, `README.md` · pedido do operador · ACF v2.10.0: contagem refeita no código (92 = 69 BDD + 2 visuais + 21 legados, sem diferença), âncoras `R-COUNT` em toda linha que a cita; total da Test Distribution corrigido de 71 para 92; nenhum teste mudou.
