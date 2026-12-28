@@ -33,6 +33,10 @@ When('the session cookie is set for the default user', () => {
   loginPage.setSessionCookie(Cypress.expose('CURRENT_USER'));
 });
 
+When('the session cookie is set for {string}', (username) => {
+  loginPage.setSessionCookie(username);
+});
+
 When('the user visits {string}', (path) => {
   loginPage.visitProtected(path);
 });

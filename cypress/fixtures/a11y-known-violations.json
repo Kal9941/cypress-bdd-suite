@@ -11,5 +11,26 @@
   },
   "checkout": {
     "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  },
+  "open menu": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  },
+  "product": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  },
+  "overview": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  },
+  "order complete": {
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
+  },
+  "login error": {
+    "aria-allowed-role": "The error message puts an alert role on a heading (minor)",
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)",
+    "region": "The login logo sits outside any landmark (moderate)"
+  },
+  "checkout error": {
+    "aria-allowed-role": "The error message puts an alert role on a heading (minor)",
+    "page-has-heading-one": "SauceDemo has no level-one heading (moderate)"
   }
 }
