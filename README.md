@@ -7,7 +7,7 @@
 ![k6](https://img.shields.io/badge/k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)
 [![AI Governance](https://img.shields.io/badge/AI%20Governance-ACF-blueviolet?style=for-the-badge)](#-ai-agent-governance-agents)
 
-> **92 tests · 209 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same core scope. <!-- R-COUNT --> <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> <!-- R-COUNT: legado -->
+> **127 tests · 244 executions** (69 BDD scenarios on Chrome, Firefox and Edge, 2 visual scenarios and 35 framework unit tests on Chrome + the 21-spec v1.0 suite kept as legacy) · [SauceDemo](https://www.saucedemo.com) (web) and [JSONPlaceholder](https://jsonplaceholder.typicode.com) (REST API) · Cypress + Cucumber + k6 · the Cypress counterpart of [playwright-e2e-suite](https://github.com/Kal9941/playwright-e2e-suite) and [selenium-java-cucumber-suite](https://github.com/Kal9941/selenium-java-cucumber-suite), with the same core scope. <!-- R-COUNT --> <!-- R-COUNT: BDD --> <!-- R-COUNT: visual --> <!-- R-COUNT: legado --> <!-- R-COUNT: unitário -->
 
 [![Allure Report](https://img.shields.io/badge/Allure%20report-view%20live%20%E2%86%92-FF6A00?style=for-the-badge)](https://kal9941.github.io/cypress-bdd-suite/)
 
@@ -22,6 +22,7 @@
 | **Independent oracles** | Expected prices, 8% tax and totals computed from a catalog fixture, compared in cents | Checkout math is verified, not copied from the screen |
 | **Performance SLA** | k6 load stages on `GET`, `POST`, `PUT` and `DELETE` of `/users` | The run fails when p95 goes above 500 ms on reads or 800 ms on writes, or the error rate above 1% |
 | **Maintainable architecture** | Selectors only in Page Objects (`data-test`), thin steps, custom commands added only when a test uses them | 7 custom commands: 4 queries, 2 parent commands and 1 overwrite |
+| **Self-tested tooling** | Unit tests of the custom commands, failure report, evidence rules, Node events and API contract, on a blank page | 35 tests in about 25 s; each one was seen failing against a planted defect <!-- R-COUNT: unitário --> |
 | **CI** | GitHub Actions on every push and pull request, one parallel job per browser (Chrome, Firefox, Edge) | [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with trend history published from `main`; HTML (Mochawesome) and JUnit kept as artifacts |
 | **AI agent governance** | [Agents Context Framework](https://github.com/Kal9941/agents-context-framework) hot/cold memory in `.agents/` | Rules, status and history linted on every pull request |
 
@@ -70,6 +71,7 @@ getPrices() {
 * **[`cypress/e2e/`](cypress/e2e/):** Gherkin specifications, one feature per business area.
 * **[`cypress/support/step_definitions/`](cypress/support/step_definitions/):** thin step definitions that connect Gherkin steps to Page Objects and API calls.
 * **[`cypress/support/commands.js`](cypress/support/commands.js):** custom commands (v5.0).
+* **[`cypress/unit/`](cypress/unit/):** unit tests of the framework itself, with no site involved.
 * **[`cypress/fixtures/products.json`](cypress/fixtures/products.json):** the catalog oracle (names, prices in cents, tax rate).
 * **[`performance/user_api_load.js`](performance/user_api_load.js):** k6 load scenario with SLA thresholds.
 * **[`cypress.config.js`](cypress.config.js):** reporters, retries, legacy exclusion and preprocessor setup.
@@ -101,11 +103,15 @@ Page Object Model + Cucumber: Gherkin features describe behavior, thin step defi
 │   │   ├── 12.visual.feature            # Visual regression (@visual, Linux + Chrome)
 │   │   ├── 13.alternative_users.feature # Users with planted defects
 │   │   └── v1_legacy/                   # Original v1.0 .cy.js specs (excluded from default run)
+│   ├── unit/                            # Unit tests of the framework (npm run test:unit)
 │   ├── pages/                           # Page Object Model
 │   ├── fixtures/                        # Catalog oracle, user contract and known accessibility violations
 │   └── support/
 │       ├── step_definitions/            # Cucumber step definitions
 │       ├── commands.js                  # Custom commands
+│       ├── evidence.js                  # Evidence rules and file names
+│       ├── failureDiagnostics.js        # Text report of a failed test
+│       ├── nodeEvents.js                # Video cleanup and browser launch rules
 │       └── e2e.js                       # Global hooks
 ├── performance/user_api_load.js         # k6 load test
 ├── .cypress-cucumber-preprocessorrc.json # Step paths and tag filtering
@@ -156,8 +162,9 @@ Source: [`cypress/support/commands.js`](cypress/support/commands.js)
 | [`12.visual.feature`](cypress/e2e/12.visual.feature) | 2 | Login and sorted inventory compared with approved images, zero pixel tolerance, web fonts pinned; own CI job in a fixed Docker image <!-- R-COUNT: visual --> |
 | [`13.alternative_users.feature`](cypress/e2e/13.alternative_users.feature) | 4 | Planted defects of `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`: wrong images and prices, broken sorting, blocked checkout, slow login |
 | [`v1_legacy/*.cy.js`](cypress/e2e/v1_legacy/) | 21 | The original v1.0 suite in plain Cypress: login, cart, checkout and REST API <!-- R-COUNT: legado --> |
+| [`cypress/unit/*.cy.js`](cypress/unit/) | 35 | The framework itself: custom commands and their retries, failure report, when evidence is captured, video cleanup, browser launch options, and wrong users refused by the API contract <!-- R-COUNT: unitário --> |
 | [`performance/user_api_load.js`](performance/user_api_load.js) | k6 | Load stages on `GET`, `POST`, `PUT` and `DELETE` with SLA thresholds per verb (p95 < 500 ms on reads, < 800 ms on writes, errors < 1%) |
-| **Total** | **92** | Every test in the repository; the default run leaves out `12.visual` and `v1_legacy` <!-- R-COUNT --> |
+| **Total** | **127** | Every test in the repository; the default run leaves out `12.visual`, `unit` and `v1_legacy` <!-- R-COUNT --> |
 
 The repository also keeps the original **v1.0 suite** (21 plain `.cy.js` specs in [`cypress/e2e/v1_legacy/`](cypress/e2e/v1_legacy/)) to show how the architecture evolved. It is excluded from the default run. <!-- R-COUNT: legado -->
 
@@ -185,6 +192,7 @@ On Windows, k6 can be installed with `winget install k6 --source winget`.
 | `npx cypress run --expose tags="@api"` | Any Cucumber tag expression |
 | `npx cypress run --spec "cypress/e2e/4.user_api.feature"` | A single feature |
 | `npm run test:performance` | k6 load test with SLA thresholds |
+| `npm run test:unit` | Unit tests of the framework, on a blank page |
 | `npm run test:legacy` | Legacy v1.0 suite (21 specs) <!-- R-COUNT: legado --> |
 | `npx cypress open` | Interactive Test Runner |
 
@@ -212,7 +220,7 @@ Failed tests also leave a screenshot and a text file with the error, the URL and
 
 ## 🔄 CI/CD
 
-[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24, in three parallel jobs: **Chrome, Firefox and Edge** (official `cypress-io/github-action`). A failure in one browser does not stop the others. A fourth job runs the visual regression in a fixed Docker image and uploads the difference images when it fails. Mochawesome HTML and JUnit XML reports and the screenshots are uploaded as build artifacts, one set per browser; the JUnit XML also stays for 90 days in its own artifact (`junit-<browser>` and `junit-visual`), as the history of each test. On `main`, a last job merges the results of every job and publishes the [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with its trend history on GitHub Pages, also when a test is red. Cypress Cloud is not used: the public report covers that need. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
+[GitHub Actions](.github/workflows/cypress.yml) runs the suite on every `push` and `pull_request` to `main`, on Ubuntu with Node.js 24, in three parallel jobs: **Chrome, Firefox and Edge** (official `cypress-io/github-action`). A failure in one browser does not stop the others. A fourth job runs the unit tests of the framework, and a fifth the visual regression in a fixed Docker image and uploads the difference images when it fails. Mochawesome HTML and JUnit XML reports and the screenshots are uploaded as build artifacts, one set per browser; the JUnit XML also stays for 90 days in its own artifact (`junit-<browser>`, `junit-unit` and `junit-visual`), as the history of each test. On `main`, a last job merges the results of every job and publishes the [Allure report](https://kal9941.github.io/cypress-bdd-suite/) with its trend history on GitHub Pages, also when a test is red. Cypress Cloud is not used: the public report covers that need. You can also start a run manually: open the **[Actions tab](https://github.com/Kal9941/cypress-bdd-suite/actions/workflows/cypress.yml)** → **Run workflow** → `main`.
 
 ---
 

@@ -25,13 +25,11 @@ import { parameter } from 'allure-js-commons';
 // Adds cy.matchImageSnapshot (visual feature)
 import { addMatchImageSnapshotCommand } from '@simonsmith/cypress-image-snapshot/command';
 
+import { isEvidenceCaptureError, safeFileName, shouldCaptureEvidence } from './evidence';
 import { writeFailureDiagnostic } from './failureDiagnostics';
 
 // Keep the original file: other handlers of `after:screenshot` still read it (Allure, Cypress itself)
 addMatchImageSnapshotCommand({ isDeleteScreenshot: false });
-
-// API specs have no page to capture (BDD feature and its legacy mirror)
-const API_SPEC = /(^|[/\\])4\.user_api\.(feature|cy\.js)$/;
 
 // PASS evidence is best effort: a capture hang in Electron (ROADMAP P2-07) must not fail a test that
 // already passed — a failing hook plus retries corrupts the Cucumber preprocessor (P2-10). Only the
@@ -40,7 +38,7 @@ const API_SPEC = /(^|[/\\])4\.user_api\.(feature|cy\.js)$/;
 // when it is the last one, and a `cy.once('fail')` inside the hook would never be reached.
 let capturingEvidence = false;
 Cypress.on('fail', (err) => {
-  if (!capturingEvidence || !err.message.includes('cy.screenshot()')) throw err;
+  if (!isEvidenceCaptureError(capturingEvidence, err)) throw err;
   Cypress.log({ name: 'evidence', message: `PASS screenshot skipped: ${err.message}` });
   return false;
 });
@@ -56,18 +54,14 @@ beforeEach(() => {
 afterEach(function () {
   const test = this.currentTest;
 
-  // PASS-* evidence: headless runs only (capturing in `cypress open` freezes the runner UI),
-  // UI specs only — filtered by the exact spec path, not by a substring of the suite title
-  if (test.state === 'passed' && !Cypress.config('isInteractive') && !API_SPEC.test(Cypress.spec.relative)) {
+  const isInteractive = Cypress.config('isInteractive');
+  if (shouldCaptureEvidence({ state: test.state, isInteractive, spec: Cypress.spec.relative })) {
     capturingEvidence = true;
 
     // Short stabilization pause to allow I/O buffer clearance before file writing
     cy.wait(300);
 
-    // Sanitize test title by replacing special characters
-    const safeName = test.title.replace(/[^a-zA-Z0-9]/g, '-').substring(0, 60);
-
-    cy.screenshot(`PASS-${safeName}`, {
+    cy.screenshot(`PASS-${safeFileName(test.title)}`, {
       capture: 'viewport',
       // A capture takes about 0.2 s on CI: 5 s is enough, and a hung one no longer costs the default 30 s
       timeout: 5000,

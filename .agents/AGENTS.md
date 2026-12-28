@@ -1,6 +1,6 @@
 # AGENTS.md — Regras Operacionais do Agente · cypress-bdd-suite (Cypress + Cucumber BDD + k6)
 
-> **Atualizado:** 2026-12-23 · **Template ACF:** v2.11.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
+> **Atualizado:** 2026-12-28 · **Template ACF:** v2.11.0, perfil QA · **Contagens canônicas:** `PROJECT_CONTEXT.md` §1 · **Âncoras estáveis:** `[R-*]` = regra, `[F-*]` = fluxo — referencie a âncora, nunca "item N". · **Checklist sempre-verificar:** §0 `[R-CHECK]`.
 > **Casa única de cada fato:** regras e lições → este arquivo · sistema, contratos e inventário → `PROJECT_CONTEXT.md` · status e backlog → `ROADMAP.md` · o que já aconteceu → `LOGS.md`.
 > **Como ler:** quente até `<!-- fim-quente -->` (a skill `inicia-contexto-projeto` lê só isso); o resto é frio, aberto sob demanda pelo **Mapa** abaixo. Numeração das seções preservada nos dois lados.
 
@@ -136,8 +136,8 @@ Se a mesma causa raiz de uma falha persistir após **2 tentativas consecutivas**
 ### 1.6 Sincronização de documentação `[R-SYNC]`
 - Criou/alterou/removeu cenário (`Scenario`) ou `it()` → no mesmo turno: `PROJECT_CONTEXT.md` §1 (contagens), §10.0 (índice) e §10.x (inventário, `L:` por Grep); toda linha que `Grep 'R-COUNT'` achar (`[R-COUNT]`): `ROADMAP.md` §1, README conforme `[R-README]` (§7): linha de resumo, Executive Summary e `## 🧪 Test Distribution`; `### 📁 Project Structure` quando a mudança aparecer lá.
 - **Contagem canônica `[R-COUNT]`:** um por caso de teste (cada `Scenario` ou linha de `Examples`, cada `it()` legado); navegadores são execuções, sempre com esse rótulo.
-  - **Escopo e fonte:** todo teste automatizado do repositório entra no total, com um subtotal por tipo (hoje BDD, visual e legado); o k6 não tem casos de teste e fica fora. Fonte: a linha Total de `PROJECT_CONTEXT.md` §1; `ROADMAP.md` §1 e o README dizem o mesmo número.
-  - **Âncoras:** toda linha que diz o total termina com `<!-- R-COUNT -->` (em tabela, dentro da última célula); a que diz a contagem de um tipo, com `<!-- R-COUNT: BDD -->`, `<!-- R-COUNT: visual -->` ou `<!-- R-COUNT: legado -->` (o rótulo do `Subtotal`). Valem em qualquer `.md`, e o lint compara cada uma com a fonte. Citação nova da contagem = âncora na mesma edição.
+  - **Escopo e fonte:** todo teste automatizado do repositório entra no total, com um subtotal por tipo (hoje BDD, visual, legado e unitário); o k6 não tem casos de teste e fica fora. Fonte: a linha Total de `PROJECT_CONTEXT.md` §1; `ROADMAP.md` §1 e o README dizem o mesmo número.
+  - **Âncoras:** toda linha que diz o total termina com `<!-- R-COUNT -->` (em tabela, dentro da última célula); a que diz a contagem de um tipo, com `<!-- R-COUNT: BDD -->`, `<!-- R-COUNT: visual -->`, `<!-- R-COUNT: legado -->` ou `<!-- R-COUNT: unitário -->` (o rótulo do `Subtotal`). Valem em qualquer `.md`, e o lint compara cada uma com a fonte. Citação nova da contagem = âncora na mesma edição.
   - Nunca escrever a contagem onde não cabe âncora (bloco de código, diagrama, `package.json`). Histórico (`LOGS.md`, Roadmap do README) guarda o número do dia, sem âncora.
   - Criou, mudou ou removeu teste → recontar no código: o lint compara os documentos entre si, não com o código.
 - Item de backlog entregue → sai de `ROADMAP.md` §2/§5 e vira ≤ 3 linhas em `LOGS.md` §2.
@@ -212,6 +212,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 | `npx cypress open` | runner interativo, escopo reduzido a uma feature |
 | `npx cypress run --spec "<arquivo>"` | execução headless de um alvo único |
 | `npm run test:performance` | k6 com GET/POST/PUT/DELETE em `/users` do JSONPlaceholder (`performance/user_api_load.js`) |
+| `npm run test:unit` | testes unitários do framework (`cypress/unit/`), ~25 s; rodar ao mexer em `cypress/support/*.js`, `cypress.config.js` ou `user.schema.json` |
 | `npm run docs:lint` | lint quente/frio de `.agents/` (`scripts/lint-agents.js`) |
 | script Python em arquivo + `python -X utf8` | edição em lote de `.agents/`/README; heredoc do Git Bash para o Python do Windows corrompe os acentos e o `assert` não acha o texto (2026-12-21) |
 
@@ -249,6 +250,7 @@ Obrigatório: (1) categoria; (2) evidência; (3) causa raiz provável (1 a 3 hip
 - **Comandos customizados (`cypress/support/commands.js`, 2026-12-11, P2-08.01):** `cy.getByTestId` (query via `addQuery`, com retry), `.imageStates()` (query; `.then` roda uma vez e congela o valor para o `.should` seguinte), `.texts(parse?)` (query, `innerText` trimado) e `.firstRowCount()` (query; P2-13, 2026-12-22), `cy.login` (parent, delega ao `LoginPage`), overwrite do `type` com `{ sensitive: true }` (mascara no log). Comando novo só entra se um Page Object/step usar; seletor continua no Page Object (`[R-POM]`).
 - **Config do preprocessor (2026-12-11, P2-08.02):** sintoma: `filterSpecs`/`omitFiltered` sem efeito (filtrados viram pending) → causa: o cosmiconfig do `@badeball` procura `.cypress-cucumber-preprocessorrc.json` (ou chave no `package.json`), nunca `.cucumberrc.json` → regra: config do preprocessor só nesse arquivo; filtrar por tag com `--expose tags="<expr>"` (desde o preprocessor 27; `--env tags` não funciona mais). Detalhe: `PROJECT_CONTEXT.md` §4.
 - **`Cypress.env` desligado (2026-12-23):** `allowCypressEnv: false`. Valor público → `expose` no `cypress.config.js` e `Cypress.expose()`; segredo → `env` e `cy.env()`; estado entre steps → variável do arquivo de steps, zerada no `Given`.
+- **Unitários do framework (2026-12-28):** `cypress/unit/*.cy.js` testa `cypress/support/*.js` numa página em branco. Regra de hook ou de evento do Node vai para função pura (`evidence.js`, `nodeEvents.js`), senão não há como testá-la. `baseUrl` nulo só passa por `--config` em JSON (`baseUrl=null` vira texto e o Cypress recusa). Guards e `lint-agents.js` são testados na origem (`agents-context-framework`), não aqui.
 - **Alias com "focus" no nome (2026-12-21, P2-08.09):** `cy.get('@focusPath')` casou com o Grep de `@focus` do `pre-commit` (falso positivo bloqueante) → nunca usar `focus` em nome de alias (hoje `@tabOrder`).
 
 ### 3.8 Regressão visual `[R-VISUAL]` (2026-12-23, P2-08.11)

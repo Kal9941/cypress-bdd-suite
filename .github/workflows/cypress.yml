@@ -24,6 +24,33 @@ jobs:
           node-version: '24'
       - run: node scripts/lint-agents.js
 
+  unit:
+    name: Unit tests of the framework
+    if: ${{ !inputs.update_visual_baselines }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Run the unit tests on Chrome
+        uses: cypress-io/github-action@v7
+        with:
+          command: npm run test:unit -- --browser chrome
+
+      - name: Upload JUnit results
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-unit
+          path: cypress/reports/junit/
+          if-no-files-found: ignore
+          retention-days: 90
+
   e2e:
     name: E2E · ${{ matrix.browser }}
     if: ${{ !inputs.update_visual_baselines }}
